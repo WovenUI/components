@@ -1687,7 +1687,7 @@
     border-radius: var(--wu-radius-md);
     background: linear-gradient(to right, var(--wu-code-block--Background, var(--wu-bg-alternate)) 50%, transparent) left/var(--wu-space-8) 100% no-repeat local, linear-gradient(to left, var(--wu-code-block--Background, var(--wu-bg-alternate)) 50%, transparent) right/var(--wu-space-8) 100% no-repeat local, linear-gradient(to right, color-mix(in srgb, var(--wu-text-regular) 15%, transparent), transparent) left/var(--wu-space-3) 100% no-repeat scroll, linear-gradient(to left, color-mix(in srgb, var(--wu-text-regular) 15%, transparent), transparent) right/var(--wu-space-3) 100% no-repeat scroll, var(--wu-code-block--Background, var(--wu-bg-alternate));
     color: var(--wu-text-regular);
-    font-family: var(--wu-code-block--FontFamily, ui-monospace, "SFMono-Regular", "Menlo", "Consolas", "Liberation Mono", monospace);
+    font-family: var(--wu-code-block--FontFamily, var(--wu-font-family-mono));
     font-size: var(--wu-font-size-sm);
     line-height: var(--wu-line-height-relaxed);
     white-space: pre;

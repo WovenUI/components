@@ -254,7 +254,7 @@
     "not dead"
   ],
   "devDependencies": {
-    "@wovenui/core": "^2.4.0",
+    "@wovenui/core": "^2.5.0",
     "cssnano": "^8.0.10",
     "postcss": "^8.5.28",
     "postcss-cli": "^11.0.1",

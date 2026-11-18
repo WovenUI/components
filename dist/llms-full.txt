@@ -697,13 +697,19 @@ For line numbers, wrap each line in a `wu-code-block-line` span. The numbers are
 | Variable | Default | Description | Since |
 | --- | --- | --- | --- |
 | `--wu-code-block--Background` | `var(--wu-bg-alternate)` | Background of the block and of its scroll shadow covers | 1.0.0 |
-| `--wu-code-block--FontFamily` | `ui-monospace` | Font family; the default is a system monospace stack | 1.0.0 |
+| `--wu-code-block--FontFamily` | `var(--wu-font-family-mono)` | Font family; the default is the core monospace stack | 1.0.0 |
 
 ### States
 
 | State | Description | Since |
 | --- | --- | --- |
 | `:focus-visible` | Focus ring, for the scrollable block | 1.0.0 |
+
+### Changes
+
+| Version | Change |
+| --- | --- |
+| 1.3.0 | --wu-code-block--FontFamily: default is the core mono token |
 
 ## confirm-modal
 

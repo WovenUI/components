@@ -931,9 +931,9 @@
           "names": [
             "--wu-code-block--FontFamily"
           ],
-          "description": "Font family; the default is a system monospace stack",
+          "description": "Font family; the default is the core monospace stack",
           "since": "1.0.0",
-          "default": "ui-monospace"
+          "default": "var(--wu-font-family-mono)"
         }
       ],
       "states": [
@@ -945,7 +945,12 @@
           "since": "1.0.0"
         }
       ],
-      "changed": []
+      "changed": [
+        {
+          "version": "1.3.0",
+          "note": "--wu-code-block--FontFamily: default is the core mono token"
+        }
+      ]
     },
     {
       "name": "confirm-modal",
