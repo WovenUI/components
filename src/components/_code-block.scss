@@ -16,8 +16,9 @@
 ////   <span class="wu-code-block-line">const b = 2;</span></code></pre>
 //// @part wu-code-block-line - Inline span for one line, with an optional line number @since 1.0.0
 //// @variable --wu-code-block--Background [var(--wu-bg-alternate)] - Background of the block and of its scroll shadow covers @since 1.0.0
-//// @variable --wu-code-block--FontFamily [ui-monospace] - Font family; the default is a system monospace stack @since 1.0.0
+//// @variable --wu-code-block--FontFamily [var(--wu-font-family-mono)] - Font family; the default is the core monospace stack @since 1.0.0
 //// @state :focus-visible - Focus ring, for the scrollable block @since 1.0.0
+//// @changed 1.3.0 - --wu-code-block--FontFamily: default is the core mono token
 ////
 
 @use "@wovenui/core/mixins" as woven;
@@ -38,7 +39,7 @@ $shadow: color-mix(in srgb, #{woven.token(text-regular)} 15%, transparent);
         linear-gradient(to left, #{$shadow}, transparent) right / #{woven.token(space-3)} 100% no-repeat scroll,
         #{$bg};
     color: woven.token(text-regular);
-    font-family: var(--wu-code-block--FontFamily, ui-monospace, "SFMono-Regular", "Menlo", "Consolas", "Liberation Mono", monospace);
+    font-family: var(--wu-code-block--FontFamily, #{woven.token(font-family-mono)});
     font-size: woven.token(font-size-sm);
     line-height: woven.token(line-height-relaxed);
     white-space: pre;
