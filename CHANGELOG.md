@@ -4,6 +4,14 @@ All notable changes to `@wovenui/components` are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.0] - 2026-11-18
+
+Requires `@wovenui/core` 2.5.0 or later.
+
+### Changed
+
+- `wu-code-block` takes its default font from the core `--wu-font-family-mono` token; `--wu-code-block--FontFamily` still overrides it.
+
 ## [1.2.0] - 2026-11-12
 
 Requires `@wovenui/core` 2.4.0 or later.
