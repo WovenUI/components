@@ -25,7 +25,7 @@
 ////     </form>
 ////   </dialog>
 //// @modifier sm | lg - Narrow (24rem) or wide (48rem) dialog; the default is 32rem @since 1.0.0
-//// @modifier full - Fills the viewport with no radius or margin; the header and footer stay and the body scrolls @since 1.2.0
+//// @modifier full - Fills the viewport up to an even gap, with the backdrop around it; the header and footer stay and the body scrolls @since 1.2.0
 //// @modifier animated - Fades and scales the dialog in and out and fades the backdrop when the user allows motion; `wu-animated` on an ancestor does the same @since 1.0.0
 //// @part wu-modal-header - Top row for the title and close button @since 1.0.0
 //// @part wu-modal-title - Dialog heading @since 1.0.0
@@ -88,13 +88,19 @@
     inline-size: var(--wu-modal--Width, 48rem);
 }
 
+// The insets set the size; env() keeps it clear of notches
 .wu-modal.full {
-    inline-size: 100%;
+    inset:
+        max(#{woven.token(space-2)}, env(safe-area-inset-top))
+        max(#{woven.token(space-2)}, env(safe-area-inset-right))
+        max(#{woven.token(space-2)}, env(safe-area-inset-bottom))
+        max(#{woven.token(space-2)}, env(safe-area-inset-left));
+    inline-size: auto;
     max-inline-size: none;
-    block-size: 100%;
-    max-block-size: none;
+    block-size: auto;
+    max-block-size: calc(100dvh - 2 * #{woven.token(space-2)});
     margin: 0;
-    border-radius: 0;
+    border-radius: woven.token(radius-lg);
 }
 
 .wu-modal-header,
