@@ -4,6 +4,12 @@ All notable changes to `@wovenui/components` are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.4.1] - 2026-12-03
+
+### Changed
+
+- `wu-modal` `full`: an 8px gap on all sides and the `radius-lg` corner, so it opens as a sheet. It filled the viewport with no radius or margin.
+
 ## [1.4.0] - 2026-12-03
 
 Requires `@wovenui/core` 2.5.0 or later.
