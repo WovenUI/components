@@ -1,6 +1,6 @@
 {
   "name": "@wovenui/components",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "WovenUI Components (UI kit): components built on @wovenui/core tokens. CSS, plus a small optional script.",
   "author": {
     "name": "AALA IT Solutions",

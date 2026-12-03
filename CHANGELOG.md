@@ -4,6 +4,31 @@ All notable changes to `@wovenui/components` are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.4.0] - 2026-12-03
+
+Requires `@wovenui/core` 2.5.0 or later.
+
+### Changed
+
+- Edges: fields share the soft button edge at rest and on hover. Inside `wu-field`, `wu-field-row` and `wu-field-group`, fields and the plain buttons beside them take the hard edge; a `wu-toolbar` stays soft, and a form in a dialog or popover stays hard.
+- Neutral hover, open and pressed fills share one gray: `text-regular` over the control's own surface at 4%, 8% and 12%. They are stronger under `data-contrast="high"` and show in forced colors. Table row hover is 4%, or 8% in striped tables. Interactive role tags keep their tint on hover.
+- Focus: one ring at offset 0 on every standalone control, inside the edge for rows in clipped containers. `--wu-border-focus-offset` no longer moves kit rings. Brand and danger fills, the current page and checked controls show a thin line inside the ring.
+- `wu-segmented`: borderless tray with a raised thumb, no tint or brand ring.
+- `wu-btn-group`: a pressed toggle is a gray fill with regular text, unpressed toggles are muted, and one line parts two neighbors.
+- `wu-btn`: no block padding; a disabled button keeps its edge while the fill and content fade.
+- `wu-select` draws the caret chevron; `--wu-select--ArrowColor` defaults to the text color.
+- `wu-toolbar`: input groups size to their content; `boxed` takes a 4% text tint, 12px corners, 3px padding and a lighter segmented tray; the separator is 2px.
+- Section lines are 2px: `wu-divider`, and `divided` on `wu-page-header` and `wu-form-actions`.
+- Shadows: cards, overlays and raised thumbs share one five-level scale, tuned for light and dark, with a lighter top edge in dark. Link card hover uses `border-strong`. `wu-drawer` `bottom` casts its shadow upward, and `wu-toast-region` leaves room for toast shadows.
+- `wu-tag` remove and `wu-input-clear`: thinner cross, 8% hover fill, even gaps.
+
+### Fixed
+
+- A hidden `wu-sidebar-list`, input prefix or input suffix stays hidden.
+- `wu-input-clear` no longer stretches to the field height, and focusing it no longer rings the whole field.
+- A `wu-select` in `wu-input-group` has square inner corners, and the small and affix select arrow sits at the control padding.
+- The animated segmented thumb keeps the system highlight in forced colors, and the toolbar separator shows there.
+
 ## [1.3.0] - 2026-11-18
 
 Requires `@wovenui/core` 2.5.0 or later.
