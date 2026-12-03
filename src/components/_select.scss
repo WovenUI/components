@@ -32,6 +32,7 @@
 @use "@wovenui/core/mixins" as woven;
 @use "../edge";
 @use "../elevation";
+@use "../fill";
 @use "../focus";
 
 $-arrow-color: var(--wu-select--ArrowColor, currentcolor);
@@ -163,7 +164,9 @@ $-stops:
         }
 
         option:is(:hover, :focus-visible) {
-            background: woven.token(bg-hover);
+            background-color: transparent; // over the browser's own hover color
+
+            @include fill.hover;
         }
 
         option:focus-visible {

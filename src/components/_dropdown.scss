@@ -29,11 +29,13 @@
 //// @variable --wu-dropdown--MinWidth [10rem] - Minimum menu width @since 1.0.0
 //// @variable --wu-dropdown--MaxHeight [20rem] - Maximum menu height before it scrolls @since 1.0.0
 //// @state disabled | aria-disabled="true" - On an item: half opacity, no pointer events @since 1.0.0
-//// @state :popover-open - A plain trigger button right before the menu takes a hover look while it is open @since 1.0.0
+//// @state :popover-open - A plain trigger button right before the menu takes the pressed tint and the hover edge while it is open @since 1.0.0
 ////
 
 @use "@wovenui/core/mixins" as woven;
+@use "../edge";
 @use "../elevation";
+@use "../fill";
 @use "../focus";
 
 .wu-dropdown {
@@ -78,9 +80,13 @@
 }
 
 // Plain trigger while its menu is open; a caret trigger turns its caret, a filled one keeps its fill
-button:not(.caret, .brand, .danger):has(+ .wu-dropdown:popover-open) {
-    border-color: woven.token(border-control-hover);
-    background: woven.token(bg-hover);
+button:not(.caret, .brand, .danger, .link):has(+ .wu-dropdown:popover-open) {
+    @include fill.layer(fill.$pressed);
+    @include fill.forced-pressed;
+}
+
+button:not(.caret, .brand, .danger, .link, .quiet):has(+ .wu-dropdown:popover-open) {
+    border-color: edge.hover();
 }
 
 .wu-dropdown-item {
@@ -110,7 +116,7 @@ button:not(.caret, .brand, .danger):has(+ .wu-dropdown:popover-open) {
     }
 
     &:hover {
-        background: woven.token(bg-hover);
+        @include fill.hover;
     }
 
     // Inset ring, so the scrolling menu does not clip it

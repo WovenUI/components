@@ -1,0 +1,42 @@
+// Neutral fills shared by every component: text-regular layered over the control's own surface.
+// Outputs nothing on its own.
+@use "@wovenui/core/mixins" as woven;
+
+$hover: 4%;
+$pressed: 8%;
+$pressed-hover: 12%;
+
+// --wu-kit-fill strengthens the fills under data-contrast="high"
+@function color($percent, $ink: woven.token(text-regular)) {
+    @return color-mix(in srgb, #{$ink} calc(#{$percent} * var(--wu-kit-fill, 1)), transparent);
+}
+
+// Inside the edge, so it never tints a line
+@mixin layer($percent) {
+    background-image: linear-gradient(color($percent) 0 0), none;
+    background-clip: padding-box, border-box;
+}
+
+// Forced colors drop the fill, so the edge and the text carry the state
+@mixin forced-hover {
+    @media (forced-colors: active) {
+        border-color: Highlight;
+        color: Highlight;
+    }
+}
+
+@mixin forced-pressed {
+    @media (forced-colors: active) {
+        border-color: Highlight;
+        background: Highlight;
+        color: HighlightText;
+        forced-color-adjust: none;
+    }
+}
+
+@mixin hover {
+    color: woven.token(text-regular);
+
+    @include layer($hover);
+    @include forced-hover;
+}

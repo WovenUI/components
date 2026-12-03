@@ -85,6 +85,7 @@ The kit is one design system: judge a change on controls combined (toolbar, pagi
 - Arrow: one open chevron, the `wu-btn caret` shape, for selects, dropdowns and caret buttons. Table sort arrows are separate.
 - Segmented: a tray without an outer border and a raised thumb with a thin edge and a two-layer shadow (tight contact plus soft blur). No tint, brand ring or brand text.
 - Button group, pressed: fill only, 8% `text-regular` over `bg-surface`. Pressed text is `text-regular`, unpressed `text-muted`. No ring or tint, and one soft line between buttons, never doubled.
+- Neutral fills: one gray family, `text-regular` over the own surface: hover 4%, open or pressed 8%, pressed and hovered 12%. Text on them is `text-regular`. Exceptions: danger items, brand and danger fills, `aria-current`, selected rows, role tints, the segmented tray, the skeleton. A table row hover stays above its stripe.
 - Disabled button: the edge stays; the fill and content fade.
 - Colors: tokens, or a `color-mix()` of tokens, never a hex value. A hex in a request is a visual target to convert.
 - Boxed toolbar: 4% `text-regular` over the page (the table stripe tint), `radius-lg` corners, 3px padding plus the 1px border.

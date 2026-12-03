@@ -2,6 +2,7 @@
 // Two crossed bars in one clip-path: rotated hairlines snap to whole pixels and leave the center.
 // Outputs nothing on its own.
 @use "@wovenui/core/mixins" as woven;
+@use "fill";
 
 // Half the bar's diagonal cut, from its thickness
 $-d: calc(var(--wu-kit-cross-stroke) * 0.7071);
@@ -22,6 +23,19 @@ $-d: calc(var(--wu-kit-cross-stroke) * 0.7071);
 
         @media (forced-colors: active) {
             background: ButtonText;
+        }
+    }
+}
+
+@mixin hover {
+    background: fill.color(fill.$pressed, currentcolor);
+
+    @media (forced-colors: active) {
+        border-color: Highlight;
+        color: Highlight;
+
+        &::before {
+            background: Highlight;
         }
     }
 }

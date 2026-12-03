@@ -31,6 +31,7 @@
 ////
 
 @use "@wovenui/core/mixins" as woven;
+@use "../fill";
 @use "../focus";
 
 .wu-alert {
@@ -151,8 +152,7 @@
     }
 
     &:hover {
-        background: color-mix(in srgb, currentcolor 15%, transparent);
-        color: woven.token(text-regular);
+        @include fill.hover;
     }
 
     &:focus-visible {

@@ -29,6 +29,7 @@
 ////
 
 @use "@wovenui/core/mixins" as woven;
+@use "../fill";
 @use "../elevation";
 
 .wu-autocomplete {
@@ -82,7 +83,7 @@
     }
 
     &:hover {
-        background: woven.token(bg-hover);
+        @include fill.hover;
     }
 
     // Active option (aria-activedescendant): selected background and a start bar, so color is not the only signal

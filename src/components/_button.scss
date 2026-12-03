@@ -6,6 +6,8 @@
 ////
 //// Inside a `wu-field-group` or `wu-field-row` with `sm` or `lg`, a button without its own size takes the group size.
 ////
+//// A plain or quiet button gets a 4% tint of the text color on hover and 8% while pressed, over its own surface; `data-contrast="high"` makes both stronger.
+////
 //// A plain button takes the edge of its row: hard in `wu-field`, `wu-field-row` and `wu-field-group`, soft elsewhere.
 ////
 //// @since 1.0.0
@@ -41,6 +43,7 @@
 
 @use "@wovenui/core/mixins" as woven;
 @use "../edge";
+@use "../fill";
 @use "../focus";
 
 @function -fade($token, $keep: 50%) {
@@ -72,7 +75,12 @@
 
     &:hover {
         border-color: edge.hover();
-        background: woven.token(bg-hover);
+
+        @include fill.hover;
+    }
+
+    &:active {
+        @include fill.layer(fill.$pressed);
     }
 
     &:focus-visible {
@@ -171,7 +179,12 @@
 
     &:hover {
         border-color: transparent;
-        background: woven.token(bg-hover);
+
+        @include fill.hover;
+    }
+
+    &:active {
+        @include fill.layer(fill.$pressed);
     }
 }
 
@@ -246,6 +259,11 @@
         border-color: GrayText;
         color: GrayText;
     }
+}
+
+// After quiet, so its hover text never sits on the same color
+.wu-btn:not(.brand, .danger, .link):active {
+    @include fill.forced-pressed;
 }
 
 // Light line between the ring and a solid fill; after the states above, so it outranks their edges

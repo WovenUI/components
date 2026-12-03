@@ -1,6 +1,7 @@
 // Close button shared by modal, drawer and toast: a cross drawn from two bars.
 // Outputs nothing on its own; each component includes it in its close part.
 @use "@wovenui/core/mixins" as woven;
+@use "fill";
 @use "focus";
 
 @mixin button {
@@ -16,7 +17,7 @@
     background: transparent;
     color: woven.token(text-muted);
     cursor: pointer;
-    transition-property: background-color, color;
+    transition-property: color;
     transition-duration: woven.token(duration-150);
     transition-timing-function: woven.token(ease-out);
 
@@ -36,8 +37,7 @@
     }
 
     &:hover {
-        background: woven.token(bg-hover);
-        color: woven.token(text-regular);
+        @include fill.hover;
     }
 
     &:focus-visible {

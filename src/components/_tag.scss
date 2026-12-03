@@ -32,6 +32,7 @@
 
 @use "@wovenui/core/mixins" as woven;
 @use "../cross";
+@use "../fill";
 @use "../focus";
 
 $hues: "gray", "red", "blue", "green", "yellow", "purple", "pink";
@@ -73,7 +74,9 @@ $roles: "brand", "success", "danger", "warning", "info";
 
     &:hover {
         border-color: woven.token(border-control);
-        background: woven.token(bg-hover);
+
+        @include fill.layer(fill.$hover);
+        @include fill.forced-hover;
     }
 }
 
@@ -138,7 +141,7 @@ $roles: "brand", "success", "danger", "warning", "info";
     @include cross.bars;
 
     &:hover {
-        background: color-mix(in srgb, currentcolor 8%, transparent);
+        @include cross.hover;
     }
 }
 

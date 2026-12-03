@@ -52,7 +52,7 @@
 ////   </table>
 //// @modifier sm - Tighter cell padding @since 1.0.0
 //// @modifier striped - Tint on every second body row @since 1.0.0
-//// @modifier hover - Tint on the row under the pointer @since 1.0.0
+//// @modifier hover - Tint on the row under the pointer, stronger with `striped` @since 1.0.0
 //// @modifier bordered - Outer border with rounded corners and borders between cells @since 1.0.0
 //// @modifier sticky-header - Header cells stick to the top of the page, or of the scroll region when `--wu-table--MaxHeight` is set @since 1.0.0
 //// @modifier sticky-start | sticky-end - First or last column sticks inside a `wu-table-scroll` region, with an edge shadow on the scrolling side @since 1.0.0
@@ -73,12 +73,13 @@
 ////
 
 @use "@wovenui/core/mixins" as woven;
+@use "../fill";
 @use "../focus";
 
 $bg: var(--wu-table--Background, #{woven.token(bg-surface)});
 $shadow: color-mix(in srgb, #{woven.token(text-regular)} 15%, transparent);
 $tint: color-mix(in srgb, #{woven.token(text-regular)} 4%, transparent);
-$tint-hover: color-mix(in srgb, #{woven.token(text-regular)} 7%, transparent);
+$tint-strong: color-mix(in srgb, #{woven.token(text-regular)} 8%, transparent);
 
 // Row tint of a cell, read again by sticky cells so they stay opaque
 $row-tint: var(--wu-kit-table-tint, transparent);
@@ -267,8 +268,7 @@ $row-tint: var(--wu-kit-table-tint, transparent);
     }
 
     &:hover {
-        background: woven.token(bg-hover);
-        color: woven.token(text-regular);
+        @include fill.hover;
     }
 
     &:focus-visible {
@@ -296,9 +296,14 @@ $row-tint: var(--wu-kit-table-tint, transparent);
 }
 
 .wu-table.hover > tbody > tr:where(:hover) > * {
-    --wu-kit-table-tint: #{$tint-hover};
+    --wu-kit-table-tint: #{$tint};
 
     background: $row-tint;
+}
+
+// Striped: every hovered row stays above the stripe
+.wu-table:where(.striped).hover > tbody > tr:where(:hover) > * {
+    --wu-kit-table-tint: #{$tint-strong};
 }
 
 // Selected row: a checked wu-table-select checkbox, or aria-selected="true" in a role="grid" table.

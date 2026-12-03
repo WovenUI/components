@@ -58,6 +58,11 @@ $-levels: (
     @include -shadows(3);
 }
 
+// High contrast: neutral fills at twice the strength
+[data-contrast="high"] {
+    --wu-kit-fill: 2;
+}
+
 // Overlays start over, so a form inside one is hard wherever the overlay sits
 dialog,
 [popover] {

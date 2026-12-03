@@ -597,6 +597,7 @@
       "notes": [
         "A `button` element is the default; an `a` element with `wu-btn` looks the same for navigation.",
         "Inside a `wu-field-group` or `wu-field-row` with `sm` or `lg`, a button without its own size takes the group size.",
+        "A plain or quiet button gets a 4% tint of the text color on hover and 8% while pressed, over its own surface; `data-contrast=\"high\"` makes both stronger.",
         "A plain button takes the edge of its row: hard in `wu-field`, `wu-field-row` and `wu-field-group`, soft elsewhere."
       ],
       "since": "1.0.0",
@@ -1546,7 +1547,7 @@
           "names": [
             ":popover-open"
           ],
-          "description": "A plain trigger button right before the menu takes a hover look while it is open",
+          "description": "A plain trigger button right before the menu takes the pressed tint and the hover edge while it is open",
           "since": "1.0.0"
         }
       ],
@@ -3441,7 +3442,7 @@
           "names": [
             "hover"
           ],
-          "description": "Tint on the row under the pointer",
+          "description": "Tint on the row under the pointer, stronger with `striped`",
           "since": "1.0.0"
         },
         {

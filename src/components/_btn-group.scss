@@ -34,17 +34,10 @@
 
 @use "@wovenui/core/mixins" as woven;
 @use "../edge";
+@use "../fill";
 @use "../focus";
 
 $-edgeless: ".quiet, .link";
-
-// Fill inside the edge, so it never tints a line
-@mixin -fill($percent) {
-    $color: color-mix(in srgb, #{woven.token(text-regular)} #{$percent}, transparent);
-
-    background-image: linear-gradient($color, $color), none;
-    background-clip: padding-box, border-box;
-}
 
 .wu-btn-group {
     display: inline-flex;
@@ -75,13 +68,16 @@ $-edgeless: ".quiet, .link";
         color: woven.token(text-muted);
 
         &:hover {
-            color: woven.token(text-regular);
-
-            @include -fill(4%);
+            @include fill.hover;
 
             &:not(.quiet) {
                 background-color: woven.token(bg-surface);
             }
+        }
+
+        &:active {
+            @include fill.layer(fill.$pressed);
+            @include fill.forced-pressed;
         }
     }
 
@@ -89,7 +85,7 @@ $-edgeless: ".quiet, .link";
     > .wu-btn:is([aria-pressed="true"], :has(> input:checked)) {
         color: woven.token(text-regular);
 
-        @include -fill(8%);
+        @include fill.layer(fill.$pressed);
 
         &:not(#{$-edgeless}) {
             background-color: woven.token(bg-surface);
@@ -98,7 +94,7 @@ $-edgeless: ".quiet, .link";
         &:hover {
             color: woven.token(text-regular);
 
-            @include -fill(12%);
+            @include fill.layer(fill.$pressed-hover);
         }
     }
 
@@ -118,7 +114,7 @@ $-edgeless: ".quiet, .link";
     > .wu-btn:is([aria-pressed="true"]:is(:disabled, [aria-disabled="true"]):not([aria-busy="true"]), :has(> input:checked:disabled)) {
         color: color-mix(in srgb, #{woven.token(text-regular)} 50%, transparent);
 
-        @include -fill(4%);
+        @include fill.layer(fill.$hover);
     }
 }
 

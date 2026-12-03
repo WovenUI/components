@@ -288,8 +288,9 @@
     }
 
     &:hover {
-        background: color-mix(in srgb, currentcolor 8%, transparent);
         color: woven.token(text-regular);
+
+        @include cross.hover;
     }
 
     &:focus-visible {

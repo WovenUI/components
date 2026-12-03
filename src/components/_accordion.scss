@@ -33,6 +33,7 @@
 ////
 
 @use "@wovenui/core/mixins" as woven;
+@use "../fill";
 @use "../focus";
 
 .wu-accordion {
@@ -59,14 +60,13 @@
     font-weight: woven.token(font-weight-medium);
     list-style: none;
     cursor: pointer;
-    transition: background-color woven.token(duration-150) woven.token(ease-out);
 
     &::-webkit-details-marker {
         display: none;
     }
 
     &:hover {
-        background: woven.token(bg-hover);
+        @include fill.hover;
     }
 
     // Inset ring, so the bordered group does not clip it

@@ -60,6 +60,7 @@
 
 @use "@wovenui/core/mixins" as woven;
 @use "../elevation";
+@use "../fill";
 @use "../focus";
 
 .wu-sidebar {
@@ -157,13 +158,12 @@
     text-align: start;
     text-decoration: none;
     cursor: pointer;
-    transition-property: background-color, color;
+    transition-property: color;
     transition-duration: woven.token(duration-150);
     transition-timing-function: woven.token(ease-out);
 
     &:hover {
-        background: woven.token(bg-hover);
-        color: woven.token(text-regular);
+        @include fill.hover;
     }
 
     // Inset ring, so a scrolling sidebar does not clip it
