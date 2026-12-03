@@ -39,8 +39,12 @@
 ////
 
 @use "@wovenui/core/mixins" as woven;
+@use "../edge";
+@use "../focus";
 
 .wu-pagination {
+    @include edge.soft-row;
+
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -71,6 +75,10 @@
     &:hover {
         border-color: woven.token(brand-hover);
         background: woven.token(brand-hover);
+    }
+
+    &:focus-visible {
+        @include focus.line(woven.token(text-on-brand));
     }
 }
 

@@ -17,6 +17,8 @@ for (const part of [
 ]) {
     if (!has(part)) failures.push(`missing selector ${part}`);
 }
-const selected = rules.find((r) => r.includes('[aria-pressed=true]') && r.includes('> input:checked') && r.includes('bg-selected'));
-if (!selected) failures.push('aria-pressed and :checked do not share one selected rule');
+const pressed = rules.some((r) => r.includes('[aria-pressed=true]') && r.includes('> input:checked') && r.includes('linear-gradient(') && r.includes('8%'));
+if (!pressed) failures.push('aria-pressed and :checked do not share one pressed fill');
+if (!rules.some((r) => r.includes(':where([aria-pressed], :has(> input))') && r.includes('text-muted'))) failures.push('unpressed toggles are not muted');
+if (!rules.some((r) => /wu-btn-group:not\(\.vertical\) ?> ?\.wu-btn ?~/.test(r))) failures.push('buttons in a group do not share one line');
 fail('caret and checkable group', failures);

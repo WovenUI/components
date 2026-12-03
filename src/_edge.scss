@@ -1,0 +1,33 @@
+// Row edge shared by buttons and fields: soft by default, hard where --wu-kit-edge is 100%.
+// Outputs nothing on its own. A percentage inherits and the colors resolve on the control, so nested themes hold.
+@use "@wovenui/core/mixins" as woven;
+
+@function rest() {
+    @return color-mix(in srgb, #{woven.token(border-control)} var(--wu-kit-edge, 0%), #{woven.token(border-strong)});
+}
+
+@function hover() {
+    @return color-mix(in srgb, #{woven.token(border-control-hover)} var(--wu-kit-edge, 0%), #{woven.token(border-control)});
+}
+
+// Soft row: also holds the form rows inside it
+@mixin soft-row {
+    --wu-kit-edge: 0%;
+    --wu-kit-form-edge: 0%;
+}
+
+// Form row: hard, unless a soft row holds it
+@mixin form-row {
+    --wu-kit-edge: var(--wu-kit-form-edge, 100%);
+}
+
+// Field edge, also under the focus ring; invalid keeps core's edge
+@mixin field {
+    &:not([aria-invalid="true"], :user-invalid) {
+        border-color: rest();
+
+        &:hover:not(:disabled) {
+            border-color: hover();
+        }
+    }
+}

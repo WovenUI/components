@@ -40,6 +40,7 @@
 
 @use "@wovenui/core/mixins" as woven;
 @use "../close";
+@use "../elevation";
 
 .wu-modal {
     inset: 0;
@@ -53,8 +54,9 @@
     border-radius: woven.token(radius-lg);
     background: woven.token(bg-surface);
     color: woven.token(text-regular);
-    box-shadow: woven.token(shadow-xl);
     z-index: woven.token(z-modal);
+
+    @include elevation.surface(modal);
 
     &[open] {
         display: flex;

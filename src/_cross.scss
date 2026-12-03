@@ -1,0 +1,27 @@
+// Thin cross for the small remove and clear buttons; the button is a grid that centers it.
+// Two crossed bars in one clip-path: rotated hairlines snap to whole pixels and leave the center.
+// Outputs nothing on its own.
+@use "@wovenui/core/mixins" as woven;
+
+// Half the bar's diagonal cut, from its thickness
+$-d: calc(var(--wu-kit-cross-stroke) * 0.7071);
+
+@mixin bars {
+    &::before {
+        --wu-kit-cross-stroke: #{woven.token(border-width-1)};
+
+        content: "";
+        inline-size: woven.token(space-2);
+        block-size: woven.token(space-2);
+        background: currentcolor;
+        clip-path: polygon(0 $-d, $-d 0, 50% calc(50% - #{$-d}), calc(100% - #{$-d}) 0, 100% $-d, calc(50% + #{$-d}) 50%, 100% calc(100% - #{$-d}), calc(100% - #{$-d}) 100%, 50% calc(50% + #{$-d}), $-d 100%, 0 calc(100% - #{$-d}), calc(50% - #{$-d}) 50%);
+
+        @media (resolution >= 2dppx) {
+            --wu-kit-cross-stroke: calc(1.5 * #{woven.token(border-width-1)});
+        }
+
+        @media (forced-colors: active) {
+            background: ButtonText;
+        }
+    }
+}

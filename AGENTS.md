@@ -77,6 +77,23 @@ dist/               Build output
 
 Calm by default. Motion is opt-in with the compound word `animated` (`wu-btn-group animated`) or `wu-animated` on an ancestor, always inside `@media (prefers-reduced-motion: no-preference)`. The skeleton shimmer is opt-in the same way. JS motion uses the `animated()` check in `src/js/util.js`.
 
+### Look
+
+The kit is one design system: judge a change on controls combined (toolbar, pagination, form, card), in light and dark, never on one component alone. Each control has one way of standing out: an edge, a fill or a raised surface.
+
+- Edges: controls side by side share one edge at rest and one on hover. Form rows (`wu-field`, `wu-field-row`, `wu-field-group`) are hard: `border-control`, hover `border-control-hover`, for the fields and the plain buttons beside them. Every other row (toolbar, pagination, page header, a control alone) is soft: `border-strong`, hover `border-control`. A toolbar stays soft with a `wu-field` inside it; a form in a dialog or popover stays hard. Checkboxes and radios are always hard. A soft input needs a visible label, or an icon with a readable placeholder.
+- Arrow: one open chevron, the `wu-btn caret` shape, for selects, dropdowns and caret buttons. Table sort arrows are separate.
+- Segmented: a tray without an outer border and a raised thumb with a thin edge and a two-layer shadow (tight contact plus soft blur). No tint, brand ring or brand text.
+- Button group, pressed: fill only, 8% `text-regular` over `bg-surface`. Pressed text is `text-regular`, unpressed `text-muted`. No ring or tint, and one soft line between buttons, never doubled.
+- Disabled button: the edge stays; the fill and content fade.
+- Colors: tokens, or a `color-mix()` of tokens, never a hex value. A hex in a request is a visual target to convert.
+- Boxed toolbar: 4% `text-regular` over the page (the table stripe tint), `radius-lg` corners, 3px padding plus the 1px border.
+- Section lines (divider, toolbar separator, timeline rail, divided page header and form actions): 2px, `border-regular`. Box, inner and frame lines stay 1px.
+- Focus ring: one ring, `border-focus-width` at offset 0, on every standalone control. Brand and danger fills add a thin light line inside the ring. Rows in a clipped container (menu items, sidebar links, tabs, accordion, table cells) keep the ring inside. A segmented ring hugs the thumb.
+- Small cross buttons (tag remove, input clear): one drawn cross, 8% `currentcolor` hover fill, the same gap to the edge on the block sides and the end.
+- Shadows: one five-level scale (raised, card, hover, overlay, modal), each a tight contact layer plus a soft blur. Dark adds a lighter top edge. The soft border stays.
+- Nested corners: outer radius = inner radius + padding + border width.
+
 ### Icons
 
 - The kit ships no icons and no icon library or component.

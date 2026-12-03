@@ -74,7 +74,7 @@ Calm by default. Motion is opt-in with the compound word `animated` (`wu-btn-gro
 - `progress`: Horizontal progress bar on the native `progress` element.
 - `radio`: Radio button with a label, drawn from the native input.
 - `segmented`: Radio group shown as connected segments, one selected at a time.
-- `select`: Native `select` with the kit input look and a drawn arrow.
+- `select`: Native `select` with the kit input look and the open chevron of the caret button.
 - `sidebar`: Vertical navigation with sections, link lists and collapsible groups.
 - `skeleton`: Placeholder shapes shown while content loads.
 - `spinner`: Loading ring in the current text color, with an overlay for busy regions.
@@ -451,6 +451,8 @@ Wrap an ordered list in a `nav` with an `aria-label`, and mark the last item wit
 
 Joins buttons into one segmented control, as a split button, a toggle set or a radio set.
 
+One line parts two neighbors. Toggles are buttons with `aria-pressed` or labels with an input; only their unpressed text is muted, so split buttons and plain actions keep theirs. Give every toggle in a group `aria-pressed`, `true` or `false`.
+
 Split divider: use `brand`, `danger` or `quiet` on both buttons of a pair. Checkable: use `role="group"` with checkboxes or `role="radiogroup"` with radios.
 
 The checked label takes the `aria-pressed` look; arrow keys are native for radios. `animated` on a button gives it the press from `wu-btn`.
@@ -496,7 +498,7 @@ The checked label takes the `aria-pressed` look; arrow keys are native for radio
 
 | State | Description | Since |
 | --- | --- | --- |
-| `aria-pressed="true"` | Toggle on: selected tint and an inner ring; a checked input inside the label does the same | 1.0.0 |
+| `aria-pressed="true"` | Toggle on: a gray fill and regular text, while the other toggles are muted; a checked input inside the label does the same | 1.0.0 |
 
 ## button
 
@@ -505,6 +507,8 @@ Buttons for actions, in roles and sizes, with a caret for menus and split button
 A `button` element is the default; an `a` element with `wu-btn` looks the same for navigation.
 
 Inside a `wu-field-group` or `wu-field-row` with `sm` or `lg`, a button without its own size takes the group size.
+
+A plain button takes the edge of its row: hard in `wu-field`, `wu-field-row` and `wu-field-group`, soft elsewhere.
 
 - Root class: `wu-btn`
 - Sass entry: `@use "@wovenui/components/button";`
@@ -557,8 +561,8 @@ Inside a `wu-field-group` or `wu-field-row` with `sm` or `lg`, a button without 
 
 | State | Description | Since |
 | --- | --- | --- |
-| `disabled`, `aria-disabled="true"` | Half opacity, no pointer events | 1.0.0 |
-| `aria-busy="true"` | Loading: blocks pointer clicks and keeps full opacity | 1.0.0 |
+| `disabled`, `aria-disabled="true"` | The fill and content fade, the edge stays, no pointer events | 1.0.0 |
+| `aria-busy="true"` | Loading: blocks pointer clicks and keeps the full look, also while disabled | 1.0.0 |
 | `:popover-open` | The caret turns while the popover right after the button is open | 1.0.0 |
 
 ## card
@@ -870,7 +874,7 @@ Use a `dl`; wrap each pair in a `div` for divided, bordered and column layouts.
 
 Horizontal or vertical separator line, optionally with a text label between two lines.
 
-Use an `hr` element. `aria-orientation="vertical"` turns it into a vertical line between inline items. With content, the text is read and the lines are decoration.
+The line is 2px, as the `wu-timeline` rail. Use an `hr` element. `aria-orientation="vertical"` turns it into a vertical line between inline items. With content, the text is read and the lines are decoration.
 
 - Root class: `wu-divider`
 - Sass entry: `@use "@wovenui/components/divider";`
@@ -1147,6 +1151,8 @@ Group of fields in a `fieldset`, stacked by default or side by side.
 
 Use a `fieldset` with a `legend` of class `wu-field-group-legend`. The legend gets the field's required marker when a required control sits in the group outside a `wu-field` and outside any nested `wu-field-group`, such as a required radio set. A `sm` or `lg` on the group sizes the inputs, affixes and buttons inside it that have no size of their own; that rule lives in the input and button partials.
 
+Controls and plain buttons inside take the hard edge, except in a `wu-toolbar`.
+
 - Root class: `wu-field-group`
 - Sass entry: `@use "@wovenui/components/field-group";`
 - Needs: none
@@ -1254,6 +1260,8 @@ A field row is for filter bars and inline forms where labels show, not for toolb
 
 A `sm` or `lg` on the row sizes the inputs, selects and buttons inside it that have no size of their own; that rule lives in each control's partial.
 
+Controls and plain buttons inside take the hard edge, except in a `wu-toolbar`.
+
 - Root class: `wu-field-row`
 - Sass entry: `@use "@wovenui/components/field-row";`
 - Needs: none
@@ -1295,6 +1303,8 @@ The required marker comes from `required` or `aria-required="true"` on the contr
 `live` reserves one message line, so a message that appears does not move the layout. Validate on blur or on submit; the error then replaces the hint in the same slot. Reserve the line only in forms that validate while the user types.
 
 `floating` needs `placeholder=" "` on the input and is not used with `horizontal`. `horizontal` puts the label beside the control from the `sm` breakpoint up.
+
+Controls and plain buttons inside take the hard edge, except in a `wu-toolbar`.
 
 - Root class: `wu-field`
 - Sass entry: `@use "@wovenui/components/field";`
@@ -1465,7 +1475,7 @@ Works as a `div` with `dt` and `dd` inside a `dl`.
 
 Joined row of text addons, an input and buttons that share one border and radius.
 
-Size the children (`wu-input sm`, `wu-btn sm`); addons stretch to the row height. Default buttons take the field border; `brand`, `danger`, `quiet` and `link` buttons keep their own look. The hovered, focused or invalid control rises above its neighbors.
+Size the children (`wu-input sm`, `wu-btn sm`); addons stretch to the row height. Addons, fields and default buttons share the edge of their row, soft or, in a form row, hard; `brand`, `danger`, `quiet` and `link` buttons keep their own look. The hovered, focused or invalid control rises above its neighbors.
 
 - Root class: `wu-input-group`
 - Sass entry: `@use "@wovenui/components/input-group";`
@@ -1502,6 +1512,8 @@ Text input in three sizes, with disabled, read-only and invalid looks, plus pref
 Core base already sets the border, background, hover, focus ring, invalid border, disabled look, placeholder color, padding and the md height; the kit adds the radius, type size and sizes.
 
 `wu-input-affix` draws the box and the input inside goes bare. Prefix and suffix sit on the inline start and end, so they swap in right-to-left pages. A `wu-select` can replace the input. `sm` and `lg` go on the wrapper. `wu-input-clear` is started by the kit script: it shows while the field has text, clears it and refocuses.
+
+The edge is soft by default, as on a button, and hard in `wu-field`, `wu-field-row` and `wu-field-group`; a `wu-toolbar` stays soft. Focus and invalid keep core's edge. A soft field needs a visible label, or an icon with a placeholder.
 
 - Root class: `wu-input`
 - Sass entry: `@use "@wovenui/components/input";`
@@ -1543,7 +1555,7 @@ Core base already sets the border, background, hover, focus ring, invalid border
 | `wu-input-affix` | Wrapper that draws the field box around a bare input or select, with a prefix, suffix and clear button | 1.0.0 |
 | `wu-input-prefix` | Content before the input, such as an icon or currency symbol | 1.0.0 |
 | `wu-input-suffix` | Content after the input, such as a unit | 1.0.0 |
-| `wu-input-clear` | Clear button inside the affix; an empty button shows a multiplication sign; give it an `aria-label` | 1.0.0 |
+| `wu-input-clear` | Clear button inside the affix; an empty button draws a thin cross; give it an `aria-label` | 1.0.0 |
 
 ### States
 
@@ -2039,6 +2051,8 @@ Radio group shown as connected segments, one selected at a time.
 
 Arrow keys move the choice natively, and segments share the width equally. A `div` with `role="radiogroup"` and an `aria-label` works instead of a `fieldset`.
 
+The tray is a translucent gray without a border, so it shows on the page, on a card and in a boxed toolbar.
+
 Type follows the button: `xs`, `sm` and `md` for `sm`, default and `lg`. The animated thumb supports up to six label segments.
 
 - Root class: `wu-segmented`
@@ -2076,18 +2090,20 @@ Type follows the button: `xs`, `sm` and `md` for `sm`, default and `lg`. The ani
 
 | State | Description | Since |
 | --- | --- | --- |
-| `:checked` | The selected segment takes the button group pressed look: selected tint, brand text and an inner brand ring | 1.0.0 |
+| `:checked` | The selected segment rises from the tray: raised surface, thin edge, soft shadow and regular text | 1.0.0 |
 | `disabled` | Half opacity on that segment | 1.0.0 |
 
 ## select
 
-Native `select` with the kit input look and a drawn arrow.
+Native `select` with the kit input look and the open chevron of the caret button.
 
 Core base already sets the border, background, hover, focus ring, invalid border, disabled look, padding and the default height. List boxes (`multiple` or `size`) keep their natural height and have no arrow.
 
 Where `appearance: base-select` is supported, the picker matches the kit; other browsers keep the native list.
 
 Inside a `wu-field-group`, `wu-field-row` or `wu-pagination` with `sm` or `lg`, a select without its own size takes that size.
+
+The edge is soft by default, as on a button, and hard in `wu-field`, `wu-field-row` and `wu-field-group`; a `wu-toolbar` stays soft. Focus and invalid keep core's edge. A soft field needs a visible label, or an icon with a placeholder.
 
 - Root class: `wu-select`
 - Sass entry: `@use "@wovenui/components/select";`
@@ -2121,7 +2137,7 @@ Inside a `wu-field-group`, `wu-field-row` or `wu-pagination` with `sm` or `lg`, 
 
 | Variable | Default | Description | Since |
 | --- | --- | --- | --- |
-| `--wu-select--ArrowColor` | `var(--wu-text-muted)` | Color of the arrow | 1.0.0 |
+| `--wu-select--ArrowColor` | `currentcolor` | Color of the arrow | 1.0.0 |
 
 ### States
 
@@ -2134,7 +2150,7 @@ Inside a `wu-field-group`, `wu-field-row` or `wu-pagination` with `sm` or `lg`, 
 
 Vertical navigation with sections, link lists and collapsible groups.
 
-Use a `nav` with an `aria-label`, and mark the current link with `aria-current="page"`. A collapsible group is a `details` with the `wu-sidebar-group` class and a `summary` with `wu-sidebar-toggle`; the toggle may also be a `button` with `aria-expanded`.
+Use a `nav` with an `aria-label`, and mark the current link with `aria-current="page"`. A collapsible group is a `details` with the `wu-sidebar-group` class and a `summary` with `wu-sidebar-toggle`; the toggle may also be a `button` with `aria-expanded` in a `div` with `wu-sidebar-group`, next to a list your script shows and hides with `hidden`.
 
 On narrow screens put the sidebar in a `dialog` with `wu-drawer inline-start`, where it fills the drawer.
 
@@ -2198,7 +2214,7 @@ Icon rail: add `collapsed`; each link holds an `svg` and a `wu-sidebar-label`, s
 | `wu-sidebar-section` | Group of a heading and a list | 1.0.0 |
 | `wu-sidebar-heading` | Small muted section heading | 1.0.0 |
 | `wu-sidebar-list` | Vertical list of links; nested inside a group it is indented | 1.0.0 |
-| `wu-sidebar-group` | A `details` element that collapses a nested list | 1.0.0 |
+| `wu-sidebar-group` | A `details` element, or a `div` around a button toggle, that collapses a nested list | 1.0.0 |
 | `wu-sidebar-toggle` | Row that opens or closes a group, with a chevron | 1.0.0 |
 | `wu-sidebar-link` | Navigation link row | 1.0.0 |
 | `wu-sidebar-label` | Text label of a link; hidden and shown as a tooltip when collapsed | 1.0.0 |
@@ -2617,6 +2633,8 @@ Core base already styles a `textarea` like an input (border, focus ring, invalid
 
 Growth uses `field-sizing: content`, and `rows` is ignored there.
 
+The edge is soft by default, as on a button, and hard in `wu-field`, `wu-field-row` and `wu-field-group`; a `wu-toolbar` stays soft. Focus and invalid keep core's edge. A soft field needs a visible label, or an icon with a placeholder.
+
 - Root class: `wu-textarea`
 - Sass entry: `@use "@wovenui/components/textarea";`
 - Needs: none
@@ -2860,7 +2878,7 @@ The track is 2.25em by 1.25em with a 1em thumb, so it follows the text size: the
 
 Wrapping row of controls, with groups, separators, an end group and a boxed variant.
 
-A toolbar holds controls of one height, so it lines up by itself. Inputs and selects size to their content, up to `16rem`. Status displays such as tags and badges go outside the row.
+A toolbar holds controls of one height, so it lines up by itself. Inputs and selects size to their content, up to `16rem`, and an input group up to `24rem`. Every control shares the soft button edge at rest and on hover, also inside a `wu-field`; a form in a dialog or popover keeps the hard field edge. Status displays such as tags and badges go outside the row.
 
 Put bare `wu-input` and `wu-select` in a toolbar, each with an `aria-label`, or a placeholder plus an `aria-label`. Never wrap them in `wu-field`: a label line, visible or visually hidden, keeps its height and pushes the control below its neighbors.
 
@@ -2898,7 +2916,7 @@ Put bare `wu-input` and `wu-select` in a toolbar, each with an `aria-label`, or 
 
 | Modifier | Description | Since |
 | --- | --- | --- |
-| `boxed` | Border, padding and the alternate background | 1.0.0 |
+| `boxed` | Border, a thin padding and a light tint of the text color | 1.0.0 |
 | `sm` | Smaller gap | 1.0.0 |
 
 ### Parts

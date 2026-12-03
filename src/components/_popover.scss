@@ -36,6 +36,7 @@
 ////
 
 @use "@wovenui/core/mixins" as woven;
+@use "../elevation";
 
 .wu-popover {
     inset: 0;
@@ -51,8 +52,9 @@
     color: woven.token(text-regular);
     font-size: woven.token(font-size-sm);
     line-height: woven.token(line-height-normal);
-    box-shadow: woven.token(shadow-lg);
     z-index: woven.token(z-popover);
+
+    @include elevation.surface(overlay);
 
     > :first-child {
         margin-block-start: 0;

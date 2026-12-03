@@ -6,6 +6,8 @@
 ////
 //// Inside a `wu-field-group` or `wu-field-row` with `sm` or `lg`, a button without its own size takes the group size.
 ////
+//// A plain button takes the edge of its row: hard in `wu-field`, `wu-field-row` and `wu-field-group`, soft elsewhere.
+////
 //// @since 1.0.0
 //// @needs none
 //// @js none
@@ -32,12 +34,18 @@
 //// @modifier sm | lg - Small or large control height and font size @since 1.0.0
 //// @modifier animated - Spring press scale when the user allows motion; `wu-animated` on an ancestor or `wu-btn-group animated` does the same @since 1.0.0
 //// @variable --wu-btn--CaretSize [0.4em] - Size of the caret @since 1.0.0
-//// @state disabled | aria-disabled="true" - Half opacity, no pointer events @since 1.0.0
-//// @state aria-busy="true" - Loading: blocks pointer clicks and keeps full opacity @since 1.0.0
+//// @state disabled | aria-disabled="true" - The fill and content fade, the edge stays, no pointer events @since 1.0.0
+//// @state aria-busy="true" - Loading: blocks pointer clicks and keeps the full look, also while disabled @since 1.0.0
 //// @state :popover-open - The caret turns while the popover right after the button is open @since 1.0.0
 ////
 
 @use "@wovenui/core/mixins" as woven;
+@use "../edge";
+@use "../focus";
+
+@function -fade($token, $keep: 50%) {
+    @return color-mix(in srgb, woven.token($token) $keep, transparent);
+}
 
 .wu-btn {
     display: inline-flex;
@@ -45,8 +53,9 @@
     justify-content: center;
     gap: woven.token(space-2);
     min-height: woven.token(control-height-md);
+    padding-block: 0;
     padding-inline: woven.token(control-padding-inline-md);
-    border: woven.token(border-width-1) solid woven.token(border-strong);
+    border: woven.token(border-width-1) solid edge.rest();
     border-radius: woven.token(radius-md);
     background: woven.token(bg-surface);
     color: woven.token(text-regular);
@@ -62,23 +71,21 @@
     transition-timing-function: woven.token(ease-out);
 
     &:hover {
-        border-color: woven.token(border-control);
+        border-color: edge.hover();
         background: woven.token(bg-hover);
     }
 
     &:focus-visible {
-        outline: woven.token(border-focus-width) solid woven.token(border-focus);
-        outline-offset: woven.token(border-focus-offset);
+        @include focus.ring;
     }
 
     &:disabled,
     &[aria-disabled="true"] {
-        opacity: woven.token(opacity-50);
+        opacity: 1;
         pointer-events: none;
     }
 
     &[aria-busy="true"] {
-        opacity: 1;
         pointer-events: none;
     }
 }
@@ -203,6 +210,49 @@
         color: woven.token(text-link-hover);
         text-decoration: underline;
         text-underline-offset: 0.2em;
+    }
+}
+
+// Disabled: the fill and content fade, the edge stays; a busy button keeps its full look
+.wu-btn:is(:disabled, [aria-disabled="true"]):not([aria-busy="true"]) {
+    background: -fade(bg-surface);
+    color: -fade(text-regular);
+
+    @each $role in (brand, danger) {
+        &.#{$role} {
+            border-color: -fade($role, 30%);
+            background: -fade($role);
+            color: -fade(text-on-#{$role}, 75%);
+        }
+
+        &.#{$role}.subtle {
+            border-color: woven.token(#{$role}-border);
+            background: -fade(#{$role}-subtle);
+            color: -fade(text-#{$role});
+        }
+    }
+
+    &:is(.quiet, .link) {
+        background: transparent;
+    }
+
+    &.link {
+        color: -fade(text-link);
+    }
+}
+
+@media (forced-colors: active) {
+    .wu-btn:is(:disabled, [aria-disabled="true"]):not([aria-busy="true"]) {
+        border-color: GrayText;
+        color: GrayText;
+    }
+}
+
+// Light line between the ring and a solid fill; after the states above, so it outranks their edges
+@each $role in (brand, danger) {
+    .wu-btn.#{$role}:not(.subtle):focus-visible,
+    .wu-btn.#{$role}.subtle:focus-visible:is(:hover, :active) {
+        @include focus.line(woven.token(text-on-#{$role}));
     }
 }
 

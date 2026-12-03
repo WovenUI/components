@@ -41,6 +41,8 @@
 ////
 
 @use "@wovenui/core/mixins" as woven;
+@use "../elevation";
+@use "../focus";
 
 .wu-topbar {
     position: relative;
@@ -69,8 +71,7 @@
     white-space: nowrap;
 
     &:focus-visible {
-        outline: woven.token(border-focus-width) solid woven.token(border-focus);
-        outline-offset: woven.token(border-focus-offset);
+        @include focus.ring;
     }
 }
 
@@ -117,8 +118,7 @@
 
     // Inset ring, so the scrolling nav does not clip it
     &:focus-visible {
-        outline: woven.token(border-focus-width) solid woven.token(border-focus);
-        outline-offset: calc(-1 * #{woven.token(border-focus-width)});
+        @include focus.inset-ring;
     }
 
     &[aria-current="page"] {
@@ -156,7 +156,7 @@
             content: "";
             position: absolute;
             inset: 0;
-            box-shadow: woven.token(shadow-md);
+            box-shadow: elevation.shadow(hover);
             opacity: 0;
             pointer-events: none;
         }

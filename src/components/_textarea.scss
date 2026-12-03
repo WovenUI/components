@@ -6,6 +6,8 @@
 ////
 //// Growth uses `field-sizing: content`, and `rows` is ignored there.
 ////
+//// The edge is soft by default, as on a button, and hard in `wu-field`, `wu-field-row` and `wu-field-group`; a `wu-toolbar` stays soft. Focus and invalid keep core's edge. A soft field needs a visible label, or an icon with a placeholder.
+////
 //// @since 1.0.0
 //// @needs none
 //// @js none
@@ -24,8 +26,11 @@
 ////
 
 @use "@wovenui/core/mixins" as woven;
+@use "../edge";
 
 .wu-textarea {
+    @include edge.field;
+
     display: block;
     min-height: var(--wu-textarea--MinHeight, calc(3lh + 2 * #{woven.token(space-2)} + 2 * #{woven.token(border-width-1)}));
     max-height: var(--wu-textarea--MaxHeight, calc(12lh + 2 * #{woven.token(space-2)} + 2 * #{woven.token(border-width-1)}));

@@ -29,6 +29,7 @@
 ////
 
 @use "@wovenui/core/mixins" as woven;
+@use "../elevation";
 
 .wu-autocomplete {
     position: relative;
@@ -51,7 +52,8 @@
     background: woven.token(bg-raised);
     color: woven.token(text-regular);
     font-size: woven.token(font-size-sm);
-    box-shadow: woven.token(shadow-lg);
+
+    @include elevation.surface(overlay);
 }
 
 .wu-autocomplete-list {

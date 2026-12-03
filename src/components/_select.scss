@@ -1,12 +1,14 @@
 ////
 //// @component wu-select
-//// Native `select` with the kit input look and a drawn arrow.
+//// Native `select` with the kit input look and the open chevron of the caret button.
 ////
 //// Core base already sets the border, background, hover, focus ring, invalid border, disabled look, padding and the default height. List boxes (`multiple` or `size`) keep their natural height and have no arrow.
 ////
 //// Where `appearance: base-select` is supported, the picker matches the kit; other browsers keep the native list.
 ////
 //// Inside a `wu-field-group`, `wu-field-row` or `wu-pagination` with `sm` or `lg`, a select without its own size takes that size.
+////
+//// The edge is soft by default, as on a button, and hard in `wu-field`, `wu-field-row` and `wu-field-group`; a `wu-toolbar` stays soft. Focus and invalid keep core's edge. A soft field needs a visible label, or an icon with a placeholder.
 ////
 //// @since 1.0.0
 //// @needs none
@@ -22,17 +24,31 @@
 ////     <option>Oldest</option>
 ////   </select>
 //// @modifier sm | lg - Smaller or larger control height, padding and font size @since 1.0.0
-//// @variable --wu-select--ArrowColor [var(--wu-text-muted)] - Color of the arrow @since 1.0.0
+//// @variable --wu-select--ArrowColor [currentcolor] - Color of the arrow @since 1.0.0
 //// @state disabled - Not-allowed cursor on top of core disabled look @since 1.0.0
 //// @state aria-invalid="true" | :user-invalid - Danger edge doubled to two pixels, so the change is not color alone @since 1.0.0
 ////
 
 @use "@wovenui/core/mixins" as woven;
+@use "../edge";
+@use "../elevation";
+@use "../focus";
 
-$-arrow: 0.3125rem;
-$-arrow-color: var(--wu-select--ArrowColor, #{woven.token(text-muted)});
+$-arrow-color: var(--wu-select--ArrowColor, currentcolor);
+
+// Chevron of wu-btn.caret: 0.4em box turned by 45deg, whole pixels so the two halves meet
+$-half: round(0.283em, 1px);
+$-height: calc(#{$-half} + 2px);
+$-line-start: calc(50% + 0.707px - var(--wu-kit-arrow-stroke) / 2);
+$-line-end: calc(50% + 0.707px + var(--wu-kit-arrow-stroke) / 2);
+$-stops:
+    transparent calc(#{$-line-start} - 0.5px),
+    $-arrow-color calc(#{$-line-start} + 0.5px) calc(#{$-line-end} - 0.5px),
+    transparent calc(#{$-line-end} + 0.5px);
 
 .wu-select {
+    @include edge.field;
+
     border-radius: woven.token(radius-md);
     font-size: woven.token(font-size-sm);
     line-height: woven.token(line-height-normal);
@@ -59,22 +75,25 @@ $-arrow-color: var(--wu-select--ArrowColor, #{woven.token(text-muted)});
     }
 }
 
-// Single-line select: CSS triangle arrow from two gradient halves at the inline end
+// Single-line select: chevron from two gradient halves at the inline end
 .wu-select:not([multiple], [size]:not([size="1"])) {
-    padding-inline-end: calc(#{woven.token(control-padding-inline-md)} + 2 * #{$-arrow} + #{woven.token(space-2)});
-    background-image: linear-gradient(45deg, transparent 50%, #{$-arrow-color} 50%), linear-gradient(135deg, #{$-arrow-color} 50%, transparent 50%);
+    --wu-kit-arrow-end: #{woven.token(control-padding-inline-md)};
+    --wu-kit-arrow-stroke: round(down, 0.125em, 1px);
+
+    padding-inline-end: calc(var(--wu-kit-arrow-end) + 2 * #{$-half} + #{woven.token(space-2)});
+    background-image: linear-gradient(45deg, $-stops), linear-gradient(-45deg, $-stops);
     background-position:
-        calc(100% - #{woven.token(control-padding-inline-md)} - #{$-arrow}) 50%,
-        calc(100% - #{woven.token(control-padding-inline-md)}) 50%;
-    background-size: $-arrow $-arrow;
+        right calc(var(--wu-kit-arrow-end) + #{$-half}) top calc(50% + 1px),
+        right var(--wu-kit-arrow-end) top calc(50% + 1px);
+    background-size: $-half $-height;
     background-repeat: no-repeat;
     appearance: none;
     cursor: pointer;
 
     &:dir(rtl) {
         background-position:
-            woven.token(control-padding-inline-md) 50%,
-            calc(#{woven.token(control-padding-inline-md)} + #{$-arrow}) 50%;
+            left var(--wu-kit-arrow-end) top calc(50% + 1px),
+            left calc(var(--wu-kit-arrow-end) + #{$-half}) top calc(50% + 1px);
     }
 
     &:disabled {
@@ -92,10 +111,19 @@ $-arrow-color: var(--wu-select--ArrowColor, #{woven.token(text-muted)});
     font-size: woven.token(font-size-md);
 }
 
+// Borders snap to device pixels, so the chevron stroke does too
+@media (resolution >= 2dppx) {
+    .wu-select:not([multiple], [size]:not([size="1"])) {
+        --wu-kit-arrow-stroke: round(down, 0.125em, 0.5px);
+    }
+}
+
 // Height and centered text for the class and the field-group cascade, one rule
 @each $size, $font in ("sm": "font-size-xs", "lg": "font-size-md") {
     .wu-select.#{$size}:not([multiple], [size]:not([size="1"])),
     :where(.wu-field-group.#{$size}, .wu-field-row.#{$size}, .wu-pagination.#{$size}) .wu-select:not(.sm, .lg, .wu-input-affix > *, [multiple], [size]:not([size="1"])) {
+        --wu-kit-arrow-end: #{woven.token(control-padding-inline-#{$size})};
+
         height: woven.token(control-height-#{$size});
         padding-block: round(down, calc((#{woven.token(control-height-#{$size})} - 2 * #{woven.token(border-width-1)} - #{woven.token(#{$font})} * #{woven.token(line-height-normal)}) / 2), 1px);
     }
@@ -121,9 +149,10 @@ $-arrow-color: var(--wu-select--ArrowColor, #{woven.token(text-muted)});
             border: woven.token(border-width-1) solid woven.token(border-regular);
             border-radius: woven.token(radius-md);
             background: woven.token(bg-raised);
-            box-shadow: woven.token(shadow-lg);
             color: woven.token(text-regular);
             appearance: base-select;
+
+            @include elevation.surface(overlay);
         }
 
         option {
@@ -135,6 +164,10 @@ $-arrow-color: var(--wu-select--ArrowColor, #{woven.token(text-muted)});
 
         option:is(:hover, :focus-visible) {
             background: woven.token(bg-hover);
+        }
+
+        option:focus-visible {
+            @include focus.inset-ring;
         }
 
         option:checked {

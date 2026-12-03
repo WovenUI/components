@@ -47,6 +47,7 @@
 
 @use "@wovenui/core/mixins" as woven;
 @use "../close";
+@use "../elevation";
 
 .wu-drawer {
     position: fixed;
@@ -62,7 +63,7 @@
     border-inline-start: woven.token(border-width-1) solid woven.token(border-regular);
     background: woven.token(bg-surface);
     color: woven.token(text-regular);
-    box-shadow: woven.token(shadow-xl);
+    box-shadow: elevation.shadow(modal);
     z-index: woven.token(z-drawer);
 
     &[open] {
@@ -108,10 +109,12 @@
     max-inline-size: none;
     max-block-size: var(--wu-drawer--MaxHeight, 75dvh);
     border-inline-start: 0;
-    border-block-start: woven.token(border-width-1) solid woven.token(border-regular);
+    border-block-start: woven.token(border-width-1) solid;
     border-start-start-radius: woven.token(radius-lg);
     border-start-end-radius: woven.token(radius-lg);
     padding-block-end: env(safe-area-inset-bottom, 0);
+
+    @include elevation.surface(modal-up);
 }
 
 .wu-drawer-header,

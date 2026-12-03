@@ -33,6 +33,7 @@
 ////
 
 @use "@wovenui/core/mixins" as woven;
+@use "../focus";
 
 .wu-accordion {
     border: woven.token(border-width-1) solid woven.token(border-regular);
@@ -70,8 +71,7 @@
 
     // Inset ring, so the bordered group does not clip it
     &:focus-visible {
-        outline: woven.token(border-focus-width) solid woven.token(border-focus);
-        outline-offset: calc(-1 * #{woven.token(border-focus-width)});
+        @include focus.inset-ring;
     }
 
     // Chevron drawn with two borders: down when closed, up when open
@@ -119,6 +119,7 @@
             .wu-accordion-item::details-content {
                 block-size: 0;
                 overflow: clip;
+                overflow-clip-margin: woven.token(border-focus-width); // room for a focus ring
                 transition:
                     block-size woven.token(duration-200) woven.token(ease-out),
                     content-visibility woven.token(duration-200) allow-discrete;

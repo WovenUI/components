@@ -32,8 +32,11 @@
 ////
 
 @use "@wovenui/core/mixins" as woven;
+@use "../edge";
 
 .wu-page-header {
+    @include edge.soft-row;
+
     display: flex;
     flex-wrap: wrap;
     align-items: flex-start;
@@ -81,5 +84,5 @@
 
 .wu-page-header.divided {
     padding-block-end: woven.token(space-4);
-    border-block-end: woven.token(border-width-1) solid woven.token(border-regular);
+    border-block-end: woven.token(border-width-2) solid woven.token(border-regular);
 }

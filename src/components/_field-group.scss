@@ -4,6 +4,8 @@
 ////
 //// Use a `fieldset` with a `legend` of class `wu-field-group-legend`. The legend gets the field's required marker when a required control sits in the group outside a `wu-field` and outside any nested `wu-field-group`, such as a required radio set. A `sm` or `lg` on the group sizes the inputs, affixes and buttons inside it that have no size of their own; that rule lives in the input and button partials.
 ////
+//// Controls and plain buttons inside take the hard edge, except in a `wu-toolbar`.
+////
 //// @since 1.0.0
 //// @needs none
 //// @js none
@@ -44,8 +46,11 @@
 ////
 
 @use "@wovenui/core/mixins" as woven;
+@use "../edge";
 
 .wu-field-group {
+    @include edge.form-row;
+
     display: flex;
     flex-direction: column;
     gap: woven.token(space-4);

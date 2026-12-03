@@ -31,6 +31,8 @@
 ////
 
 @use "@wovenui/core/mixins" as woven;
+@use "../cross";
+@use "../focus";
 
 $hues: "gray", "red", "blue", "green", "yellow", "purple", "pink";
 $roles: "brand", "success", "danger", "warning", "info";
@@ -123,7 +125,7 @@ $roles: "brand", "success", "danger", "warning", "info";
     width: woven.token(space-5);
     height: woven.token(space-5);
     min-height: 0;
-    margin-inline-end: calc(-1 * #{woven.token(space-1)});
+    margin-inline-end: calc(#{woven.token(border-width-1)} - #{woven.token(space-2)}); // 1px from the tag's inner edge
     padding: 0;
     border: 0;
     border-radius: woven.token(radius-xs);
@@ -133,28 +135,14 @@ $roles: "brand", "success", "danger", "warning", "info";
     line-height: 1;
     cursor: pointer;
 
-    &::before,
-    &::after {
-        content: "";
-        grid-area: 1 / 1;
-        width: woven.token(space-2);
-        height: woven.token(border-width-2);
-        border-radius: woven.token(radius-full);
-        background: currentcolor;
-        rotate: 45deg;
-    }
-
-    &::after {
-        rotate: -45deg;
-    }
+    @include cross.bars;
 
     &:hover {
-        background: color-mix(in srgb, currentcolor 15%, transparent);
+        background: color-mix(in srgb, currentcolor 8%, transparent);
     }
 }
 
 .wu-tag:is(a[href], button):focus-visible,
 .wu-tag-remove:focus-visible {
-    outline: woven.token(border-focus-width) solid woven.token(border-focus);
-    outline-offset: woven.token(border-focus-offset);
+    @include focus.ring;
 }

@@ -1,0 +1,13 @@
+// Shadow scale shared by every component. Outputs nothing on its own; _shared.scss declares the values per theme.
+// Levels: raised, card, hover, overlay, modal.
+@use "@wovenui/core/mixins" as woven;
+
+@function shadow($level) {
+    @return var(--wu-kit-shadow-#{$level});
+}
+
+// Bordered surface: the level's shadow, and in dark a lighter top edge
+@mixin surface($level) {
+    border-block-start-color: color-mix(in srgb, #{woven.token(white)} var(--wu-kit-top-light, 0%), #{woven.token(border-regular)});
+    box-shadow: shadow($level);
+}

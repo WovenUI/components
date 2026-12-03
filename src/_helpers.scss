@@ -9,3 +9,8 @@
 .wu-mirror:dir(rtl) {
     scale: -1 1;
 }
+
+// Clears the focus line core's base layer draws on buttons: the kit draws its own, and any kit shadow wins over this.
+:where(:is(button, input:is([type="submit"], [type="button"], [type="reset"]))[class*="wu-"]:focus-visible) {
+    box-shadow: none;
+}

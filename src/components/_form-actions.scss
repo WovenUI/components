@@ -27,12 +27,18 @@
 ////
 
 @use "@wovenui/core/mixins" as woven;
+@use "../edge";
 
 .wu-form-actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: woven.token(space-2);
+}
+
+// A row of its own, unless it sits beside the fields
+.wu-form-actions:not(.wu-field-row > *) {
+    @include edge.soft-row;
 }
 
 .wu-form-actions-end {
@@ -54,5 +60,5 @@
 // Line above the row
 .wu-form-actions.divided {
     padding-block-start: woven.token(space-4);
-    border-block-start: woven.token(border-width-1) solid woven.token(border-regular);
+    border-block-start: woven.token(border-width-2) solid woven.token(border-regular);
 }

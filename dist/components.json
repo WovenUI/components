@@ -533,6 +533,7 @@
       "root": "wu-btn-group",
       "summary": "Joins buttons into one segmented control, as a split button, a toggle set or a radio set.",
       "notes": [
+        "One line parts two neighbors. Toggles are buttons with `aria-pressed` or labels with an input; only their unpressed text is muted, so split buttons and plain actions keep theirs. Give every toggle in a group `aria-pressed`, `true` or `false`.",
         "Split divider: use `brand`, `danger` or `quiet` on both buttons of a pair. Checkable: use `role=\"group\"` with checkboxes or `role=\"radiogroup\"` with radios.",
         "The checked label takes the `aria-pressed` look; arrow keys are native for radios. `animated` on a button gives it the press from `wu-btn`."
       ],
@@ -583,7 +584,7 @@
           "names": [
             "aria-pressed=\"true\""
           ],
-          "description": "Toggle on: selected tint and an inner ring; a checked input inside the label does the same",
+          "description": "Toggle on: a gray fill and regular text, while the other toggles are muted; a checked input inside the label does the same",
           "since": "1.0.0"
         }
       ],
@@ -595,7 +596,8 @@
       "summary": "Buttons for actions, in roles and sizes, with a caret for menus and split buttons.",
       "notes": [
         "A `button` element is the default; an `a` element with `wu-btn` looks the same for navigation.",
-        "Inside a `wu-field-group` or `wu-field-row` with `sm` or `lg`, a button without its own size takes the group size."
+        "Inside a `wu-field-group` or `wu-field-row` with `sm` or `lg`, a button without its own size takes the group size.",
+        "A plain button takes the edge of its row: hard in `wu-field`, `wu-field-row` and `wu-field-group`, soft elsewhere."
       ],
       "since": "1.0.0",
       "needs": [],
@@ -707,14 +709,14 @@
             "disabled",
             "aria-disabled=\"true\""
           ],
-          "description": "Half opacity, no pointer events",
+          "description": "The fill and content fade, the edge stays, no pointer events",
           "since": "1.0.0"
         },
         {
           "names": [
             "aria-busy=\"true\""
           ],
-          "description": "Loading: blocks pointer clicks and keeps full opacity",
+          "description": "Loading: blocks pointer clicks and keeps the full look, also while disabled",
           "since": "1.0.0"
         },
         {
@@ -1194,7 +1196,7 @@
       "root": "wu-divider",
       "summary": "Horizontal or vertical separator line, optionally with a text label between two lines.",
       "notes": [
-        "Use an `hr` element. `aria-orientation=\"vertical\"` turns it into a vertical line between inline items. With content, the text is read and the lines are decoration."
+        "The line is 2px, as the `wu-timeline` rail. Use an `hr` element. `aria-orientation=\"vertical\"` turns it into a vertical line between inline items. With content, the text is read and the lines are decoration."
       ],
       "since": "1.0.0",
       "needs": [],
@@ -1647,7 +1649,8 @@
       "root": "wu-field-group",
       "summary": "Group of fields in a `fieldset`, stacked by default or side by side.",
       "notes": [
-        "Use a `fieldset` with a `legend` of class `wu-field-group-legend`. The legend gets the field's required marker when a required control sits in the group outside a `wu-field` and outside any nested `wu-field-group`, such as a required radio set. A `sm` or `lg` on the group sizes the inputs, affixes and buttons inside it that have no size of their own; that rule lives in the input and button partials."
+        "Use a `fieldset` with a `legend` of class `wu-field-group-legend`. The legend gets the field's required marker when a required control sits in the group outside a `wu-field` and outside any nested `wu-field-group`, such as a required radio set. A `sm` or `lg` on the group sizes the inputs, affixes and buttons inside it that have no size of their own; that rule lives in the input and button partials.",
+        "Controls and plain buttons inside take the hard edge, except in a `wu-toolbar`."
       ],
       "since": "1.0.0",
       "needs": [],
@@ -1752,7 +1755,8 @@
       "notes": [
         "Items line up at their bottom edge, so a button sits level with the controls. Keep messages out of a row, or use `live` on every field. A control without a visible label takes `wu-field-label visually-hidden`, which keeps the label's line so the controls stay aligned. A field grows from `--wu-field-row--MinWidth`; buttons keep their width.",
         "A field row is for filter bars and inline forms where labels show, not for toolbars; use `wu-toolbar` with bare controls there. The visually hidden label keeps its line height on purpose, so an unlabeled control aligns with labeled neighbors.",
-        "A `sm` or `lg` on the row sizes the inputs, selects and buttons inside it that have no size of their own; that rule lives in each control's partial."
+        "A `sm` or `lg` on the row sizes the inputs, selects and buttons inside it that have no size of their own; that rule lives in each control's partial.",
+        "Controls and plain buttons inside take the hard edge, except in a `wu-toolbar`."
       ],
       "since": "1.2.0",
       "needs": [],
@@ -1790,7 +1794,8 @@
         "`wu-field-label-row` holds the label and a `wu-field-help` button at the inline end. The button opens a native `popover` with the help text through `popovertarget`, so it works by touch and keyboard and is read by screen readers. Give it an `aria-label`; an empty button shows a question mark. Not used with `floating`.",
         "`wu-field-label visually-hidden` hides the label text but keeps its line, so a control without a visible label lines up with labeled neighbors in a row. Screen readers still read the label. The kept height is deliberate: in a toolbar, where it would push the control down, use a bare control instead.",
         "`live` reserves one message line, so a message that appears does not move the layout. Validate on blur or on submit; the error then replaces the hint in the same slot. Reserve the line only in forms that validate while the user types.",
-        "`floating` needs `placeholder=\" \"` on the input and is not used with `horizontal`. `horizontal` puts the label beside the control from the `sm` breakpoint up."
+        "`floating` needs `placeholder=\" \"` on the input and is not used with `horizontal`. `horizontal` puts the label beside the control from the `sm` breakpoint up.",
+        "Controls and plain buttons inside take the hard edge, except in a `wu-toolbar`."
       ],
       "since": "1.0.0",
       "needs": [],
@@ -2029,7 +2034,7 @@
       "root": "wu-input-group",
       "summary": "Joined row of text addons, an input and buttons that share one border and radius.",
       "notes": [
-        "Size the children (`wu-input sm`, `wu-btn sm`); addons stretch to the row height. Default buttons take the field border; `brand`, `danger`, `quiet` and `link` buttons keep their own look. The hovered, focused or invalid control rises above its neighbors."
+        "Size the children (`wu-input sm`, `wu-btn sm`); addons stretch to the row height. Addons, fields and default buttons share the edge of their row, soft or, in a form row, hard; `brand`, `danger`, `quiet` and `link` buttons keep their own look. The hovered, focused or invalid control rises above its neighbors."
       ],
       "since": "1.0.0",
       "needs": [],
@@ -2067,7 +2072,8 @@
       "summary": "Text input in three sizes, with disabled, read-only and invalid looks, plus prefix, suffix and a clear button inside the field border.",
       "notes": [
         "Core base already sets the border, background, hover, focus ring, invalid border, disabled look, placeholder color, padding and the md height; the kit adds the radius, type size and sizes.",
-        "`wu-input-affix` draws the box and the input inside goes bare. Prefix and suffix sit on the inline start and end, so they swap in right-to-left pages. A `wu-select` can replace the input. `sm` and `lg` go on the wrapper. `wu-input-clear` is started by the kit script: it shows while the field has text, clears it and refocuses."
+        "`wu-input-affix` draws the box and the input inside goes bare. Prefix and suffix sit on the inline start and end, so they swap in right-to-left pages. A `wu-select` can replace the input. `sm` and `lg` go on the wrapper. `wu-input-clear` is started by the kit script: it shows while the field has text, clears it and refocuses.",
+        "The edge is soft by default, as on a button, and hard in `wu-field`, `wu-field-row` and `wu-field-group`; a `wu-toolbar` stays soft. Focus and invalid keep core's edge. A soft field needs a visible label, or an icon with a placeholder."
       ],
       "since": "1.0.0",
       "needs": [],
@@ -2127,7 +2133,7 @@
           "names": [
             "wu-input-clear"
           ],
-          "description": "Clear button inside the affix; an empty button shows a multiplication sign; give it an `aria-label`",
+          "description": "Clear button inside the affix; an empty button draws a thin cross; give it an `aria-label`",
           "since": "1.0.0"
         }
       ],
@@ -2884,6 +2890,7 @@
       "summary": "Radio group shown as connected segments, one selected at a time.",
       "notes": [
         "Arrow keys move the choice natively, and segments share the width equally. A `div` with `role=\"radiogroup\"` and an `aria-label` works instead of a `fieldset`.",
+        "The tray is a translucent gray without a border, so it shows on the page, on a card and in a boxed toolbar.",
         "Type follows the button: `xs`, `sm` and `md` for `sm`, default and `lg`. The animated thumb supports up to six label segments."
       ],
       "since": "1.0.0",
@@ -2937,7 +2944,7 @@
           "names": [
             ":checked"
           ],
-          "description": "The selected segment takes the button group pressed look: selected tint, brand text and an inner brand ring",
+          "description": "The selected segment rises from the tray: raised surface, thin edge, soft shadow and regular text",
           "since": "1.0.0"
         },
         {
@@ -2953,11 +2960,12 @@
     {
       "name": "select",
       "root": "wu-select",
-      "summary": "Native `select` with the kit input look and a drawn arrow.",
+      "summary": "Native `select` with the kit input look and the open chevron of the caret button.",
       "notes": [
         "Core base already sets the border, background, hover, focus ring, invalid border, disabled look, padding and the default height. List boxes (`multiple` or `size`) keep their natural height and have no arrow.",
         "Where `appearance: base-select` is supported, the picker matches the kit; other browsers keep the native list.",
-        "Inside a `wu-field-group`, `wu-field-row` or `wu-pagination` with `sm` or `lg`, a select without its own size takes that size."
+        "Inside a `wu-field-group`, `wu-field-row` or `wu-pagination` with `sm` or `lg`, a select without its own size takes that size.",
+        "The edge is soft by default, as on a button, and hard in `wu-field`, `wu-field-row` and `wu-field-group`; a `wu-toolbar` stays soft. Focus and invalid keep core's edge. A soft field needs a visible label, or an icon with a placeholder."
       ],
       "since": "1.0.0",
       "needs": [],
@@ -2993,7 +3001,7 @@
           ],
           "description": "Color of the arrow",
           "since": "1.0.0",
-          "default": "var(--wu-text-muted)"
+          "default": "currentcolor"
         }
       ],
       "states": [
@@ -3020,7 +3028,7 @@
       "root": "wu-sidebar",
       "summary": "Vertical navigation with sections, link lists and collapsible groups.",
       "notes": [
-        "Use a `nav` with an `aria-label`, and mark the current link with `aria-current=\"page\"`. A collapsible group is a `details` with the `wu-sidebar-group` class and a `summary` with `wu-sidebar-toggle`; the toggle may also be a `button` with `aria-expanded`.",
+        "Use a `nav` with an `aria-label`, and mark the current link with `aria-current=\"page\"`. A collapsible group is a `details` with the `wu-sidebar-group` class and a `summary` with `wu-sidebar-toggle`; the toggle may also be a `button` with `aria-expanded` in a `div` with `wu-sidebar-group`, next to a list your script shows and hides with `hidden`.",
         "On narrow screens put the sidebar in a `dialog` with `wu-drawer inline-start`, where it fills the drawer.",
         "Icon rail: add `collapsed`; each link holds an `svg` and a `wu-sidebar-label`, shown as a tooltip on hover or focus."
       ],
@@ -3103,7 +3111,7 @@
           "names": [
             "wu-sidebar-group"
           ],
-          "description": "A `details` element that collapses a nested list",
+          "description": "A `details` element, or a `div` around a button toggle, that collapses a nested list",
           "since": "1.0.0"
         },
         {
@@ -3799,7 +3807,8 @@
       "summary": "Multi-line field with a bounded height that grows with the content, where the browser supports it.",
       "notes": [
         "Core base already styles a `textarea` like an input (border, focus ring, invalid border, disabled). The kit adds the radius, the type size and a height between three and twelve lines.",
-        "Growth uses `field-sizing: content`, and `rows` is ignored there."
+        "Growth uses `field-sizing: content`, and `rows` is ignored there.",
+        "The edge is soft by default, as on a button, and hard in `wu-field`, `wu-field-row` and `wu-field-group`; a `wu-toolbar` stays soft. Focus and invalid keep core's edge. A soft field needs a visible label, or an icon with a placeholder."
       ],
       "since": "1.0.0",
       "needs": [],
@@ -4203,7 +4212,7 @@
       "root": "wu-toolbar",
       "summary": "Wrapping row of controls, with groups, separators, an end group and a boxed variant.",
       "notes": [
-        "A toolbar holds controls of one height, so it lines up by itself. Inputs and selects size to their content, up to `16rem`. Status displays such as tags and badges go outside the row.",
+        "A toolbar holds controls of one height, so it lines up by itself. Inputs and selects size to their content, up to `16rem`, and an input group up to `24rem`. Every control shares the soft button edge at rest and on hover, also inside a `wu-field`; a form in a dialog or popover keeps the hard field edge. Status displays such as tags and badges go outside the row.",
         "Put bare `wu-input` and `wu-select` in a toolbar, each with an `aria-label`, or a placeholder plus an `aria-label`. Never wrap them in `wu-field`: a label line, visible or visually hidden, keeps its height and pushes the control below its neighbors.",
         "`role=\"toolbar\"` promises arrow-key focus, so add it only with a script that provides it; otherwise use a plain `div`."
       ],
@@ -4228,7 +4237,7 @@
           "names": [
             "boxed"
           ],
-          "description": "Border, padding and the alternate background",
+          "description": "Border, a thin padding and a light tint of the text color",
           "since": "1.0.0"
         },
         {

@@ -39,6 +39,7 @@
 ////
 
 @use "@wovenui/core/mixins" as woven;
+@use "../focus";
 
 .wu-tabs-list {
     display: flex;
@@ -134,8 +135,7 @@
     }
 
     &:focus-visible {
-        outline: woven.token(border-focus-width) solid woven.token(border-focus);
-        outline-offset: calc(-1 * #{woven.token(border-focus-width)});
+        @include focus.inset-ring;
     }
 
     &[aria-selected="true"] {
@@ -166,8 +166,7 @@
 
     &:focus-visible {
         border-radius: woven.token(radius-sm);
-        outline: woven.token(border-focus-width) solid woven.token(border-focus);
-        outline-offset: calc(-1 * #{woven.token(border-focus-width)});
+        @include focus.inset-ring;
     }
 }
 

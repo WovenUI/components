@@ -2,7 +2,7 @@
 //// @component wu-divider
 //// Horizontal or vertical separator line, optionally with a text label between two lines.
 ////
-//// Use an `hr` element. `aria-orientation="vertical"` turns it into a vertical line between inline items. With content, the text is read and the lines are decoration.
+//// The line is 2px, as the `wu-timeline` rail. Use an `hr` element. `aria-orientation="vertical"` turns it into a vertical line between inline items. With content, the text is read and the lines are decoration.
 ////
 //// @since 1.0.0
 //// @needs none
@@ -26,7 +26,7 @@
     margin-block: woven.token(space-4);
     margin-inline: 0;
     border: 0;
-    border-block-start: woven.token(border-width-1) solid woven.token(border-regular);
+    border-block-start: woven.token(border-width-2) solid woven.token(border-regular);
 }
 
 .wu-divider[aria-orientation="vertical"] {
@@ -38,7 +38,7 @@
     margin-block: 0;
     margin-inline: woven.token(space-2);
     border-block-start: 0;
-    border-inline-start: woven.token(border-width-1) solid woven.token(border-regular);
+    border-inline-start: woven.token(border-width-2) solid woven.token(border-regular);
     vertical-align: middle;
 }
 
@@ -55,7 +55,7 @@
     &::after {
         content: "";
         flex: 1;
-        border-block-start: woven.token(border-width-1) solid woven.token(border-regular);
+        border-block-start: woven.token(border-width-2) solid woven.token(border-regular);
     }
 }
 

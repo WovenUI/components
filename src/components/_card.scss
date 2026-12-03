@@ -29,6 +29,8 @@
 ////
 
 @use "@wovenui/core/mixins" as woven;
+@use "../elevation";
+@use "../focus";
 
 .wu-card {
     display: flex;
@@ -38,7 +40,8 @@
     border-radius: woven.token(radius-lg);
     background: woven.token(bg-surface);
     color: woven.token(text-regular);
-    box-shadow: woven.token(shadow-sm);
+
+    @include elevation.surface(card);
 }
 
 .wu-card-header,
@@ -84,8 +87,8 @@
     &::after {
         content: "";
         position: absolute;
-        inset: 0;
-        border-radius: inherit;
+        inset: calc(-1 * #{woven.token(border-width-1)});
+        border-radius: woven.token(radius-lg);
     }
 
     &:focus-visible {
@@ -93,8 +96,7 @@
     }
 
     &:focus-visible::after {
-        outline: woven.token(border-focus-width) solid woven.token(border-focus);
-        outline-offset: woven.token(border-focus-offset);
+        @include focus.ring;
     }
 }
 
@@ -111,8 +113,8 @@
 }
 
 .wu-card:has(.wu-card-link:hover) {
-    border-color: woven.token(border-control);
-    box-shadow: woven.token(shadow-md);
+    border-color: woven.token(border-strong);
+    box-shadow: elevation.shadow(hover);
 
     .wu-card-link {
         text-decoration: underline;

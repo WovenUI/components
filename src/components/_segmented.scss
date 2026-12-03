@@ -4,6 +4,8 @@
 ////
 //// Arrow keys move the choice natively, and segments share the width equally. A `div` with `role="radiogroup"` and an `aria-label` works instead of a `fieldset`.
 ////
+//// The tray is a translucent gray without a border, so it shows on the page, on a card and in a boxed toolbar.
+////
 //// Type follows the button: `xs`, `sm` and `md` for `sm`, default and `lg`. The animated thumb supports up to six label segments.
 ////
 //// @since 1.0.0
@@ -20,14 +22,24 @@
 //// @modifier animated - One thumb slides to the checked segment with a spring when the user allows motion; `wu-animated` on an ancestor does the same @since 1.0.0
 //// @part wu-segmented-item - One segment: the label that wraps a radio input @since 1.0.0
 //// @part wu-segmented-input - The radio input, visually hidden but focusable and announced @since 1.0.0
-//// @state :checked - The selected segment takes the button group pressed look: selected tint, brand text and an inner brand ring @since 1.0.0
+//// @state :checked - The selected segment rises from the tray: raised surface, thin edge, soft shadow and regular text @since 1.0.0
 //// @state disabled - Half opacity on that segment @since 1.0.0
 ////
 
 @use "@wovenui/core/mixins" as woven;
+@use "../elevation";
+@use "../focus";
 
-$-inset: woven.token(space-1);
+$-inset: calc(#{woven.token(space-1)} - #{woven.token(border-width-1)});
+$-radius: calc(#{woven.token(radius-md)} - #{woven.token(space-1)});
 $-max-animated: 6;
+
+@mixin thumb {
+    background: woven.token(bg-raised);
+    box-shadow:
+        inset 0 0 0 woven.token(border-width-1) woven.token(border-strong),
+        elevation.shadow(raised);
+}
 
 .wu-segmented {
     position: relative;
@@ -39,11 +51,15 @@ $-max-animated: 6;
     block-size: woven.token(control-height-md);
     margin: 0;
     padding: $-inset;
-    border: woven.token(border-width-1) solid woven.token(border-strong);
+    border: woven.token(border-width-1) solid transparent;
     border-radius: woven.token(radius-md);
-    background: woven.token(bg-alternate);
+    background: var(--wu-kit-tray, rgb(0 0 0 / 6%));
     font-size: woven.token(font-size-sm);
     vertical-align: middle;
+
+    @include woven.dark-mode {
+        background: var(--wu-kit-tray, rgb(0 0 0 / 30%));
+    }
 }
 
 .wu-segmented-item {
@@ -52,7 +68,7 @@ $-max-animated: 6;
     align-items: center;
     justify-content: center;
     padding-inline: woven.token(control-padding-inline-sm);
-    border-radius: woven.token(radius-sm);
+    border-radius: $-radius;
     color: woven.token(text-muted);
     font-weight: woven.token(font-weight-medium);
     line-height: 1;
@@ -67,15 +83,16 @@ $-max-animated: 6;
     }
 
     &:has(:focus-visible) {
-        outline: woven.token(border-focus-width) solid woven.token(border-focus);
-        outline-offset: woven.token(border-focus-offset);
+        z-index: woven.token(z-hover); // ring above a raised neighbor
+
+        @include focus.ring;
     }
 
-    // Selected: the button group pressed look, tint plus an inner brand ring, so color is not the only signal
+    // Selected: the raised edge and shadow, so color is not the only signal
     &:has(:checked) {
-        background: woven.token(bg-selected);
-        box-shadow: inset 0 0 0 woven.token(border-width-1) woven.token(brand);
-        color: woven.token(text-brand);
+        color: woven.token(text-regular);
+
+        @include thumb;
     }
 
     &:has(:disabled) {
@@ -114,7 +131,7 @@ $-max-animated: 6;
 }
 
 // Opt-in motion: one thumb slides to the checked segment with a spring (up to six label segments)
-@media (prefers-reduced-motion: no-preference) {
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
     .wu-segmented.animated:not(:has(> .wu-segmented-item:nth-of-type(#{$-max-animated + 1}))),
     .wu-animated .wu-segmented:not(:has(> .wu-segmented-item:nth-of-type(#{$-max-animated + 1}))) {
         &:has(:checked)::before {
@@ -122,10 +139,10 @@ $-max-animated: 6;
             position: absolute;
             inset-block: $-inset;
             inset-inline-start: $-inset;
-            border-radius: woven.token(radius-sm);
-            background: woven.token(bg-selected);
-            box-shadow: inset 0 0 0 woven.token(border-width-1) woven.token(brand);
+            border-radius: $-radius;
             transition: translate woven.token(duration-500) var(--wu-kit-ease-spring);
+
+            @include thumb;
         }
 
         @for $n from 1 through $-max-animated {
@@ -156,11 +173,11 @@ $-max-animated: 6;
         border-color: ButtonBorder;
     }
 
-    .wu-segmented-item:has(:checked),
-    .wu-segmented::before {
+    .wu-segmented-item:has(:checked) {
         background: Highlight;
         color: HighlightText;
         forced-color-adjust: none;
+        outline-color: CanvasText;
     }
 }
 

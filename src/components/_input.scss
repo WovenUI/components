@@ -6,6 +6,8 @@
 ////
 //// `wu-input-affix` draws the box and the input inside goes bare. Prefix and suffix sit on the inline start and end, so they swap in right-to-left pages. A `wu-select` can replace the input. `sm` and `lg` go on the wrapper. `wu-input-clear` is started by the kit script: it shows while the field has text, clears it and refocuses.
 ////
+//// The edge is soft by default, as on a button, and hard in `wu-field`, `wu-field-row` and `wu-field-group`; a `wu-toolbar` stays soft. Focus and invalid keep core's edge. A soft field needs a visible label, or an icon with a placeholder.
+////
 //// @since 1.0.0
 //// @needs none
 //// @js optional initInputClear
@@ -26,7 +28,7 @@
 //// @part wu-input-affix - Wrapper that draws the field box around a bare input or select, with a prefix, suffix and clear button @since 1.0.0
 //// @part wu-input-prefix - Content before the input, such as an icon or currency symbol @since 1.0.0
 //// @part wu-input-suffix - Content after the input, such as a unit @since 1.0.0
-//// @part wu-input-clear - Clear button inside the affix; an empty button shows a multiplication sign; give it an `aria-label` @since 1.0.0
+//// @part wu-input-clear - Clear button inside the affix; an empty button draws a thin cross; give it an `aria-label` @since 1.0.0
 //// @state type="file" - Sizes to its content, with the field edge, hover and focus ring; the browser's file button sits inside the edge; `sm` and `lg` change only the type size @since 1.2.0
 //// @state disabled - Not-allowed cursor; an affix with a disabled control dims @since 1.0.0
 //// @state readonly - Alternate background @since 1.0.0
@@ -34,6 +36,9 @@
 ////
 
 @use "@wovenui/core/mixins" as woven;
+@use "../edge";
+@use "../cross";
+@use "../focus";
 
 @mixin centered-pad($height) {
     $rest: "#{$height} - 2 * #{woven.token(border-width-1)} - 1em * #{woven.token(line-height-normal)}";
@@ -99,13 +104,8 @@
     background-color: woven.token(bg-surface);
     color: woven.token(text-regular);
 
-    &:hover:not(:disabled, [aria-invalid="true"], :user-invalid) {
-        border-color: woven.token(border-control-hover);
-    }
-
     &:focus-visible {
-        outline: woven.token(border-focus-width) solid woven.token(border-focus);
-        outline-offset: 0;
+        @include focus.ring;
     }
 
     &:is([aria-invalid="true"], :user-invalid) {
@@ -121,6 +121,11 @@
         margin-inline-end: woven.token(space-2);
         font: inherit;
     }
+}
+
+// Edge of the row, for text and file inputs
+.wu-input {
+    @include edge.field;
 }
 
 // Prefix and suffix inside the field border; the wrapper draws the box and the input inside goes bare.
@@ -139,10 +144,11 @@
     width: 100%;
 
     --wu-kit-affix-height: #{woven.token(control-height-md)};
+    --wu-kit-affix-pad: #{woven.token(control-padding-inline-md)};
 
     height: var(--wu-kit-affix-height);
-    padding-inline: woven.token(control-padding-inline-md);
-    border: woven.token(border-width-1) solid woven.token(border-control);
+    padding-inline: var(--wu-kit-affix-pad);
+    border: woven.token(border-width-1) solid edge.rest();
     border-radius: woven.token(radius-md);
     background-color: woven.token(bg-surface);
     color: woven.token(text-regular);
@@ -151,12 +157,12 @@
     transition: border-color woven.token(duration-150) woven.token(ease-out);
 
     &:hover:not(:has(:disabled, [aria-invalid="true"], :user-invalid)) {
-        border-color: woven.token(border-control-hover);
+        border-color: edge.hover();
     }
 
-    &:has(:focus-visible) {
-        outline: woven.token(border-focus-width) solid woven.token(border-focus);
-        outline-offset: calc(-1 * #{woven.token(border-focus-offset)});
+    // Not for the clear button, which has its own ring
+    &:has(> :is(.wu-input, .wu-select):focus-visible) {
+        @include focus.ring;
     }
 
     &:has(:is([aria-invalid="true"], :user-invalid)) {
@@ -216,8 +222,15 @@
     // A single-line select rounds half-pixel padding down, as .wu-select.sm does, so the text sits centered.
     // The doubled class outranks the align-items: center that select.scss sets here.
     > .wu-select.wu-select:not([multiple], [size]:not([size="1"])) {
+        --wu-kit-arrow-end: 0px;
+
         align-items: normal;
         padding-block: round(down, calc((var(--wu-kit-affix-height) - 2 * #{woven.token(border-width-1)} - 1em * #{woven.token(line-height-normal)}) / 2), 1px);
+    }
+
+    // Last in the field: the gap at the end equals the gap above and below
+    > .wu-input-clear:not(:has(~ :not([hidden], [type="hidden"]))) {
+        margin-inline-end: calc((var(--wu-kit-affix-height) - #{woven.token(space-6)}) / 2 - #{woven.token(border-width-1)} - var(--wu-kit-affix-pad));
     }
 
     // A native search field draws its own clear mark; the kit button replaces it
@@ -231,7 +244,7 @@
 
     // Select arrow keeps its inline-end room inside the wrapper
     > .wu-select:not([multiple], [size]:not([size="1"])) {
-        padding-inline-end: calc(2 * 0.3125rem + #{woven.token(space-2)});
+        padding-inline-end: calc(0.566em + #{woven.token(space-2)});
     }
 }
 
@@ -243,6 +256,10 @@
     color: woven.token(text-muted);
     white-space: nowrap;
 
+    &[hidden] {
+        display: none;
+    }
+
     > svg {
         flex-shrink: 0;
         width: 1em;
@@ -251,34 +268,32 @@
 }
 
 .wu-input-clear {
-    display: inline-flex;
+    display: inline-grid;
     flex: none;
-    align-items: center;
-    justify-content: center;
-    inline-size: 1.5em;
-    block-size: 1.5em;
+    place-items: center;
+    inline-size: woven.token(space-6);
+    block-size: woven.token(space-6);
+    min-block-size: 0;
     padding: 0;
     border: 0;
-    border-radius: woven.token(radius-full);
+    border-radius: woven.token(radius-sm);
     background: transparent;
     color: woven.token(text-muted);
     font-size: inherit;
     line-height: 1;
     cursor: pointer;
 
-    &:empty::before {
-        content: "\00d7";
-        font-size: 1.25em;
+    &:empty {
+        @include cross.bars;
     }
 
     &:hover {
-        background: woven.token(bg-hover);
+        background: color-mix(in srgb, currentcolor 8%, transparent);
         color: woven.token(text-regular);
     }
 
     &:focus-visible {
-        outline: woven.token(border-focus-width) solid woven.token(border-focus);
-        outline-offset: woven.token(border-focus-offset);
+        @include focus.ring;
     }
 
     &[hidden] {
@@ -294,22 +309,20 @@
 
 .wu-input-affix.sm {
     --wu-kit-affix-height: #{woven.token(control-height-sm)};
+    --wu-kit-affix-pad: #{woven.token(control-padding-inline-sm)};
 
-    height: var(--wu-kit-affix-height);
-    padding-inline: woven.token(control-padding-inline-sm);
     font-size: woven.token(font-size-xs);
 }
 
 .wu-input-affix.lg {
     --wu-kit-affix-height: #{woven.token(control-height-lg)};
+    --wu-kit-affix-pad: #{woven.token(control-padding-inline-lg)};
 
-    height: var(--wu-kit-affix-height);
-    padding-inline: woven.token(control-padding-inline-lg);
     font-size: woven.token(font-size-md);
 }
 
 @media (forced-colors: active) {
-    .wu-input-affix:has(:focus-visible) {
+    .wu-input-affix:has(> :is(.wu-input, .wu-select):focus-visible) {
         outline-color: Highlight;
     }
 }
@@ -335,9 +348,8 @@
 
         .wu-input-affix:not(.sm, .lg) {
             --wu-kit-affix-height: #{$h};
+            --wu-kit-affix-pad: #{$pad};
 
-            height: $h;
-            padding-inline: $pad;
             font-size: $fs;
         }
     }

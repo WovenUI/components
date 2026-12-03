@@ -27,6 +27,8 @@
 ////
 
 @use "@wovenui/core/mixins" as woven;
+@use "../elevation";
+@use "../focus";
 
 .wu-toggle {
     display: inline-flex;
@@ -71,7 +73,7 @@
         height: 1em;
         border-radius: woven.token(radius-full);
         background: woven.token(bg-surface);
-        box-shadow: woven.token(shadow-sm);
+        box-shadow: elevation.shadow(raised);
     }
 
     &:hover:not(:disabled, :checked) {
@@ -83,9 +85,21 @@
         outline-offset: woven.token(border-width-1);
     }
 
+    // Light line inside the ring: neither track color reads apart from it
     &:focus-visible {
-        outline: woven.token(border-focus-width) solid woven.token(border-focus);
-        outline-offset: woven.token(border-focus-offset);
+        @include focus.ring;
+        @include focus.shadow-line(woven.token(bg-surface));
+    }
+
+    &:checked:focus-visible {
+        @include focus.shadow-line(woven.token(text-on-brand));
+    }
+
+    // Danger edge around the ring
+    &:is([aria-invalid="true"], :user-invalid):focus-visible {
+        box-shadow:
+            inset 0 0 0 woven.token(border-width-1) woven.token(bg-surface),
+            0 0 0 calc(#{woven.token(border-focus-width)} + #{woven.token(border-width-1)}) woven.token(danger);
     }
 
     &:checked {
@@ -146,6 +160,10 @@
         border: woven.token(border-width-1) solid CanvasText;
         background: Canvas;
         forced-color-adjust: none;
+
+        &:focus-visible {
+            outline-color: CanvasText;
+        }
 
         &::before {
             background: CanvasText;

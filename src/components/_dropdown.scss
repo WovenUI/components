@@ -33,6 +33,8 @@
 ////
 
 @use "@wovenui/core/mixins" as woven;
+@use "../elevation";
+@use "../focus";
 
 .wu-dropdown {
     inset: 0;
@@ -47,10 +49,11 @@
     background: woven.token(bg-raised);
     color: woven.token(text-regular);
     font-size: woven.token(font-size-sm);
-    box-shadow: woven.token(shadow-lg);
     overflow-y: auto;
     overscroll-behavior: contain;
     z-index: woven.token(z-dropdown);
+
+    @include elevation.surface(overlay);
 }
 
 @supports (anchor-name: --x) {
@@ -112,8 +115,7 @@ button:not(.caret, .brand, .danger):has(+ .wu-dropdown:popover-open) {
 
     // Inset ring, so the scrolling menu does not clip it
     &:focus-visible {
-        outline: woven.token(border-focus-width) solid woven.token(border-focus);
-        outline-offset: calc(-1 * #{woven.token(border-focus-width)});
+        @include focus.inset-ring;
     }
 
     &:disabled,

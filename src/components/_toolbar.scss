@@ -2,7 +2,7 @@
 //// @component wu-toolbar
 //// Wrapping row of controls, with groups, separators, an end group and a boxed variant.
 ////
-//// A toolbar holds controls of one height, so it lines up by itself. Inputs and selects size to their content, up to `16rem`. Status displays such as tags and badges go outside the row.
+//// A toolbar holds controls of one height, so it lines up by itself. Inputs and selects size to their content, up to `16rem`, and an input group up to `24rem`. Every control shares the soft button edge at rest and on hover, also inside a `wu-field`; a form in a dialog or popover keeps the hard field edge. Status displays such as tags and badges go outside the row.
 ////
 //// Put bare `wu-input` and `wu-select` in a toolbar, each with an `aria-label`, or a placeholder plus an `aria-label`. Never wrap them in `wu-field`: a label line, visible or visually hidden, keeps its height and pushes the control below its neighbors.
 ////
@@ -27,7 +27,7 @@
 ////     <span class="wu-text sm">3 selected</span>
 ////     <button class="wu-btn sm" type="button">Archive</button>
 ////   </div>
-//// @modifier boxed - Border, padding and the alternate background @since 1.0.0
+//// @modifier boxed - Border, a thin padding and a light tint of the text color @since 1.0.0
 //// @modifier sm - Smaller gap @since 1.0.0
 //// @part wu-toolbar-group - Controls that stay together @since 1.0.0
 //// @part wu-toolbar-separator - Vertical line between groups @since 1.0.0
@@ -35,8 +35,11 @@
 ////
 
 @use "@wovenui/core/mixins" as woven;
+@use "../edge";
 
 .wu-toolbar {
+    @include edge.soft-row;
+
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -59,16 +62,26 @@
 
 .wu-toolbar-separator {
     align-self: stretch;
-    width: woven.token(border-width-1);
+    width: woven.token(border-width-2);
     margin-block: woven.token(space-1);
     background: woven.token(border-regular);
+
+    @media (forced-colors: active) {
+        background: CanvasText;
+    }
 }
 
 .wu-toolbar.boxed {
-    padding: woven.token(space-2);
+    --wu-kit-tray: color-mix(in srgb, #{woven.token(black)} 5%, transparent);
+
+    padding: 3px;
     border: woven.token(border-width-1) solid woven.token(border-regular);
-    border-radius: woven.token(radius-md);
-    background: woven.token(bg-alternate);
+    border-radius: woven.token(radius-lg);
+    background: color-mix(in srgb, #{woven.token(text-regular)} 4%, transparent);
+
+    @include woven.dark-mode {
+        --wu-kit-tray: color-mix(in srgb, #{woven.token(black)} 20%, transparent);
+    }
 }
 
 .wu-toolbar.sm {
@@ -80,4 +93,14 @@
 .wu-toolbar .wu-input-affix {
     inline-size: auto;
     max-inline-size: 16rem;
+}
+
+// A joined group does the same, as one control
+.wu-toolbar .wu-input-group {
+    inline-size: auto;
+    max-inline-size: min(24rem, 100%);
+
+    > :is(.wu-input, .wu-select) {
+        inline-size: auto;
+    }
 }

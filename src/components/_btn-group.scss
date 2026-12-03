@@ -2,6 +2,8 @@
 //// @component wu-btn-group
 //// Joins buttons into one segmented control, as a split button, a toggle set or a radio set.
 ////
+//// One line parts two neighbors. Toggles are buttons with `aria-pressed` or labels with an input; only their unpressed text is muted, so split buttons and plain actions keep theirs. Give every toggle in a group `aria-pressed`, `true` or `false`.
+////
 //// Split divider: use `brand`, `danger` or `quiet` on both buttons of a pair. Checkable: use `role="group"` with checkboxes or `role="radiogroup"` with radios.
 ////
 //// The checked label takes the `aria-pressed` look; arrow keys are native for radios. `animated` on a button gives it the press from `wu-btn`.
@@ -27,10 +29,22 @@
 ////   </div>
 //// @modifier vertical - Stacks the buttons in a column @since 1.0.0
 //// @modifier brand | danger | quiet - On two neighbor buttons: a divider line between them, for split buttons @since 1.0.0
-//// @state aria-pressed="true" - Toggle on: selected tint and an inner ring; a checked input inside the label does the same @since 1.0.0
+//// @state aria-pressed="true" - Toggle on: a gray fill and regular text, while the other toggles are muted; a checked input inside the label does the same @since 1.0.0
 ////
 
 @use "@wovenui/core/mixins" as woven;
+@use "../edge";
+@use "../focus";
+
+$-edgeless: ".quiet, .link";
+
+// Fill inside the edge, so it never tints a line
+@mixin -fill($percent) {
+    $color: color-mix(in srgb, #{woven.token(text-regular)} #{$percent}, transparent);
+
+    background-image: linear-gradient($color, $color), none;
+    background-clip: padding-box, border-box;
+}
 
 .wu-btn-group {
     display: inline-flex;
@@ -41,59 +55,120 @@
         border-radius: 0;
     }
 
-    > .wu-btn:is(:hover, :focus-visible, [aria-pressed="true"], :has(> input:checked, > input:focus-visible)) {
+    > .wu-btn:has(> input:focus-visible) {
+        @include focus.ring;
+    }
+
+    @each $role in (brand, danger) {
+        > .wu-btn.#{$role}:not(.subtle):has(> input:focus-visible) {
+            @include focus.line(woven.token(text-on-#{$role}));
+        }
+    }
+
+    // Above the neighbors, so the ring stays whole
+    > .wu-btn:is(:focus-visible, :has(> input:focus-visible)) {
         z-index: woven.token(z-hover);
     }
 
-    // Toggle state: tint plus an inner ring, so color is not the only signal
-    > .wu-btn:is([aria-pressed="true"], :has(> input:checked)) {
-        background: woven.token(bg-selected);
-        box-shadow: inset 0 0 0 woven.token(border-width-1) woven.token(brand);
-        color: woven.token(text-brand);
+    // Unpressed toggles are muted; split buttons and plain actions are not toggles
+    > .wu-btn:where([aria-pressed], :has(> input)):where(:not(.brand, .danger, .link)) {
+        color: woven.token(text-muted);
+
+        &:hover {
+            color: woven.token(text-regular);
+
+            @include -fill(4%);
+
+            &:not(.quiet) {
+                background-color: woven.token(bg-surface);
+            }
+        }
     }
 
-    > .wu-btn:has(> input:focus-visible) {
-        outline: woven.token(border-focus-width) solid woven.token(border-focus);
-        outline-offset: woven.token(border-focus-offset);
+    // Pressed: fill only
+    > .wu-btn:is([aria-pressed="true"], :has(> input:checked)) {
+        color: woven.token(text-regular);
+
+        @include -fill(8%);
+
+        &:not(#{$-edgeless}) {
+            background-color: woven.token(bg-surface);
+        }
+
+        &:hover {
+            color: woven.token(text-regular);
+
+            @include -fill(12%);
+        }
     }
 
     > .wu-btn:has(> input:disabled) {
-        opacity: woven.token(opacity-50);
         pointer-events: none;
     }
 
-    // Split button divider
-    > .wu-btn.brand + .wu-btn.brand {
-        border-inline-start-color: color-mix(in srgb, woven.token(text-on-brand) 40%, transparent);
+    // Disabled toggles: the fill and text fade, the edge stays
+    > .wu-btn:is([aria-pressed]:is(:disabled, [aria-disabled="true"]):not([aria-busy="true"]), :has(> input:disabled)):where(:not(.brand, .danger, .link)) {
+        color: color-mix(in srgb, #{woven.token(text-muted)} 50%, transparent);
+
+        &:not(.quiet) {
+            background-color: color-mix(in srgb, #{woven.token(bg-surface)} 50%, transparent);
+        }
     }
 
-    > .wu-btn.danger + .wu-btn.danger {
-        border-inline-start-color: color-mix(in srgb, woven.token(text-on-danger) 40%, transparent);
-    }
+    > .wu-btn:is([aria-pressed="true"]:is(:disabled, [aria-disabled="true"]):not([aria-busy="true"]), :has(> input:checked:disabled)) {
+        color: color-mix(in srgb, #{woven.token(text-regular)} 50%, transparent);
 
-    > .wu-btn.quiet + .wu-btn.quiet {
-        border-inline-start-color: woven.token(border-regular);
+        @include -fill(4%);
     }
 }
 
-.wu-btn-group:not(.vertical) > .wu-btn {
-    &:first-child {
+// One line per seam: the end edge of the button before it. An edgeless button lends none to a button with an edge.
+@mixin -seam($start, $end) {
+    > .wu-btn ~ .wu-btn:not(:is(#{$-edgeless}) + :not(#{$-edgeless})) {
+        border-#{$start}-width: 0;
+
+        // Own edge back over the seam, so all four sides look the same inside the ring
+        &:is(:focus-visible, :has(> input:focus-visible)) {
+            margin-#{$start}: calc(-1 * #{woven.token(border-width-1)});
+            border-#{$start}-width: woven.token(border-width-1);
+        }
+    }
+
+    // Hover edge on the shared line
+    > .wu-btn:not(.brand, .danger, #{$-edgeless}):has(+ .wu-btn:hover:not(.brand, .danger, #{$-edgeless})) {
+        border-#{$end}-color: edge.hover();
+    }
+
+    // Split button divider
+    @each $role in (brand, danger) {
+        > .wu-btn.#{$role}:not(.subtle, :focus-visible):has(+ .wu-btn.#{$role}) {
+            border-#{$end}-color: color-mix(in srgb, #{woven.token(text-on-#{$role})} 40%, transparent);
+        }
+    }
+
+    > .wu-btn.quiet:has(+ .wu-btn.quiet) {
+        border-#{$end}-color: woven.token(border-regular);
+    }
+}
+
+.wu-btn-group:not(.vertical) {
+    @include -seam("inline-start", "inline-end");
+
+    > .wu-btn:first-child {
         border-start-start-radius: woven.token(radius-md);
         border-end-start-radius: woven.token(radius-md);
     }
 
-    &:nth-last-child(1 of .wu-btn) {
+    > .wu-btn:nth-last-child(1 of .wu-btn) {
         border-start-end-radius: woven.token(radius-md);
         border-end-end-radius: woven.token(radius-md);
-    }
-
-    & + .wu-btn {
-        margin-inline-start: calc(-1 * #{woven.token(border-width-1)});
     }
 }
 
 .wu-btn-group.vertical {
     flex-direction: column;
+
+    @include -seam("block-start", "block-end");
 
     > .wu-btn:first-child {
         border-start-start-radius: woven.token(radius-md);
@@ -104,9 +179,21 @@
         border-end-start-radius: woven.token(radius-md);
         border-end-end-radius: woven.token(radius-md);
     }
+}
 
-    > .wu-btn + .wu-btn {
-        margin-block-start: calc(-1 * #{woven.token(border-width-1)});
+// Repeated class: outranks every look above
+@media (forced-colors: active) {
+    .wu-btn-group > .wu-btn.wu-btn.wu-btn:is([aria-pressed="true"], :has(> input:checked)) {
+        border-color: ButtonBorder;
+        background: Highlight;
+        color: HighlightText;
+        forced-color-adjust: none;
+        outline-color: CanvasText;
+    }
+
+    .wu-btn-group > .wu-btn.wu-btn.wu-btn:is([aria-pressed="true"]:is(:disabled, [aria-disabled="true"]):not([aria-busy="true"]), :has(> input:checked:disabled)) {
+        background: GrayText;
+        color: Canvas;
     }
 }
 

@@ -31,6 +31,7 @@
 ////
 
 @use "@wovenui/core/mixins" as woven;
+@use "../focus";
 
 .wu-breadcrumb {
     color: woven.token(text-muted);
@@ -99,8 +100,7 @@
     }
 
     &:focus-visible {
-        outline: woven.token(border-focus-width) solid woven.token(border-focus);
-        outline-offset: woven.token(border-focus-offset);
+        @include focus.ring;
     }
 }
 

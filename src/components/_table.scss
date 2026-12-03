@@ -73,6 +73,7 @@
 ////
 
 @use "@wovenui/core/mixins" as woven;
+@use "../focus";
 
 $bg: var(--wu-table--Background, #{woven.token(bg-surface)});
 $shadow: color-mix(in srgb, #{woven.token(text-regular)} 15%, transparent);
@@ -95,8 +96,7 @@ $row-tint: var(--wu-kit-table-tint, transparent);
         #{$bg};
 
     &:focus-visible {
-        outline: woven.token(border-focus-width) solid woven.token(border-focus);
-        outline-offset: woven.token(border-focus-offset);
+        @include focus.ring;
     }
 }
 
@@ -177,8 +177,7 @@ $row-tint: var(--wu-kit-table-tint, transparent);
     }
 
     &:focus-visible {
-        outline: woven.token(border-focus-width) solid woven.token(border-focus);
-        outline-offset: calc(-1 * #{woven.token(border-focus-width)});
+        @include focus.inset-ring;
     }
 }
 
@@ -213,8 +212,7 @@ $row-tint: var(--wu-kit-table-tint, transparent);
     }
 
     &:focus-visible {
-        outline: woven.token(border-focus-width) solid woven.token(border-focus);
-        outline-offset: woven.token(border-focus-offset);
+        @include focus.ring;
     }
 }
 
@@ -274,8 +272,7 @@ $row-tint: var(--wu-kit-table-tint, transparent);
     }
 
     &:focus-visible {
-        outline: woven.token(border-focus-width) solid woven.token(border-focus);
-        outline-offset: woven.token(border-focus-offset);
+        @include focus.ring;
     }
 }
 

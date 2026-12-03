@@ -1,6 +1,7 @@
 // Close button shared by modal, drawer and toast: a cross drawn from two bars.
 // Outputs nothing on its own; each component includes it in its close part.
 @use "@wovenui/core/mixins" as woven;
+@use "focus";
 
 @mixin button {
     display: grid;
@@ -40,7 +41,6 @@
     }
 
     &:focus-visible {
-        outline: woven.token(border-focus-width) solid woven.token(border-focus);
-        outline-offset: woven.token(border-focus-offset);
+        @include focus.ring;
     }
 }

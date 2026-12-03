@@ -8,6 +8,8 @@
 ////
 //// A `sm` or `lg` on the row sizes the inputs, selects and buttons inside it that have no size of their own; that rule lives in each control's partial.
 ////
+//// Controls and plain buttons inside take the hard edge, except in a `wu-toolbar`.
+////
 //// @since 1.2.0
 //// @needs none
 //// @js none
@@ -27,8 +29,11 @@
 ////
 
 @use "@wovenui/core/mixins" as woven;
+@use "../edge";
 
 .wu-field-row {
+    @include edge.form-row;
+
     display: flex;
     flex-wrap: wrap;
     align-items: flex-end;

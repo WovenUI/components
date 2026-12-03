@@ -2,7 +2,7 @@
 //// @component wu-input-group
 //// Joined row of text addons, an input and buttons that share one border and radius.
 ////
-//// Size the children (`wu-input sm`, `wu-btn sm`); addons stretch to the row height. Default buttons take the field border; `brand`, `danger`, `quiet` and `link` buttons keep their own look. The hovered, focused or invalid control rises above its neighbors.
+//// Size the children (`wu-input sm`, `wu-btn sm`); addons stretch to the row height. Addons, fields and default buttons share the edge of their row, soft or, in a form row, hard; `brand`, `danger`, `quiet` and `link` buttons keep their own look. The hovered, focused or invalid control rises above its neighbors.
 ////
 //// @since 1.0.0
 //// @needs none
@@ -21,6 +21,7 @@
 ////
 
 @use "@wovenui/core/mixins" as woven;
+@use "../edge";
 
 .wu-input-group {
     display: flex;
@@ -30,6 +31,10 @@
     > * {
         position: relative;
         margin: 0;
+        border-radius: 0;
+    }
+
+    > .wu-select {
         border-radius: 0;
     }
 
@@ -53,17 +58,12 @@
         border-end-end-radius: woven.token(radius-md);
     }
 
-    // Default buttons take the field border so the joined row reads as one control
-    > .wu-btn:not(.brand, .danger, .quiet, .link) {
-        border-color: woven.token(border-control);
-
-        &:hover {
-            border-color: woven.token(border-control-hover);
-        }
+    // Lift the active control so its border sits over the neighbors, and the focus ring over those
+    > :is(:hover, [aria-invalid="true"], :user-invalid) {
+        z-index: calc(#{woven.token(z-hover)} - 1);
     }
 
-    // Lift the active control so its border and focus ring sit over the neighbors
-    > :is(:hover, :focus-visible, [aria-invalid="true"], :user-invalid) {
+    > :is(:focus-visible, :has(:focus-visible)) {
         z-index: woven.token(z-hover);
     }
 }
@@ -73,7 +73,7 @@
     flex: none;
     align-items: center;
     padding-inline: woven.token(control-padding-inline-sm);
-    border: woven.token(border-width-1) solid woven.token(border-control);
+    border: woven.token(border-width-1) solid edge.rest();
     background: woven.token(bg-alternate);
     color: woven.token(text-muted);
     font-size: woven.token(font-size-sm);

@@ -22,6 +22,7 @@
 ////
 
 @use "@wovenui/core/mixins" as woven;
+@use "../focus";
 
 $bg: var(--wu-code-block--Background, #{woven.token(bg-alternate)});
 $shadow: color-mix(in srgb, #{woven.token(text-regular)} 15%, transparent);
@@ -57,8 +58,7 @@ $shadow: color-mix(in srgb, #{woven.token(text-regular)} 15%, transparent);
     }
 
     &:focus-visible {
-        outline: woven.token(border-focus-width) solid woven.token(border-focus);
-        outline-offset: woven.token(border-focus-offset);
+        @include focus.ring;
     }
 }
 
