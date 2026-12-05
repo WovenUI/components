@@ -2,7 +2,7 @@
 //// @component wu-field-row
 //// Fields and buttons on one line with a shared gap, controls aligned on one line, wrapping when the space runs out.
 ////
-//// Items line up at their bottom edge, so a button sits level with the controls. Keep messages out of a row, or use `live` on every field. A control without a visible label takes `wu-field-label visually-hidden`, which keeps the label's line so the controls stay aligned. A field grows from `--wu-field-row--MinWidth`; buttons keep their width.
+//// Items line up at their bottom edge, so a button sits level with the controls. Keep messages out of a row, or use `reserve-space` on every field. A control without a visible label takes `wu-field-label visually-hidden`, which keeps the label's line so the controls stay aligned. A field grows from `--wu-field-row--MinWidth`; buttons keep their width.
 ////
 //// A field row is for filter bars and inline forms where labels show, not for toolbars; use `wu-toolbar` with bare controls there. The visually hidden label keeps its line height on purpose, so an unlabeled control aligns with labeled neighbors.
 ////

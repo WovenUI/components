@@ -23,6 +23,7 @@
 //// @variable --wu-badge--Offset [50%] - How far a corner badge sits outside the host corner @since 1.0.0
 //// @variable --wu-avatar--RingColor [var(--wu-bg-surface)] - Color of the ring around a corner badge, shared with avatar @since 1.0.0
 //// @state :empty - A corner badge with no content is hidden @since 1.0.0
+//// @changed 1.4.2 - wu-badge: regular font weight
 ////
 
 @use "@wovenui/core/mixins" as woven;
@@ -41,7 +42,7 @@ $roles: "brand", "success", "danger", "warning", "info";
     color: woven.token(text-gray);
     font-size: woven.token(font-size-xs);
     font-variant-numeric: tabular-nums;
-    font-weight: woven.token(font-weight-medium);
+    font-weight: woven.token(font-weight-normal);
     line-height: 1;
     white-space: nowrap;
     vertical-align: middle;

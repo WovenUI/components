@@ -2,11 +2,11 @@
 //// @component wu-segmented
 //// Radio group shown as connected segments, one selected at a time.
 ////
-//// Arrow keys move the choice natively, and segments share the width equally. A `div` with `role="radiogroup"` and an `aria-label` works instead of a `fieldset`.
+//// Arrow keys move the choice natively, and segments share the width equally; `fit` sizes each segment to its label. A `div` with `role="radiogroup"` and an `aria-label` works instead of a `fieldset`.
 ////
 //// The tray is a translucent gray without a border, so it shows on the page, on a card and in a boxed toolbar.
 ////
-//// Type follows the button: `xs`, `sm` and `md` for `sm`, default and `lg`. The animated thumb supports up to six label segments.
+//// Type follows the button: `xs`, `sm` and `md` for `sm`, default and `lg`.
 ////
 //// @since 1.0.0
 //// @needs none
@@ -19,11 +19,13 @@
 ////     <label class="wu-segmented-item"><input type="radio" name="view" class="wu-segmented-input" value="month"> Month</label>
 ////   </fieldset>
 //// @modifier sm | lg - Smaller or larger control height and font size @since 1.0.0
+//// @modifier fit - Each segment as wide as its label instead of equal widths @since 1.4.2
 //// @modifier animated - One thumb slides to the checked segment with a spring when the user allows motion; `wu-animated` on an ancestor does the same @since 1.0.0
 //// @part wu-segmented-item - One segment: the label that wraps a radio input @since 1.0.0
 //// @part wu-segmented-input - The radio input, visually hidden but focusable and announced @since 1.0.0
 //// @state :checked - The selected segment rises from the tray: raised surface, thin edge, soft shadow and regular text @since 1.0.0
 //// @state disabled - Half opacity on that segment @since 1.0.0
+//// @changed 1.4.2 - animated: the thumb is anchored on the checked segment, for any count and width; without anchor positioning the checked segment keeps its own raised look
 ////
 
 @use "@wovenui/core/mixins" as woven;
@@ -32,7 +34,6 @@
 
 $-inset: calc(#{woven.token(space-1)} - #{woven.token(border-width-1)});
 $-radius: calc(#{woven.token(radius-md)} - #{woven.token(space-1)});
-$-max-animated: 6;
 
 @mixin thumb {
     background: woven.token(bg-raised);
@@ -101,6 +102,11 @@ $-max-animated: 6;
     }
 }
 
+// Content-sized segments; equal widths stay the default
+.wu-segmented.fit {
+    grid-auto-columns: auto;
+}
+
 // Visually hidden, still focusable and announced
 .wu-segmented-input {
     position: absolute;
@@ -130,40 +136,33 @@ $-max-animated: 6;
     }
 }
 
-// Opt-in motion: one thumb slides to the checked segment with a spring (up to six label segments)
+// Opt-in motion: one thumb anchored on the checked segment slides with a spring.
+// Without anchor positioning there is no thumb; the checked segment keeps its own raised look.
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-    .wu-segmented.animated:not(:has(> .wu-segmented-item:nth-of-type(#{$-max-animated + 1}))),
-    .wu-animated .wu-segmented:not(:has(> .wu-segmented-item:nth-of-type(#{$-max-animated + 1}))) {
-        &:has(:checked)::before {
-            content: "";
-            position: absolute;
-            inset-block: $-inset;
-            inset-inline-start: $-inset;
-            border-radius: $-radius;
-            transition: translate woven.token(duration-500) var(--wu-kit-ease-spring);
-
-            @include thumb;
-        }
-
-        @for $n from 1 through $-max-animated {
-            &:has(> .wu-segmented-item:nth-of-type(#{$n}):last-of-type)::before {
-                width: calc((100% - 2 * #{$-inset}) / #{$n});
-            }
-        }
-
-        @for $i from 2 through $-max-animated {
-            &:has(> .wu-segmented-item:nth-of-type(#{$i}) :checked)::before {
-                translate: ($i - 1) * 100% 0;
+    @supports (anchor-name: --a) {
+        .wu-segmented.animated,
+        .wu-animated .wu-segmented {
+            > .wu-segmented-item:has(:checked) {
+                anchor-name: --wu-segmented-checked;
+                background: transparent;
+                box-shadow: none;
             }
 
-            &:dir(rtl):has(> .wu-segmented-item:nth-of-type(#{$i}) :checked)::before {
-                translate: ($i - 1) * -100% 0;
-            }
-        }
+            &:has(:checked)::before {
+                content: "";
+                position: absolute;
+                position-anchor: --wu-segmented-checked;
+                inset-block: anchor(start) auto;
+                inset-inline: anchor(start) auto;
+                inline-size: anchor-size(inline);
+                block-size: anchor-size(block);
+                border-radius: $-radius;
+                transition-property: inset-block-start, inset-inline-start, inline-size, block-size;
+                transition-duration: woven.token(duration-500);
+                transition-timing-function: var(--wu-kit-ease-spring);
 
-        > .wu-segmented-item:has(:checked) {
-            background: transparent;
-            box-shadow: none;
+                @include thumb;
+            }
         }
     }
 }

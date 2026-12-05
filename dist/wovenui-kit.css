@@ -520,7 +520,7 @@
     color: var(--wu-text-gray);
     font-size: var(--wu-font-size-xs);
     font-variant-numeric: tabular-nums;
-    font-weight: var(--wu-font-weight-medium);
+    font-weight: var(--wu-font-weight-normal);
     line-height: 1;
     white-space: nowrap;
     vertical-align: middle;
@@ -2014,8 +2014,14 @@
     rotate: none;
   }
   .wu-breadcrumb-link {
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
     border-radius: var(--wu-radius-xs);
+    background: none;
     color: inherit;
+    font: inherit;
     text-decoration: underline;
     text-decoration-color: var(--wu-border-control);
     text-decoration-thickness: var(--wu-border-width-1);
@@ -2026,6 +2032,7 @@
     text-decoration-color: currentcolor;
   }
   .wu-breadcrumb-link:focus-visible {
+    box-shadow: none;
     outline: var(--wu-border-focus-width) solid var(--wu-border-focus);
     outline-offset: 0;
   }
@@ -3186,10 +3193,10 @@
   .wu-field:has(:is([aria-invalid=true], :user-invalid)) .wu-field-message.error {
     display: flex;
   }
-  .wu-field.live:has(:is([aria-invalid=true], :user-invalid)) > .wu-field-message:not(.error) {
+  .wu-field.reserve-space:has(:is([aria-invalid=true], :user-invalid)) > .wu-field-message:not(.error) {
     display: none;
   }
-  .wu-field.live:not(:has(> .wu-field-message:not(.error)), :has(:is([aria-invalid=true], :user-invalid)))::after {
+  .wu-field.reserve-space:not(:has(> .wu-field-message:not(.error)), :has(:is([aria-invalid=true], :user-invalid)))::after {
     content: "";
     grid-column: 2;
     block-size: 1lh;
@@ -4277,6 +4284,9 @@
     opacity: var(--wu-opacity-50);
     cursor: not-allowed;
   }
+  .wu-segmented.fit {
+    grid-auto-columns: auto;
+  }
   .wu-segmented-input {
     position: absolute;
     width: 1px;
@@ -4301,85 +4311,29 @@
     padding-inline: var(--wu-control-padding-inline-md);
   }
   @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-    .wu-segmented.animated:not(:has(> .wu-segmented-item:nth-of-type(7))):has(:checked)::before,
-    .wu-animated .wu-segmented:not(:has(> .wu-segmented-item:nth-of-type(7))):has(:checked)::before {
-      content: "";
-      position: absolute;
-      inset-block: calc(var(--wu-space-1) - var(--wu-border-width-1));
-      inset-inline-start: calc(var(--wu-space-1) - var(--wu-border-width-1));
-      border-radius: calc(var(--wu-radius-md) - var(--wu-space-1));
-      transition: translate var(--wu-duration-500) var(--wu-kit-ease-spring);
-      background: var(--wu-bg-raised);
-      box-shadow: inset 0 0 0 var(--wu-border-width-1) var(--wu-border-strong), var(--wu-kit-shadow-raised);
-    }
-    .wu-segmented.animated:not(:has(> .wu-segmented-item:nth-of-type(7))):has(> .wu-segmented-item:nth-of-type(1):last-of-type)::before,
-    .wu-animated .wu-segmented:not(:has(> .wu-segmented-item:nth-of-type(7))):has(> .wu-segmented-item:nth-of-type(1):last-of-type)::before {
-      width: calc((100% - 2 * calc(var(--wu-space-1) - var(--wu-border-width-1))) / 1);
-    }
-    .wu-segmented.animated:not(:has(> .wu-segmented-item:nth-of-type(7))):has(> .wu-segmented-item:nth-of-type(2):last-of-type)::before,
-    .wu-animated .wu-segmented:not(:has(> .wu-segmented-item:nth-of-type(7))):has(> .wu-segmented-item:nth-of-type(2):last-of-type)::before {
-      width: calc((100% - 2 * calc(var(--wu-space-1) - var(--wu-border-width-1))) / 2);
-    }
-    .wu-segmented.animated:not(:has(> .wu-segmented-item:nth-of-type(7))):has(> .wu-segmented-item:nth-of-type(3):last-of-type)::before,
-    .wu-animated .wu-segmented:not(:has(> .wu-segmented-item:nth-of-type(7))):has(> .wu-segmented-item:nth-of-type(3):last-of-type)::before {
-      width: calc((100% - 2 * calc(var(--wu-space-1) - var(--wu-border-width-1))) / 3);
-    }
-    .wu-segmented.animated:not(:has(> .wu-segmented-item:nth-of-type(7))):has(> .wu-segmented-item:nth-of-type(4):last-of-type)::before,
-    .wu-animated .wu-segmented:not(:has(> .wu-segmented-item:nth-of-type(7))):has(> .wu-segmented-item:nth-of-type(4):last-of-type)::before {
-      width: calc((100% - 2 * calc(var(--wu-space-1) - var(--wu-border-width-1))) / 4);
-    }
-    .wu-segmented.animated:not(:has(> .wu-segmented-item:nth-of-type(7))):has(> .wu-segmented-item:nth-of-type(5):last-of-type)::before,
-    .wu-animated .wu-segmented:not(:has(> .wu-segmented-item:nth-of-type(7))):has(> .wu-segmented-item:nth-of-type(5):last-of-type)::before {
-      width: calc((100% - 2 * calc(var(--wu-space-1) - var(--wu-border-width-1))) / 5);
-    }
-    .wu-segmented.animated:not(:has(> .wu-segmented-item:nth-of-type(7))):has(> .wu-segmented-item:nth-of-type(6):last-of-type)::before,
-    .wu-animated .wu-segmented:not(:has(> .wu-segmented-item:nth-of-type(7))):has(> .wu-segmented-item:nth-of-type(6):last-of-type)::before {
-      width: calc((100% - 2 * calc(var(--wu-space-1) - var(--wu-border-width-1))) / 6);
-    }
-    .wu-segmented.animated:not(:has(> .wu-segmented-item:nth-of-type(7))):has(> .wu-segmented-item:nth-of-type(2) :checked)::before,
-    .wu-animated .wu-segmented:not(:has(> .wu-segmented-item:nth-of-type(7))):has(> .wu-segmented-item:nth-of-type(2) :checked)::before {
-      translate: 100% 0;
-    }
-    .wu-segmented.animated:not(:has(> .wu-segmented-item:nth-of-type(7))):dir(rtl):has(> .wu-segmented-item:nth-of-type(2) :checked)::before,
-    .wu-animated .wu-segmented:not(:has(> .wu-segmented-item:nth-of-type(7))):dir(rtl):has(> .wu-segmented-item:nth-of-type(2) :checked)::before {
-      translate: -100% 0;
-    }
-    .wu-segmented.animated:not(:has(> .wu-segmented-item:nth-of-type(7))):has(> .wu-segmented-item:nth-of-type(3) :checked)::before,
-    .wu-animated .wu-segmented:not(:has(> .wu-segmented-item:nth-of-type(7))):has(> .wu-segmented-item:nth-of-type(3) :checked)::before {
-      translate: 200% 0;
-    }
-    .wu-segmented.animated:not(:has(> .wu-segmented-item:nth-of-type(7))):dir(rtl):has(> .wu-segmented-item:nth-of-type(3) :checked)::before,
-    .wu-animated .wu-segmented:not(:has(> .wu-segmented-item:nth-of-type(7))):dir(rtl):has(> .wu-segmented-item:nth-of-type(3) :checked)::before {
-      translate: -200% 0;
-    }
-    .wu-segmented.animated:not(:has(> .wu-segmented-item:nth-of-type(7))):has(> .wu-segmented-item:nth-of-type(4) :checked)::before,
-    .wu-animated .wu-segmented:not(:has(> .wu-segmented-item:nth-of-type(7))):has(> .wu-segmented-item:nth-of-type(4) :checked)::before {
-      translate: 300% 0;
-    }
-    .wu-segmented.animated:not(:has(> .wu-segmented-item:nth-of-type(7))):dir(rtl):has(> .wu-segmented-item:nth-of-type(4) :checked)::before,
-    .wu-animated .wu-segmented:not(:has(> .wu-segmented-item:nth-of-type(7))):dir(rtl):has(> .wu-segmented-item:nth-of-type(4) :checked)::before {
-      translate: -300% 0;
-    }
-    .wu-segmented.animated:not(:has(> .wu-segmented-item:nth-of-type(7))):has(> .wu-segmented-item:nth-of-type(5) :checked)::before,
-    .wu-animated .wu-segmented:not(:has(> .wu-segmented-item:nth-of-type(7))):has(> .wu-segmented-item:nth-of-type(5) :checked)::before {
-      translate: 400% 0;
-    }
-    .wu-segmented.animated:not(:has(> .wu-segmented-item:nth-of-type(7))):dir(rtl):has(> .wu-segmented-item:nth-of-type(5) :checked)::before,
-    .wu-animated .wu-segmented:not(:has(> .wu-segmented-item:nth-of-type(7))):dir(rtl):has(> .wu-segmented-item:nth-of-type(5) :checked)::before {
-      translate: -400% 0;
-    }
-    .wu-segmented.animated:not(:has(> .wu-segmented-item:nth-of-type(7))):has(> .wu-segmented-item:nth-of-type(6) :checked)::before,
-    .wu-animated .wu-segmented:not(:has(> .wu-segmented-item:nth-of-type(7))):has(> .wu-segmented-item:nth-of-type(6) :checked)::before {
-      translate: 500% 0;
-    }
-    .wu-segmented.animated:not(:has(> .wu-segmented-item:nth-of-type(7))):dir(rtl):has(> .wu-segmented-item:nth-of-type(6) :checked)::before,
-    .wu-animated .wu-segmented:not(:has(> .wu-segmented-item:nth-of-type(7))):dir(rtl):has(> .wu-segmented-item:nth-of-type(6) :checked)::before {
-      translate: -500% 0;
-    }
-    .wu-segmented.animated:not(:has(> .wu-segmented-item:nth-of-type(7))) > .wu-segmented-item:has(:checked),
-    .wu-animated .wu-segmented:not(:has(> .wu-segmented-item:nth-of-type(7))) > .wu-segmented-item:has(:checked) {
-      background: transparent;
-      box-shadow: none;
+    @supports (anchor-name: --a) {
+      .wu-segmented.animated > .wu-segmented-item:has(:checked),
+      .wu-animated .wu-segmented > .wu-segmented-item:has(:checked) {
+        anchor-name: --wu-segmented-checked;
+        background: transparent;
+        box-shadow: none;
+      }
+      .wu-segmented.animated:has(:checked)::before,
+      .wu-animated .wu-segmented:has(:checked)::before {
+        content: "";
+        position: absolute;
+        position-anchor: --wu-segmented-checked;
+        inset-block: anchor(start) auto;
+        inset-inline: anchor(start) auto;
+        inline-size: anchor-size(inline);
+        block-size: anchor-size(block);
+        border-radius: calc(var(--wu-radius-md) - var(--wu-space-1));
+        transition-property: inset-block-start, inset-inline-start, inline-size, block-size;
+        transition-duration: var(--wu-duration-500);
+        transition-timing-function: var(--wu-kit-ease-spring);
+        background: var(--wu-bg-raised);
+        box-shadow: inset 0 0 0 var(--wu-border-width-1) var(--wu-border-strong), var(--wu-kit-shadow-raised);
+      }
     }
   }
   @media (forced-colors: active) {
@@ -4540,12 +4494,13 @@
     inline-size: var(--wu-modal--Width, 48rem);
   }
   .wu-modal.full {
-    inline-size: 100%;
+    inset: max(var(--wu-space-2), env(safe-area-inset-top)) max(var(--wu-space-2), env(safe-area-inset-right)) max(var(--wu-space-2), env(safe-area-inset-bottom)) max(var(--wu-space-2), env(safe-area-inset-left));
+    inline-size: auto;
     max-inline-size: none;
-    block-size: 100%;
-    max-block-size: none;
+    block-size: auto;
+    max-block-size: calc(100dvh - 2 * var(--wu-space-2));
     margin: 0;
-    border-radius: 0;
+    border-radius: var(--wu-radius-lg);
   }
   .wu-modal-header,
   .wu-modal-footer {

@@ -452,14 +452,20 @@
           "since": "1.0.0"
         }
       ],
-      "changed": []
+      "changed": [
+        {
+          "version": "1.4.2",
+          "note": "wu-badge: regular font weight"
+        }
+      ]
     },
     {
       "name": "breadcrumb",
       "root": "wu-breadcrumb",
       "summary": "Trail of links that shows where the page sits in the site.",
       "notes": [
-        "Wrap an ordered list in a `nav` with an `aria-label`, and mark the last item with `aria-current=\"page\"`."
+        "Wrap an ordered list in a `nav` with an `aria-label`, and mark the last item with `aria-current=\"page\"`.",
+        "A crumb that runs an action instead of opening a page is a `button` with `wu-breadcrumb-link`, styled like a link crumb."
       ],
       "since": "1.0.0",
       "needs": [],
@@ -475,6 +481,10 @@
         {
           "lang": "html",
           "code": "<nav class=\"wu-breadcrumb slash sm\" aria-label=\"Breadcrumb\">\n  <ol class=\"wu-breadcrumb-list\">\n    <li class=\"wu-breadcrumb-item\"><a class=\"wu-breadcrumb-link\" href=\"/\">Home</a></li>\n    <li class=\"wu-breadcrumb-item\"><span aria-current=\"page\">Docs</span></li>\n  </ol>\n</nav>"
+        },
+        {
+          "lang": "html",
+          "code": "<nav class=\"wu-breadcrumb\" aria-label=\"Breadcrumb\">\n  <ol class=\"wu-breadcrumb-list\">\n    <li class=\"wu-breadcrumb-item\"><button class=\"wu-breadcrumb-link\" type=\"button\">All files</button></li>\n    <li class=\"wu-breadcrumb-item\"><span aria-current=\"page\">Reports</span></li>\n  </ol>\n</nav>"
         }
       ],
       "modifiers": [
@@ -512,7 +522,7 @@
           "names": [
             "wu-breadcrumb-link"
           ],
-          "description": "Underlined link to a parent page",
+          "description": "Underlined link to a parent page, on an `a` or an action `button`",
           "since": "1.0.0"
         }
       ],
@@ -526,7 +536,12 @@
           "since": "1.0.0"
         }
       ],
-      "changed": []
+      "changed": [
+        {
+          "version": "1.4.2",
+          "note": "wu-breadcrumb-link: a `button` crumb drops the core button height, padding and fill"
+        }
+      ]
     },
     {
       "name": "btn-group",
@@ -1754,7 +1769,7 @@
       "root": "wu-field-row",
       "summary": "Fields and buttons on one line with a shared gap, controls aligned on one line, wrapping when the space runs out.",
       "notes": [
-        "Items line up at their bottom edge, so a button sits level with the controls. Keep messages out of a row, or use `live` on every field. A control without a visible label takes `wu-field-label visually-hidden`, which keeps the label's line so the controls stay aligned. A field grows from `--wu-field-row--MinWidth`; buttons keep their width.",
+        "Items line up at their bottom edge, so a button sits level with the controls. Keep messages out of a row, or use `reserve-space` on every field. A control without a visible label takes `wu-field-label visually-hidden`, which keeps the label's line so the controls stay aligned. A field grows from `--wu-field-row--MinWidth`; buttons keep their width.",
         "A field row is for filter bars and inline forms where labels show, not for toolbars; use `wu-toolbar` with bare controls there. The visually hidden label keeps its line height on purpose, so an unlabeled control aligns with labeled neighbors.",
         "A `sm` or `lg` on the row sizes the inputs, selects and buttons inside it that have no size of their own; that rule lives in each control's partial.",
         "Controls and plain buttons inside take the hard edge, except in a `wu-toolbar`."
@@ -1794,7 +1809,7 @@
         "The required marker comes from `required` or `aria-required=\"true\"` on the control. An `error` message is hidden until the control is invalid. Its id joins `aria-describedby` only while it shows: server-rendered with `aria-invalid=\"true\"`, or added by your script. Leave it out otherwise, so a hidden error is never announced; for `:user-invalid` the browser's own validation message speaks on submit.",
         "`wu-field-label-row` holds the label and a `wu-field-help` button at the inline end. The button opens a native `popover` with the help text through `popovertarget`, so it works by touch and keyboard and is read by screen readers. Give it an `aria-label`; an empty button shows a question mark. Not used with `floating`.",
         "`wu-field-label visually-hidden` hides the label text but keeps its line, so a control without a visible label lines up with labeled neighbors in a row. Screen readers still read the label. The kept height is deliberate: in a toolbar, where it would push the control down, use a bare control instead.",
-        "`live` reserves one message line, so a message that appears does not move the layout. Validate on blur or on submit; the error then replaces the hint in the same slot. Reserve the line only in forms that validate while the user types.",
+        "`reserve-space` reserves one message line, so a message that appears does not move the layout; the error replaces the hint in the same slot. Use it in forms that validate while the user types. Forms that validate on blur or on submit do not need it, and filter rows and toolbars show no messages, so leave it out there.",
         "`floating` needs `placeholder=\" \"` on the input and is not used with `horizontal`. `horizontal` puts the label beside the control from the `sm` breakpoint up.",
         "Controls and plain buttons inside take the hard edge, except in a `wu-toolbar`."
       ],
@@ -1815,7 +1830,7 @@
         },
         {
           "lang": "html",
-          "code": "<div class=\"wu-field live\">\n  <label class=\"wu-field-label\" for=\"f4\">Username</label>\n  <input class=\"wu-input\" id=\"f4\" type=\"text\" required minlength=\"3\">\n  <p class=\"wu-field-message error\">Error: use 3 characters or more.</p>\n</div>"
+          "code": "<div class=\"wu-field reserve-space\">\n  <label class=\"wu-field-label\" for=\"f4\">Username</label>\n  <input class=\"wu-input\" id=\"f4\" type=\"text\" required minlength=\"3\">\n  <p class=\"wu-field-message error\">Error: use 3 characters or more.</p>\n</div>"
         },
         {
           "lang": "html",
@@ -1857,10 +1872,10 @@
         },
         {
           "names": [
-            "live"
+            "reserve-space"
           ],
           "description": "Reserves one message line; while the control is invalid, the error replaces the hint",
-          "since": "1.2.0"
+          "since": "1.4.2"
         },
         {
           "names": [
@@ -1921,7 +1936,12 @@
           "since": "1.0.0"
         }
       ],
-      "changed": []
+      "changed": [
+        {
+          "version": "1.4.2",
+          "note": "reserve-space replaces the `live` modifier, which no longer exists"
+        }
+      ]
     },
     {
       "name": "form-actions",
@@ -2275,7 +2295,7 @@
           "names": [
             "full"
           ],
-          "description": "Fills the viewport with no radius or margin; the header and footer stay and the body scrolls",
+          "description": "Fills the viewport up to an even gap, with the backdrop around it; the header and footer stay and the body scrolls",
           "since": "1.2.0"
         },
         {
@@ -2890,9 +2910,9 @@
       "root": "wu-segmented",
       "summary": "Radio group shown as connected segments, one selected at a time.",
       "notes": [
-        "Arrow keys move the choice natively, and segments share the width equally. A `div` with `role=\"radiogroup\"` and an `aria-label` works instead of a `fieldset`.",
+        "Arrow keys move the choice natively, and segments share the width equally; `fit` sizes each segment to its label. A `div` with `role=\"radiogroup\"` and an `aria-label` works instead of a `fieldset`.",
         "The tray is a translucent gray without a border, so it shows on the page, on a card and in a boxed toolbar.",
-        "Type follows the button: `xs`, `sm` and `md` for `sm`, default and `lg`. The animated thumb supports up to six label segments."
+        "Type follows the button: `xs`, `sm` and `md` for `sm`, default and `lg`."
       ],
       "since": "1.0.0",
       "needs": [],
@@ -2914,6 +2934,13 @@
           ],
           "description": "Smaller or larger control height and font size",
           "since": "1.0.0"
+        },
+        {
+          "names": [
+            "fit"
+          ],
+          "description": "Each segment as wide as its label instead of equal widths",
+          "since": "1.4.2"
         },
         {
           "names": [
@@ -2956,7 +2983,12 @@
           "since": "1.0.0"
         }
       ],
-      "changed": []
+      "changed": [
+        {
+          "version": "1.4.2",
+          "note": "animated: the thumb is anchored on the checked segment, for any count and width; without anchor positioning the checked segment keeps its own raised look"
+        }
+      ]
     },
     {
       "name": "select",

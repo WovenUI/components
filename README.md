@@ -206,7 +206,7 @@ Apps built with React, Vue or another framework can skip the script and keep the
 
 ## AI guide
 
-`dist/llms-full.txt` ships in the package and is also at https://wovenui.com/components/llms-full.txt. Give it to an AI coding assistant so it writes correct markup: every component, its classes, modifiers, variables and examples.
+`dist/llms-full.txt` ships in the package and is also at [wovenui.com/components/llms-full.txt](https://wovenui.com/components/llms-full.txt). Give it to an AI coding assistant so it writes correct markup: every component, its classes, modifiers, variables and examples.
 
 ## SCSS setup
 

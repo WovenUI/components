@@ -8,7 +8,7 @@
 ////
 //// `wu-field-label visually-hidden` hides the label text but keeps its line, so a control without a visible label lines up with labeled neighbors in a row. Screen readers still read the label. The kept height is deliberate: in a toolbar, where it would push the control down, use a bare control instead.
 ////
-//// `live` reserves one message line, so a message that appears does not move the layout. Validate on blur or on submit; the error then replaces the hint in the same slot. Reserve the line only in forms that validate while the user types.
+//// `reserve-space` reserves one message line, so a message that appears does not move the layout; the error replaces the hint in the same slot. Use it in forms that validate while the user types. Forms that validate on blur or on submit do not need it, and filter rows and toolbars show no messages, so leave it out there.
 ////
 //// `floating` needs `placeholder=" "` on the input and is not used with `horizontal`. `horizontal` puts the label beside the control from the `sm` breakpoint up.
 ////
@@ -34,7 +34,7 @@
 ////     <div class="wu-popover" id="f3-help" popover>Find the key under Settings, then Developers.</div>
 ////   </div>
 //// @example html
-////   <div class="wu-field live">
+////   <div class="wu-field reserve-space">
 ////     <label class="wu-field-label" for="f4">Username</label>
 ////     <input class="wu-input" id="f4" type="text" required minlength="3">
 ////     <p class="wu-field-message error">Error: use 3 characters or more.</p>
@@ -53,7 +53,7 @@
 //// @modifier error - On a `wu-field-message` inside the field: hidden until the control is invalid @since 1.0.0
 //// @modifier floating - Label inside the input, moved up on focus or once filled @since 1.0.0
 //// @modifier animated - On a floating field: the label slides when the user allows motion; `wu-animated` on an ancestor does the same @since 1.0.0
-//// @modifier live - Reserves one message line; while the control is invalid, the error replaces the hint @since 1.2.0
+//// @modifier reserve-space - Reserves one message line; while the control is invalid, the error replaces the hint @since 1.4.2
 //// @modifier visually-hidden - On `wu-field-label`: hides the text and keeps its line, for a control in a row of labeled ones @since 1.2.0
 //// @part wu-field-label - Label above the control @since 1.0.0
 //// @part wu-field-label-row - Row of the label and a help button at the inline end @since 1.2.0
@@ -61,6 +61,7 @@
 //// @variable --wu-field--LabelWidth [10rem] - Label column width in a horizontal field @since 1.0.0
 //// @state :required | aria-required="true" - On the control: adds a required marker to the label @since 1.0.0
 //// @state aria-invalid="true" | :user-invalid - On the control: shows the `error` message @since 1.0.0
+//// @changed 1.4.2 - reserve-space replaces the `live` modifier, which no longer exists
 ////
 
 @use "@wovenui/core/mixins" as woven;
@@ -163,12 +164,12 @@
     display: flex;
 }
 
-// Live: one message line reserved while no message shows; the error replaces the hint
-.wu-field.live:has(:is([aria-invalid="true"], :user-invalid)) > .wu-field-message:not(.error) {
+// Reserve space: one message line reserved while no message shows; the error replaces the hint
+.wu-field.reserve-space:has(:is([aria-invalid="true"], :user-invalid)) > .wu-field-message:not(.error) {
     display: none;
 }
 
-.wu-field.live:not(:has(> .wu-field-message:not(.error)), :has(:is([aria-invalid="true"], :user-invalid)))::after {
+.wu-field.reserve-space:not(:has(> .wu-field-message:not(.error)), :has(:is([aria-invalid="true"], :user-invalid)))::after {
     content: "";
     grid-column: 2;
     block-size: 1lh;

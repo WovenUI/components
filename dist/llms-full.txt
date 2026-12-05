@@ -4,7 +4,7 @@
 
 **Purpose**: Drop this file into a project so an AI assistant writes correct WovenUI Components markup.
 
-Generated from each component's source. Core reference: https://wovenui.com/llms-full.txt.
+Generated from each component's source. Core reference: [wovenui.com/llms-full.txt](https://wovenui.com/llms-full.txt).
 
 ## Loading
 
@@ -393,11 +393,19 @@ For a status word or a category, use `wu-tag`. Role tints mark counts that need 
 | --- | --- | --- |
 | `:empty` | A corner badge with no content is hidden | 1.0.0 |
 
+### Changes
+
+| Version | Change |
+| --- | --- |
+| 1.4.2 | wu-badge: regular font weight |
+
 ## breadcrumb
 
 Trail of links that shows where the page sits in the site.
 
 Wrap an ordered list in a `nav` with an `aria-label`, and mark the last item with `aria-current="page"`.
+
+A crumb that runs an action instead of opening a page is a `button` with `wu-breadcrumb-link`, styled like a link crumb.
 
 - Root class: `wu-breadcrumb`
 - Sass entry: `@use "@wovenui/components/breadcrumb";`
@@ -426,6 +434,15 @@ Wrap an ordered list in a `nav` with an `aria-label`, and mark the last item wit
 </nav>
 ```
 
+```html
+<nav class="wu-breadcrumb" aria-label="Breadcrumb">
+  <ol class="wu-breadcrumb-list">
+    <li class="wu-breadcrumb-item"><button class="wu-breadcrumb-link" type="button">All files</button></li>
+    <li class="wu-breadcrumb-item"><span aria-current="page">Reports</span></li>
+  </ol>
+</nav>
+```
+
 ### Modifiers
 
 | Modifier | Description | Since |
@@ -439,13 +456,19 @@ Wrap an ordered list in a `nav` with an `aria-label`, and mark the last item wit
 | --- | --- | --- |
 | `wu-breadcrumb-list` | The `ol` that lays the items out and wraps them | 1.0.0 |
 | `wu-breadcrumb-item` | One `li` in the trail, with a separator before it | 1.0.0 |
-| `wu-breadcrumb-link` | Underlined link to a parent page | 1.0.0 |
+| `wu-breadcrumb-link` | Underlined link to a parent page, on an `a` or an action `button` | 1.0.0 |
 
 ### States
 
 | State | Description | Since |
 | --- | --- | --- |
 | `aria-current="page"` | The current page: regular text weight and color, no underline | 1.0.0 |
+
+### Changes
+
+| Version | Change |
+| --- | --- |
+| 1.4.2 | wu-breadcrumb-link: a `button` crumb drops the core button height, padding and fill |
 
 ## btn-group
 
@@ -1256,7 +1279,7 @@ Inside a `wu-field`, an `error` message stays hidden until the control is invali
 
 Fields and buttons on one line with a shared gap, controls aligned on one line, wrapping when the space runs out.
 
-Items line up at their bottom edge, so a button sits level with the controls. Keep messages out of a row, or use `live` on every field. A control without a visible label takes `wu-field-label visually-hidden`, which keeps the label's line so the controls stay aligned. A field grows from `--wu-field-row--MinWidth`; buttons keep their width.
+Items line up at their bottom edge, so a button sits level with the controls. Keep messages out of a row, or use `reserve-space` on every field. A control without a visible label takes `wu-field-label visually-hidden`, which keeps the label's line so the controls stay aligned. A field grows from `--wu-field-row--MinWidth`; buttons keep their width.
 
 A field row is for filter bars and inline forms where labels show, not for toolbars; use `wu-toolbar` with bare controls there. The visually hidden label keeps its line height on purpose, so an unlabeled control aligns with labeled neighbors.
 
@@ -1302,7 +1325,7 @@ The required marker comes from `required` or `aria-required="true"` on the contr
 
 `wu-field-label visually-hidden` hides the label text but keeps its line, so a control without a visible label lines up with labeled neighbors in a row. Screen readers still read the label. The kept height is deliberate: in a toolbar, where it would push the control down, use a bare control instead.
 
-`live` reserves one message line, so a message that appears does not move the layout. Validate on blur or on submit; the error then replaces the hint in the same slot. Reserve the line only in forms that validate while the user types.
+`reserve-space` reserves one message line, so a message that appears does not move the layout; the error replaces the hint in the same slot. Use it in forms that validate while the user types. Forms that validate on blur or on submit do not need it, and filter rows and toolbars show no messages, so leave it out there.
 
 `floating` needs `placeholder=" "` on the input and is not used with `horizontal`. `horizontal` puts the label beside the control from the `sm` breakpoint up.
 
@@ -1337,7 +1360,7 @@ Controls and plain buttons inside take the hard edge, except in a `wu-toolbar`.
 ```
 
 ```html
-<div class="wu-field live">
+<div class="wu-field reserve-space">
   <label class="wu-field-label" for="f4">Username</label>
   <input class="wu-input" id="f4" type="text" required minlength="3">
   <p class="wu-field-message error">Error: use 3 characters or more.</p>
@@ -1366,7 +1389,7 @@ Controls and plain buttons inside take the hard edge, except in a `wu-toolbar`.
 | `error` | On a `wu-field-message` inside the field: hidden until the control is invalid | 1.0.0 |
 | `floating` | Label inside the input, moved up on focus or once filled | 1.0.0 |
 | `animated` | On a floating field: the label slides when the user allows motion; `wu-animated` on an ancestor does the same | 1.0.0 |
-| `live` | Reserves one message line; while the control is invalid, the error replaces the hint | 1.2.0 |
+| `reserve-space` | Reserves one message line; while the control is invalid, the error replaces the hint | 1.4.2 |
 | `visually-hidden` | On `wu-field-label`: hides the text and keeps its line, for a control in a row of labeled ones | 1.2.0 |
 
 ### Parts
@@ -1389,6 +1412,12 @@ Controls and plain buttons inside take the hard edge, except in a `wu-toolbar`.
 | --- | --- | --- |
 | `:required`, `aria-required="true"` | On the control: adds a required marker to the label | 1.0.0 |
 | `aria-invalid="true"`, `:user-invalid` | On the control: shows the `error` message | 1.0.0 |
+
+### Changes
+
+| Version | Change |
+| --- | --- |
+| 1.4.2 | reserve-space replaces the `live` modifier, which no longer exists |
 
 ## form-actions
 
@@ -1653,7 +1682,7 @@ A menu, popover or toast used while a modal is open must be inside the dialog el
 | Modifier | Description | Since |
 | --- | --- | --- |
 | `sm`, `lg` | Narrow (24rem) or wide (48rem) dialog; the default is 32rem | 1.0.0 |
-| `full` | Fills the viewport with no radius or margin; the header and footer stay and the body scrolls | 1.2.0 |
+| `full` | Fills the viewport up to an even gap, with the backdrop around it; the header and footer stay and the body scrolls | 1.2.0 |
 | `animated` | Fades and scales the dialog in and out and fades the backdrop when the user allows motion; `wu-animated` on an ancestor does the same | 1.0.0 |
 
 ### Parts
@@ -2051,11 +2080,11 @@ Inside a `wu-field-group` or `wu-field-row` with `sm` or `lg`, a radio without i
 
 Radio group shown as connected segments, one selected at a time.
 
-Arrow keys move the choice natively, and segments share the width equally. A `div` with `role="radiogroup"` and an `aria-label` works instead of a `fieldset`.
+Arrow keys move the choice natively, and segments share the width equally; `fit` sizes each segment to its label. A `div` with `role="radiogroup"` and an `aria-label` works instead of a `fieldset`.
 
 The tray is a translucent gray without a border, so it shows on the page, on a card and in a boxed toolbar.
 
-Type follows the button: `xs`, `sm` and `md` for `sm`, default and `lg`. The animated thumb supports up to six label segments.
+Type follows the button: `xs`, `sm` and `md` for `sm`, default and `lg`.
 
 - Root class: `wu-segmented`
 - Sass entry: `@use "@wovenui/components/segmented";`
@@ -2079,6 +2108,7 @@ Type follows the button: `xs`, `sm` and `md` for `sm`, default and `lg`. The ani
 | Modifier | Description | Since |
 | --- | --- | --- |
 | `sm`, `lg` | Smaller or larger control height and font size | 1.0.0 |
+| `fit` | Each segment as wide as its label instead of equal widths | 1.4.2 |
 | `animated` | One thumb slides to the checked segment with a spring when the user allows motion; `wu-animated` on an ancestor does the same | 1.0.0 |
 
 ### Parts
@@ -2094,6 +2124,12 @@ Type follows the button: `xs`, `sm` and `md` for `sm`, default and `lg`. The ani
 | --- | --- | --- |
 | `:checked` | The selected segment rises from the tray: raised surface, thin edge, soft shadow and regular text | 1.0.0 |
 | `disabled` | Half opacity on that segment | 1.0.0 |
+
+### Changes
+
+| Version | Change |
+| --- | --- |
+| 1.4.2 | animated: the thumb is anchored on the checked segment, for any count and width; without anchor positioning the checked segment keeps its own raised look |
 
 ## select
 

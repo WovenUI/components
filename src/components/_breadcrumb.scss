@@ -4,6 +4,8 @@
 ////
 //// Wrap an ordered list in a `nav` with an `aria-label`, and mark the last item with `aria-current="page"`.
 ////
+//// A crumb that runs an action instead of opening a page is a `button` with `wu-breadcrumb-link`, styled like a link crumb.
+////
 //// @since 1.0.0
 //// @needs none
 //// @js none
@@ -22,12 +24,20 @@
 ////       <li class="wu-breadcrumb-item"><span aria-current="page">Docs</span></li>
 ////     </ol>
 ////   </nav>
+//// @example html
+////   <nav class="wu-breadcrumb" aria-label="Breadcrumb">
+////     <ol class="wu-breadcrumb-list">
+////       <li class="wu-breadcrumb-item"><button class="wu-breadcrumb-link" type="button">All files</button></li>
+////       <li class="wu-breadcrumb-item"><span aria-current="page">Reports</span></li>
+////     </ol>
+////   </nav>
 //// @modifier slash - A slash separator instead of the chevron @since 1.0.0
 //// @modifier sm - Smaller font size @since 1.0.0
 //// @part wu-breadcrumb-list - The `ol` that lays the items out and wraps them @since 1.0.0
 //// @part wu-breadcrumb-item - One `li` in the trail, with a separator before it @since 1.0.0
-//// @part wu-breadcrumb-link - Underlined link to a parent page @since 1.0.0
+//// @part wu-breadcrumb-link - Underlined link to a parent page, on an `a` or an action `button` @since 1.0.0
 //// @state aria-current="page" - The current page: regular text weight and color, no underline @since 1.0.0
+//// @changed 1.4.2 - wu-breadcrumb-link: a `button` crumb drops the core button height, padding and fill
 ////
 
 @use "@wovenui/core/mixins" as woven;
@@ -85,10 +95,17 @@
     rotate: none;
 }
 
-// Underlined at rest so links read as links; the current page is plain text
+// Underlined at rest so links read as links; the current page is plain text.
+// The resets undo core's base button styles on a button crumb.
 .wu-breadcrumb-link {
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
     border-radius: woven.token(radius-xs);
+    background: none;
     color: inherit;
+    font: inherit;
     text-decoration: underline;
     text-decoration-color: woven.token(border-control);
     text-decoration-thickness: woven.token(border-width-1);
@@ -100,6 +117,8 @@
     }
 
     &:focus-visible {
+        box-shadow: none;
+
         @include focus.ring;
     }
 }

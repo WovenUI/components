@@ -178,7 +178,7 @@ Use `button` as the reference component: copy the shape of its partial, entry, e
 - Before writing an example (README, comments, tests), check every class against the built `dist/wovenui-kit.css` and every core token or mixin against `@wovenui/core`.
 - Keep the change small and in the narrowest code path. Do not refactor adjacent code.
 
-WovenUI core reference: https://wovenui.com/llms-full.txt.
+WovenUI core reference: [wovenui.com/llms-full.txt](https://wovenui.com/llms-full.txt).
 
 ## 10. Doc blocks
 

@@ -4,6 +4,22 @@ All notable changes to `@wovenui/components` are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.4.2] - 2026-12-05
+
+### Added
+
+- `wu-segmented` `fit`: each segment is as wide as its label. Equal widths stay the default.
+
+### Changed
+
+- `wu-badge`: regular font weight.
+- `wu-field`: the `live` modifier is renamed `reserve-space`; markup using `live` must switch.
+- `wu-segmented` `animated`: the thumb is anchored on the checked segment, so it fits equal and `fit` segments at any count. Without anchor positioning there is no thumb and the checked segment keeps its own raised look.
+
+### Fixed
+
+- `wu-breadcrumb-link` on a `button`: an action crumb no longer takes the core button height, padding or fill, and looks like a link crumb.
+
 ## [1.4.1] - 2026-12-03
 
 ### Changed

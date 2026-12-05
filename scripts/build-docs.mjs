@@ -306,7 +306,7 @@ export function llms(docs) {
         '# WovenUI Components LLM Guide',
         `**Package**: \`${pkg.name}\`. HTML and CSS components built on \`@wovenui/core\` tokens, plus a small optional script.`,
         '**Purpose**: Drop this file into a project so an AI assistant writes correct WovenUI Components markup.',
-        "Generated from each component's source. Core reference: https://wovenui.com/llms-full.txt.",
+        "Generated from each component's source. Core reference: [wovenui.com/llms-full.txt](https://wovenui.com/llms-full.txt).",
         '## Loading',
         [
             '- All components, prebuilt: `@wovenui/components/min.css`.',
