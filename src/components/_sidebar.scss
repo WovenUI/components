@@ -284,7 +284,7 @@
         transition: inline-size woven.token(duration-200) woven.token(ease-out);
     }
 
-    @supports (interpolate-size: allow-keywords) and selector(::details-content) {
+    @supports selector(::details-content) and (interpolate-size: allow-keywords) {
         .wu-sidebar.animated,
         .wu-animated .wu-sidebar {
             interpolate-size: allow-keywords;

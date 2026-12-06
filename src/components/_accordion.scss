@@ -111,7 +111,7 @@
         }
     }
 
-    @supports (interpolate-size: allow-keywords) and selector(::details-content) {
+    @supports selector(::details-content) and (interpolate-size: allow-keywords) {
         .wu-accordion.animated,
         .wu-animated .wu-accordion {
             interpolate-size: allow-keywords;
