@@ -1,8 +1,8 @@
 ////
 //// @component wu-field-message
-//// Hint, error or success text under a form control, with a marker shape for each role.
+//// Hint, error, warning or success text under a form control, with a marker shape for each role.
 ////
-//// Link it from the control with `aria-describedby`. The words carry the meaning ("Error: ..."); the role adds color and a marker shape: `error` a larger octagon with an exclamation mark, `success` a check, `info` a small circle.
+//// Link it from the control with `aria-describedby`. The words carry the meaning ("Error: ..."); the role adds color and a marker shape: `error` a larger octagon with an exclamation mark, `warning` a larger triangle with an exclamation mark, `success` a check, `info` a small circle.
 ////
 //// Inside a `wu-field`, an `error` message stays hidden until the control is invalid.
 ////
@@ -12,9 +12,11 @@
 //// @example html
 ////   <p class="wu-field-message" id="hint">Use your work email.</p>
 ////   <p class="wu-field-message error" id="err">Error: enter a valid email.</p>
+////   <p class="wu-field-message warning" id="warn">Warning: this email is shared with another account.</p>
 ////   <p class="wu-field-message success" id="ok">Email confirmed.</p>
 ////   <p class="wu-field-message info" id="note">We never share it.</p>
 //// @modifier error | success | info - Role color and marker shape; error is also medium weight @since 1.0.0
+//// @modifier warning - Warning color and a triangle marker with an exclamation mark @since 1.4.3
 ////
 
 @use "@wovenui/core/mixins" as woven;
@@ -29,7 +31,7 @@
     line-height: woven.token(line-height-normal);
 }
 
-.wu-field-message:is(.error, .success, .info)::before {
+.wu-field-message:is(.error, .warning, .success, .info)::before {
     content: "";
     flex: none;
     width: 0.75em;
@@ -57,6 +59,23 @@
         color: woven.token(bg-surface);
         font-weight: woven.token(font-weight-bold);
         clip-path: var(--wu-kit-marker-octagon);
+    }
+}
+
+.wu-field-message.warning {
+    color: woven.token(text-warning);
+
+    // Larger triangle with an exclamation mark drawn as two gradients, so it fits the narrow top
+    &::before {
+        width: 1.2em;
+        height: 1.1em;
+        margin-block-start: calc((1lh - 1.1em) / 2);
+        border-radius: 0;
+        background:
+            linear-gradient(woven.token(bg-surface) 0 0) 50% 0.36em / 0.14em 0.36em no-repeat,
+            linear-gradient(woven.token(bg-surface) 0 0) 50% 0.8em / 0.14em 0.14em no-repeat,
+            woven.token(text-warning);
+        clip-path: var(--wu-kit-marker-triangle);
     }
 }
 
