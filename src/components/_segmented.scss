@@ -26,6 +26,7 @@
 //// @state :checked - The selected segment rises from the tray: raised surface, thin edge, soft shadow and regular text @since 1.0.0
 //// @state disabled - Half opacity on that segment @since 1.0.0
 //// @changed 1.4.2 - animated: the thumb is anchored on the checked segment, for any count and width; without anchor positioning the checked segment keeps its own raised look
+//// @changed 1.4.3 - animated: the thumb follows a checked radio only; in a group of checkboxes every checked segment keeps its own raised look
 ////
 
 @use "@wovenui/core/mixins" as woven;
@@ -136,19 +137,19 @@ $-radius: calc(#{woven.token(radius-md)} - #{woven.token(space-1)});
     }
 }
 
-// Opt-in motion: one thumb anchored on the checked segment slides with a spring.
+// Opt-in motion: one thumb anchored on the checked radio segment slides with a spring.
 // Without anchor positioning there is no thumb; the checked segment keeps its own raised look.
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
     @supports (anchor-name: --a) {
         .wu-segmented.animated,
         .wu-animated .wu-segmented {
-            > .wu-segmented-item:has(:checked) {
+            > .wu-segmented-item:has(:checked[type="radio"]) {
                 anchor-name: --wu-segmented-checked;
                 background: transparent;
                 box-shadow: none;
             }
 
-            &:has(:checked)::before {
+            &:has(:checked[type="radio"])::before {
                 content: "";
                 position: absolute;
                 position-anchor: --wu-segmented-checked;
