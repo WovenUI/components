@@ -17,7 +17,7 @@
 ////     <span class="wu-badge corner danger solid">3</span>
 ////   </span>
 //// @modifier brand | success | danger | warning | info - Role color: tinted fill, border and text; solid fill with `solid` @since 1.0.0
-//// @modifier solid - Solid fill for stronger emphasis, gray without a role @since 1.0.0
+//// @modifier solid - Solid fill for stronger emphasis, the inverse of the page without a role @since 1.0.0
 //// @modifier corner - Pins the badge to the top inline-end corner of a `wu-badge-host` @since 1.0.0
 //// @part wu-badge-host - Wrapper that a corner badge pins to @since 1.0.0
 //// @variable --wu-badge--Offset [50%] - How far a corner badge sits outside the host corner @since 1.0.0
@@ -58,9 +58,9 @@ $roles: "brand", "success", "danger", "warning", "info";
 
 // Solid fill for stronger emphasis
 .wu-badge.solid {
-    border-color: woven.token(gray-700);
-    background: woven.token(gray-700);
-    color: woven.token(white);
+    border-color: woven.token(text-regular);
+    background: woven.token(text-regular);
+    color: woven.token(text-inverted);
 }
 
 @each $role in $roles {
