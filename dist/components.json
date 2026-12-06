@@ -405,7 +405,7 @@
           "names": [
             "solid"
           ],
-          "description": "Solid fill for stronger emphasis, gray without a role",
+          "description": "Solid fill for stronger emphasis, the inverse of the page without a role",
           "since": "1.0.0"
         },
         {
@@ -1731,9 +1731,9 @@
     {
       "name": "field-message",
       "root": "wu-field-message",
-      "summary": "Hint, error or success text under a form control, with a marker shape for each role.",
+      "summary": "Hint, error, warning or success text under a form control, with a marker shape for each role.",
       "notes": [
-        "Link it from the control with `aria-describedby`. The words carry the meaning (\"Error: ...\"); the role adds color and a marker shape: `error` a larger octagon with an exclamation mark, `success` a check, `info` a small circle.",
+        "Link it from the control with `aria-describedby`. The words carry the meaning (\"Error: ...\"); the role adds color and a marker shape: `error` a larger octagon with an exclamation mark, `warning` a larger triangle with an exclamation mark, `success` a check, `info` a small circle.",
         "Inside a `wu-field`, an `error` message stays hidden until the control is invalid."
       ],
       "since": "1.0.0",
@@ -1745,7 +1745,7 @@
       "examples": [
         {
           "lang": "html",
-          "code": "<p class=\"wu-field-message\" id=\"hint\">Use your work email.</p>\n<p class=\"wu-field-message error\" id=\"err\">Error: enter a valid email.</p>\n<p class=\"wu-field-message success\" id=\"ok\">Email confirmed.</p>\n<p class=\"wu-field-message info\" id=\"note\">We never share it.</p>"
+          "code": "<p class=\"wu-field-message\" id=\"hint\">Use your work email.</p>\n<p class=\"wu-field-message error\" id=\"err\">Error: enter a valid email.</p>\n<p class=\"wu-field-message warning\" id=\"warn\">Warning: this email is shared with another account.</p>\n<p class=\"wu-field-message success\" id=\"ok\">Email confirmed.</p>\n<p class=\"wu-field-message info\" id=\"note\">We never share it.</p>"
         }
       ],
       "modifiers": [
@@ -1757,6 +1757,13 @@
           ],
           "description": "Role color and marker shape; error is also medium weight",
           "since": "1.0.0"
+        },
+        {
+          "names": [
+            "warning"
+          ],
+          "description": "Warning color and a triangle marker with an exclamation mark",
+          "since": "1.4.3"
         }
       ],
       "parts": [],
@@ -2987,6 +2994,10 @@
         {
           "version": "1.4.2",
           "note": "animated: the thumb is anchored on the checked segment, for any count and width; without anchor positioning the checked segment keeps its own raised look"
+        },
+        {
+          "version": "1.4.3",
+          "note": "animated: the thumb follows a checked radio only; in a group of checkboxes every checked segment keeps its own raised look"
         }
       ]
     },
@@ -3431,7 +3442,8 @@
       "notes": [
         "Put a wide table in a `wu-table-scroll` region with `tabindex=\"0\"`, `role=\"region\"` and an `aria-label`; it shows scroll shadows on the sides with more content. Sticky columns need that region.",
         "The select-all checkbox and expandable rows need the kit script; everything else is CSS. Sorting the rows and updating `aria-sort` is up to your script.",
-        "A truncated cell takes the full text in core's `data-tooltip` and `tabindex=\"0\"`. `aria-selected` on a row is valid only in a `role=\"grid\"` table."
+        "A truncated cell takes the full text in core's `data-tooltip` and `tabindex=\"0\"`. `aria-selected` on a row is valid only in a `role=\"grid\"` table.",
+        "`stacked` turns each body row into a card below the `sm` breakpoint: the header hides, the first cell other than the checkbox becomes the card title, the checkbox and the actions cell move to the first line, an empty cell or a cell with only a `wu-table-empty` value hides, and each `wu-table-label` shows at the start of its line with the value at the end."
       ],
       "since": "1.0.0",
       "needs": [],
@@ -3453,6 +3465,10 @@
         {
           "lang": "html",
           "code": "<table class=\"wu-table\">\n  <tbody>\n    <tr><td class=\"wu-table-truncate\" tabindex=\"0\" data-tooltip=\"Typo on the billing page\"><span>Typo on the billing page</span></td></tr>\n  </tbody>\n</table>"
+        },
+        {
+          "lang": "html",
+          "code": "<table class=\"wu-table stacked\">\n  <thead>\n    <tr>\n      <th scope=\"col\">Invoice</th>\n      <th scope=\"col\">Client</th>\n      <th scope=\"col\" class=\"wu-table-num\">Amount</th>\n      <th scope=\"col\">Email</th>\n      <th scope=\"col\"><span class=\"sr-only\">Actions</span></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th scope=\"row\">INV-1042</th>\n      <td><span class=\"wu-table-label\">Client</span> Acme Plumbing</td>\n      <td class=\"wu-table-num\"><span class=\"wu-table-label\">Amount</span> $1,200.00</td>\n      <td><span class=\"wu-table-label\">Email</span> <span class=\"wu-table-empty\">-</span></td>\n      <td><div class=\"wu-table-actions\"><button class=\"wu-btn sm\" type=\"button\">Open</button></div></td>\n    </tr>\n  </tbody>\n</table>"
         }
       ],
       "modifiers": [
@@ -3498,6 +3514,13 @@
           ],
           "description": "First or last column sticks inside a `wu-table-scroll` region, with an edge shadow on the scrolling side",
           "since": "1.0.0"
+        },
+        {
+          "names": [
+            "stacked"
+          ],
+          "description": "Below the `sm` breakpoint each body row is a card and each cell a line, with its `wu-table-label` at the start",
+          "since": "1.4.3"
         },
         {
           "names": [
@@ -3556,6 +3579,27 @@
           ],
           "description": "Row after an expandable row, with the alternate background",
           "since": "1.0.0"
+        },
+        {
+          "names": [
+            "wu-table-label"
+          ],
+          "description": "Column name inside a body cell, shown only in `stacked` rows",
+          "since": "1.4.3"
+        },
+        {
+          "names": [
+            "wu-table-actions"
+          ],
+          "description": "Row of action buttons at the end of a cell; in `stacked` rows its cell moves to the card's first line",
+          "since": "1.4.3"
+        },
+        {
+          "names": [
+            "wu-table-empty"
+          ],
+          "description": "Muted dash in a cell with no value; in `stacked` rows a cell holding only it and its label hides",
+          "since": "1.4.3"
         }
       ],
       "variables": [

@@ -57,7 +57,7 @@ Calm by default. Motion is opt-in with the compound word `animated` (`wu-btn-gro
 - `dropdown`: Menu of links and buttons in a native popover, anchored under its trigger.
 - `empty-state`: Centered message for a view with no content or a finished result, with an icon, title, text and actions.
 - `field-group`: Group of fields in a `fieldset`, stacked by default or side by side.
-- `field-message`: Hint, error or success text under a form control, with a marker shape for each role.
+- `field-message`: Hint, error, warning or success text under a form control, with a marker shape for each role.
 - `field-row`: Fields and buttons on one line with a shared gap, controls aligned on one line, wrapping when the space runs out.
 - `field`: Form field that stacks a label, a control and its messages, with a required marker and a floating label option.
 - `form-actions`: Footer row for form buttons, start-aligned by default.
@@ -371,7 +371,7 @@ For a status word or a category, use `wu-tag`. Role tints mark counts that need 
 | Modifier | Description | Since |
 | --- | --- | --- |
 | `brand`, `success`, `danger`, `warning`, `info` | Role color: tinted fill, border and text; solid fill with `solid` | 1.0.0 |
-| `solid` | Solid fill for stronger emphasis, gray without a role | 1.0.0 |
+| `solid` | Solid fill for stronger emphasis, the inverse of the page without a role | 1.0.0 |
 | `corner` | Pins the badge to the top inline-end corner of a `wu-badge-host` | 1.0.0 |
 
 ### Parts
@@ -1248,9 +1248,9 @@ Controls and plain buttons inside take the hard edge, except in a `wu-toolbar`.
 
 ## field-message
 
-Hint, error or success text under a form control, with a marker shape for each role.
+Hint, error, warning or success text under a form control, with a marker shape for each role.
 
-Link it from the control with `aria-describedby`. The words carry the meaning ("Error: ..."); the role adds color and a marker shape: `error` a larger octagon with an exclamation mark, `success` a check, `info` a small circle.
+Link it from the control with `aria-describedby`. The words carry the meaning ("Error: ..."); the role adds color and a marker shape: `error` a larger octagon with an exclamation mark, `warning` a larger triangle with an exclamation mark, `success` a check, `info` a small circle.
 
 Inside a `wu-field`, an `error` message stays hidden until the control is invalid.
 
@@ -1265,6 +1265,7 @@ Inside a `wu-field`, an `error` message stays hidden until the control is invali
 ```html
 <p class="wu-field-message" id="hint">Use your work email.</p>
 <p class="wu-field-message error" id="err">Error: enter a valid email.</p>
+<p class="wu-field-message warning" id="warn">Warning: this email is shared with another account.</p>
 <p class="wu-field-message success" id="ok">Email confirmed.</p>
 <p class="wu-field-message info" id="note">We never share it.</p>
 ```
@@ -1274,6 +1275,7 @@ Inside a `wu-field`, an `error` message stays hidden until the control is invali
 | Modifier | Description | Since |
 | --- | --- | --- |
 | `error`, `success`, `info` | Role color and marker shape; error is also medium weight | 1.0.0 |
+| `warning` | Warning color and a triangle marker with an exclamation mark | 1.4.3 |
 
 ## field-row
 
@@ -2130,6 +2132,7 @@ Type follows the button: `xs`, `sm` and `md` for `sm`, default and `lg`.
 | Version | Change |
 | --- | --- |
 | 1.4.2 | animated: the thumb is anchored on the checked segment, for any count and width; without anchor positioning the checked segment keeps its own raised look |
+| 1.4.3 | animated: the thumb follows a checked radio only; in a group of checkboxes every checked segment keeps its own raised look |
 
 ## select
 
@@ -2424,6 +2427,8 @@ The select-all checkbox and expandable rows need the kit script; everything else
 
 A truncated cell takes the full text in core's `data-tooltip` and `tabindex="0"`. `aria-selected` on a row is valid only in a `role="grid"` table.
 
+`stacked` turns each body row into a card below the `sm` breakpoint: the header hides, the first cell other than the checkbox becomes the card title, the checkbox and the actions cell move to the first line, an empty cell or a cell with only a `wu-table-empty` value hides, and each `wu-table-label` shows at the start of its line with the value at the end.
+
 - Root class: `wu-table`
 - Sass entry: `@use "@wovenui/components/table";`
 - Needs: none
@@ -2477,6 +2482,29 @@ A truncated cell takes the full text in core's `data-tooltip` and `tabindex="0"`
 </table>
 ```
 
+```html
+<table class="wu-table stacked">
+  <thead>
+    <tr>
+      <th scope="col">Invoice</th>
+      <th scope="col">Client</th>
+      <th scope="col" class="wu-table-num">Amount</th>
+      <th scope="col">Email</th>
+      <th scope="col"><span class="sr-only">Actions</span></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">INV-1042</th>
+      <td><span class="wu-table-label">Client</span> Acme Plumbing</td>
+      <td class="wu-table-num"><span class="wu-table-label">Amount</span> $1,200.00</td>
+      <td><span class="wu-table-label">Email</span> <span class="wu-table-empty">-</span></td>
+      <td><div class="wu-table-actions"><button class="wu-btn sm" type="button">Open</button></div></td>
+    </tr>
+  </tbody>
+</table>
+```
+
 ### Modifiers
 
 | Modifier | Description | Since |
@@ -2487,6 +2515,7 @@ A truncated cell takes the full text in core's `data-tooltip` and `tabindex="0"`
 | `bordered` | Outer border with rounded corners and borders between cells | 1.0.0 |
 | `sticky-header` | Header cells stick to the top of the page, or of the scroll region when `--wu-table--MaxHeight` is set | 1.0.0 |
 | `sticky-start`, `sticky-end` | First or last column sticks inside a `wu-table-scroll` region, with an edge shadow on the scrolling side | 1.0.0 |
+| `stacked` | Below the `sm` breakpoint each body row is a card and each cell a line, with its `wu-table-label` at the start | 1.4.3 |
 | `animated` | Spring turn of the expand chevron when the user allows motion; `wu-animated` on an ancestor does the same | 1.0.0 |
 
 ### Parts
@@ -2500,6 +2529,9 @@ A truncated cell takes the full text in core's `data-tooltip` and `tabindex="0"`
 | `wu-table-sort` | Button in a header cell that shows sort arrows | 1.0.0 |
 | `wu-table-expand` | Button with `aria-expanded` that shows or hides the detail row | 1.0.0 |
 | `wu-table-detail` | Row after an expandable row, with the alternate background | 1.0.0 |
+| `wu-table-label` | Column name inside a body cell, shown only in `stacked` rows | 1.4.3 |
+| `wu-table-actions` | Row of action buttons at the end of a cell; in `stacked` rows its cell moves to the card's first line | 1.4.3 |
+| `wu-table-empty` | Muted dash in a cell with no value; in `stacked` rows a cell holding only it and its label hides | 1.4.3 |
 
 ### Variables
 

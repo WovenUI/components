@@ -66,7 +66,7 @@ Load core first, then the components:
 To compile the components from SCSS (turn components off, load one component at a time, share your core settings), add Sass:
 
 ```bash
-npm i @wovenui/core @wovenui/components sass
+npm i @wovenui/core @wovenui/components sass-embedded
 ```
 
 See [SCSS setup](#scss-setup) below.

@@ -4,6 +4,25 @@ All notable changes to `@wovenui/components` are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.4.3] - 2026-12-06
+
+### Added
+
+- `wu-field-message` `warning`: warning text with a triangle marker and an exclamation mark.
+- `wu-table` `stacked`: below the `sm` breakpoint each body row is a card and each cell a line. New parts `wu-table-label` (the column name, shown only in stacked rows) and `wu-table-actions` (row action buttons, moved to the card's first line).
+- `wu-table` part `wu-table-empty`: a muted dash for a cell with no value. In `stacked` rows a cell holding only it and its label hides; the table layout still shows the dash.
+
+### Changed
+
+- `sass` and `sass-embedded` are both optional peer dependencies (`>=1.79.0 <2`): install either one. The README install line uses `sass-embedded`.
+
+### Fixed
+
+- `wu-badge` `solid` without a role: the fill and text follow the theme (`text-regular` on `text-inverted`), the inverse of the page; it was a fixed gray in both themes.
+- `wu-accordion` and `wu-sidebar`: the `@supports` test for the animated open lists `selector(::details-content)` first, so CSS pipelines that parse the reversed order (Next.js with webpack) build again.
+- `wu-table`: a `sm` input, select or textarea in a cell, such as an inline editor, keeps the row height, and its focus ring draws inside its edge so a clipping cell no longer cuts it.
+- `wu-segmented` `animated`: in a group of checkboxes, every checked segment shows the raised look. The sliding thumb follows a checked radio only; before, it sat on one checked checkbox and the others looked unselected.
+
 ## [1.4.2] - 2026-12-05
 
 ### Added

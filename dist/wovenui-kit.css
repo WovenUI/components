@@ -551,9 +551,9 @@
     color: var(--wu-text-info);
   }
   .wu-badge.solid {
-    border-color: var(--wu-gray-700);
-    background: var(--wu-gray-700);
-    color: var(--wu-white);
+    border-color: var(--wu-text-regular);
+    background: var(--wu-text-regular);
+    color: var(--wu-text-inverted);
   }
   .wu-badge.solid.brand {
     border-color: var(--wu-brand);
@@ -2587,7 +2587,7 @@
     .wu-animated .wu-sidebar {
       transition: inline-size var(--wu-duration-200) var(--wu-ease-out);
     }
-    @supports (interpolate-size: allow-keywords) and selector(::details-content) {
+    @supports selector(::details-content) and (interpolate-size: allow-keywords) {
       .wu-sidebar.animated,
       .wu-animated .wu-sidebar {
         interpolate-size: allow-keywords;
@@ -2627,7 +2627,8 @@
     text-align: start;
   }
   .wu-table :is(th, td) {
-    padding-block: var(--wu-space-3);
+    --wu-kit-table-pad-block: var(--wu-space-3);
+    padding-block: var(--wu-kit-table-pad-block);
     padding-inline: var(--wu-space-4);
     border-block-end: var(--wu-border-width-1) solid var(--wu-border-regular);
     text-align: start;
@@ -2768,8 +2769,14 @@
     }
   }
   .wu-table.sm :is(th, td) {
-    padding-block: var(--wu-space-2);
+    --wu-kit-table-pad-block: var(--wu-space-2);
     padding-inline: var(--wu-space-3);
+  }
+  .wu-table :is(th, td):has(input:not([type=checkbox], [type=radio]), select, textarea) {
+    padding-block: max(0px, var(--wu-kit-table-pad-block) - (var(--wu-control-height-sm) - 1lh) / 2);
+  }
+  .wu-table :is(th, td) :is(input:not([type=checkbox], [type=radio]), select, textarea):focus-visible {
+    outline-offset: calc(-1 * var(--wu-border-focus-width));
   }
   .wu-table.striped > tbody > tr:where(:nth-child(even of :not(.wu-table-detail))) > * {
     --wu-kit-table-tint: color-mix(in srgb, var(--wu-text-regular) 4%, transparent);
@@ -2892,6 +2899,103 @@
     }
     to {
       opacity: 1;
+    }
+  }
+  .wu-table .wu-table-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--wu-space-1);
+  }
+  .wu-table .wu-table-empty {
+    color: var(--wu-text-muted);
+  }
+  .wu-table .wu-table-label {
+    display: none;
+  }
+  @media (max-width: 639.98px) {
+    .wu-table-scroll:has(> .wu-table.stacked) {
+      max-block-size: none;
+      overflow: visible;
+      background: none;
+    }
+    .wu-table.stacked {
+      display: block;
+    }
+    .wu-table.stacked > thead {
+      display: none;
+    }
+    .wu-table.stacked > tbody {
+      display: block;
+    }
+    .wu-table.stacked > tbody > tr {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--wu-space-2);
+      padding: var(--wu-space-4);
+      border: var(--wu-border-width-1) solid var(--wu-border-regular);
+      border-radius: var(--wu-radius-lg);
+      background: var(--wu-bg-surface);
+      border-block-start-color: color-mix(in srgb, var(--wu-white) var(--wu-kit-top-light, 0%), var(--wu-border-regular));
+      box-shadow: var(--wu-kit-shadow-card);
+    }
+    .wu-table.stacked > tbody > tr + tr {
+      margin-block-start: var(--wu-space-3);
+    }
+    .wu-table.stacked > tbody > tr > * {
+      display: flex;
+      flex: 1 1 100%;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--wu-space-3);
+      min-inline-size: 0;
+      padding: 0;
+      border: 0;
+      text-align: end;
+      overflow-wrap: anywhere;
+    }
+    .wu-table.stacked > tbody > tr > :empty {
+      display: none;
+    }
+    .wu-table.stacked > tbody > tr > :has(> .wu-table-empty):not(:has(> :not(.wu-table-label, .wu-table-empty))) {
+      display: none;
+    }
+    .wu-table.stacked > tbody > tr > .wu-table-select {
+      flex: 0 0 content;
+      order: -2;
+    }
+    .wu-table.stacked > tbody > tr > :has(.wu-table-actions) {
+      flex: 0 0 content;
+      order: -1;
+    }
+    .wu-table.stacked > tbody > tr > *,
+    .wu-table.stacked > tbody > tr > :is(:first-child, :last-child),
+    .wu-table.stacked > tbody > tr > :first-child:dir(rtl) {
+      position: static;
+      background: none;
+      box-shadow: none;
+    }
+    .wu-table.stacked > tbody > tr > :is(:first-child, :last-child)::before {
+      content: none;
+    }
+    .wu-table.stacked > tbody > tr:is([aria-selected=true], :has(> :where(.wu-table-select) :checked)) {
+      background: var(--wu-bg-selected);
+    }
+    .wu-table.stacked > tbody > tr > :nth-child(1 of :not(.wu-table-select)) {
+      flex: 1 1 0;
+      order: -1;
+      font-size: var(--wu-font-size-md);
+      font-weight: var(--wu-font-weight-semibold);
+      text-align: start;
+    }
+    .wu-table.stacked .wu-table-label {
+      display: block;
+      flex-shrink: 0;
+      color: var(--wu-text-muted);
+      font-size: var(--wu-font-size-sm);
+      font-weight: var(--wu-font-weight-normal);
+      text-align: start;
     }
   }
   .wu-progress {
@@ -3307,7 +3411,7 @@
     font-size: var(--wu-font-size-sm);
     line-height: var(--wu-line-height-normal);
   }
-  .wu-field-message:is(.error, .success, .info)::before {
+  .wu-field-message:is(.error, .warning, .success, .info)::before {
     content: "";
     flex: none;
     width: 0.75em;
@@ -3333,6 +3437,17 @@
     color: var(--wu-bg-surface);
     font-weight: var(--wu-font-weight-bold);
     clip-path: var(--wu-kit-marker-octagon);
+  }
+  .wu-field-message.warning {
+    color: var(--wu-text-warning);
+  }
+  .wu-field-message.warning::before {
+    width: 1.2em;
+    height: 1.1em;
+    margin-block-start: calc((1lh - 1.1em) / 2);
+    border-radius: 0;
+    background: linear-gradient(var(--wu-bg-surface) 0 0) 50% 0.36em/0.14em 0.36em no-repeat, linear-gradient(var(--wu-bg-surface) 0 0) 50% 0.8em/0.14em 0.14em no-repeat, var(--wu-text-warning);
+    clip-path: var(--wu-kit-marker-triangle);
   }
   .wu-field-message.success {
     color: var(--wu-text-success);
@@ -4312,14 +4427,14 @@
   }
   @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
     @supports (anchor-name: --a) {
-      .wu-segmented.animated > .wu-segmented-item:has(:checked),
-      .wu-animated .wu-segmented > .wu-segmented-item:has(:checked) {
+      .wu-segmented.animated > .wu-segmented-item:has(:checked[type=radio]),
+      .wu-animated .wu-segmented > .wu-segmented-item:has(:checked[type=radio]) {
         anchor-name: --wu-segmented-checked;
         background: transparent;
         box-shadow: none;
       }
-      .wu-segmented.animated:has(:checked)::before,
-      .wu-animated .wu-segmented:has(:checked)::before {
+      .wu-segmented.animated:has(:checked[type=radio])::before,
+      .wu-animated .wu-segmented:has(:checked[type=radio])::before {
         content: "";
         position: absolute;
         position-anchor: --wu-segmented-checked;
@@ -4428,7 +4543,7 @@
       transition-duration: var(--wu-duration-200);
       transition-timing-function: var(--wu-ease-out);
     }
-    @supports (interpolate-size: allow-keywords) and selector(::details-content) {
+    @supports selector(::details-content) and (interpolate-size: allow-keywords) {
       .wu-accordion.animated,
       .wu-animated .wu-accordion {
         interpolate-size: allow-keywords;

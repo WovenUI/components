@@ -1,6 +1,6 @@
 {
   "name": "@wovenui/components",
-  "version": "1.4.2",
+  "version": "1.4.3",
   "description": "WovenUI Components (UI kit): components built on @wovenui/core tokens. CSS, plus a small optional script.",
   "author": {
     "name": "AALA IT Solutions",
@@ -244,7 +244,7 @@
     "build": "pnpm run build:scss && pnpm run build:minify && pnpm run build:js && pnpm run build:docs",
     "dev": "node --conditions=sass --watch-path=src scripts/build-scss.mjs src/index.scss dist/wovenui-kit.css",
     "check": "node scripts/check-modifiers.mjs",
-    "test": "pnpm run build && node --conditions=sass test/compile.mjs && node --conditions=sass test/switches.mjs && node --conditions=sass test/entries.mjs && node --conditions=sass test/caret.mjs && node test/modifiers.mjs && node test/size.mjs && node test/js.mjs && node --conditions=sass test/docs.mjs",
+    "test": "pnpm run build && node --conditions=sass test/compile.mjs && node --conditions=sass test/switches.mjs && node --conditions=sass test/entries.mjs && node --conditions=sass test/caret.mjs && node test/table.mjs && node test/modifiers.mjs && node test/size.mjs && node test/js.mjs && node --conditions=sass test/docs.mjs",
     "build:js": "node scripts/build-js.mjs",
     "build:docs": "node scripts/build-docs.mjs"
   },
@@ -265,7 +265,16 @@
   },
   "peerDependencies": {
     "@wovenui/core": "^2.5.0",
-    "sass": ">=1.79.0 <2"
+    "sass": ">=1.79.0 <2",
+    "sass-embedded": ">=1.79.0 <2"
+  },
+  "peerDependenciesMeta": {
+    "sass": {
+      "optional": true
+    },
+    "sass-embedded": {
+      "optional": true
+    }
   },
   "engines": {
     "node": ">=14.0.0"
