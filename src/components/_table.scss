@@ -8,6 +8,8 @@
 ////
 //// A truncated cell takes the full text in core's `data-tooltip` and `tabindex="0"`. `aria-selected` on a row is valid only in a `role="grid"` table.
 ////
+//// `stacked` turns each body row into a card below the `sm` breakpoint: the header hides, the first cell other than the checkbox becomes the card title, the checkbox and the actions cell move to the first line, an empty cell or a cell with only a `wu-table-empty` value hides, and each `wu-table-label` shows at the start of its line with the value at the end.
+////
 //// @since 1.0.0
 //// @needs none
 //// @js optional initTable
@@ -50,12 +52,34 @@
 ////       <tr><td class="wu-table-truncate" tabindex="0" data-tooltip="Typo on the billing page"><span>Typo on the billing page</span></td></tr>
 ////     </tbody>
 ////   </table>
+//// @example html
+////   <table class="wu-table stacked">
+////     <thead>
+////       <tr>
+////         <th scope="col">Invoice</th>
+////         <th scope="col">Client</th>
+////         <th scope="col" class="wu-table-num">Amount</th>
+////         <th scope="col">Email</th>
+////         <th scope="col"><span class="sr-only">Actions</span></th>
+////       </tr>
+////     </thead>
+////     <tbody>
+////       <tr>
+////         <th scope="row">INV-1042</th>
+////         <td><span class="wu-table-label">Client</span> Acme Plumbing</td>
+////         <td class="wu-table-num"><span class="wu-table-label">Amount</span> $1,200.00</td>
+////         <td><span class="wu-table-label">Email</span> <span class="wu-table-empty">-</span></td>
+////         <td><div class="wu-table-actions"><button class="wu-btn sm" type="button">Open</button></div></td>
+////       </tr>
+////     </tbody>
+////   </table>
 //// @modifier sm - Tighter cell padding @since 1.0.0
 //// @modifier striped - Tint on every second body row @since 1.0.0
 //// @modifier hover - Tint on the row under the pointer, stronger with `striped` @since 1.0.0
 //// @modifier bordered - Outer border with rounded corners and borders between cells @since 1.0.0
 //// @modifier sticky-header - Header cells stick to the top of the page, or of the scroll region when `--wu-table--MaxHeight` is set @since 1.0.0
 //// @modifier sticky-start | sticky-end - First or last column sticks inside a `wu-table-scroll` region, with an edge shadow on the scrolling side @since 1.0.0
+//// @modifier stacked - Below the `sm` breakpoint each body row is a card and each cell a line, with its `wu-table-label` at the start @since 1.4.3
 //// @modifier animated - Spring turn of the expand chevron when the user allows motion; `wu-animated` on an ancestor does the same @since 1.0.0
 //// @part wu-table-scroll - Scroll region for a wide table, with scroll shadows @since 1.0.0
 //// @part wu-table-num - Cell with end-aligned numbers in tabular figures @since 1.0.0
@@ -64,6 +88,9 @@
 //// @part wu-table-sort - Button in a header cell that shows sort arrows @since 1.0.0
 //// @part wu-table-expand - Button with `aria-expanded` that shows or hides the detail row @since 1.0.0
 //// @part wu-table-detail - Row after an expandable row, with the alternate background @since 1.0.0
+//// @part wu-table-label - Column name inside a body cell, shown only in `stacked` rows @since 1.4.3
+//// @part wu-table-actions - Row of action buttons at the end of a cell; in `stacked` rows its cell moves to the card's first line @since 1.4.3
+//// @part wu-table-empty - Muted dash in a cell with no value; in `stacked` rows a cell holding only it and its label hides @since 1.4.3
 //// @variable --wu-table--Background [var(--wu-bg-surface)] - Background that scroll shadows and sticky cells blend into @since 1.0.0
 //// @variable --wu-table--MaxHeight [none] - Maximum height of the scroll region, so the header can stick inside it @since 1.0.0
 //// @variable --wu-table--TruncateWidth [16rem] - Maximum width of a truncated cell text @since 1.0.0
@@ -73,6 +100,7 @@
 ////
 
 @use "@wovenui/core/mixins" as woven;
+@use "../elevation";
 @use "../fill";
 @use "../focus";
 
@@ -117,7 +145,9 @@ $row-tint: var(--wu-kit-table-tint, transparent);
     }
 
     :is(th, td) {
-        padding-block: woven.token(space-3);
+        --wu-kit-table-pad-block: #{woven.token(space-3)};
+
+        padding-block: var(--wu-kit-table-pad-block);
         padding-inline: woven.token(space-4);
         border-block-end: woven.token(border-width-1) solid woven.token(border-regular);
         text-align: start;
@@ -284,8 +314,19 @@ $row-tint: var(--wu-kit-table-tint, transparent);
 }
 
 .wu-table.sm :is(th, td) {
-    padding-block: woven.token(space-2);
+    --wu-kit-table-pad-block: #{woven.token(space-2)};
+
     padding-inline: woven.token(space-3);
+}
+
+// A sm control in a cell (an inline editor) keeps the row height and draws its focus ring inside its edge,
+// so a cell that clips its overflow never cuts the ring
+.wu-table :is(th, td):has(input:not([type="checkbox"], [type="radio"]), select, textarea) {
+    padding-block: max(0px, calc(var(--wu-kit-table-pad-block) - (#{woven.token(control-height-sm)} - 1lh) / 2));
+}
+
+.wu-table :is(th, td) :is(input:not([type="checkbox"], [type="radio"]), select, textarea):focus-visible {
+    outline-offset: calc(-1 * #{woven.token(border-focus-width)});
 }
 
 // Row tints set --wu-kit-table-tint too, so sticky cells can lay the same tint over an opaque background
@@ -458,5 +499,129 @@ $sticky-end: ".wu-table.sticky-end > * > tr:where(:not(.wu-table-detail)) > :las
 
     to {
         opacity: 1;
+    }
+}
+
+// Row actions: buttons in a row at the inline end of their cell
+.wu-table .wu-table-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: woven.token(space-1);
+}
+
+// Marker for a cell with no value
+.wu-table .wu-table-empty {
+    color: woven.token(text-muted);
+}
+
+// Column name for stacked rows, hidden in the table layout
+.wu-table .wu-table-label {
+    display: none;
+}
+
+// Stacked: below sm each body row is a card, each cell a line with its label at the start and its value at the end
+$stacked-row: ".wu-table.stacked > tbody > tr";
+$stacked-title: "#{$stacked-row} > :nth-child(1 of :not(.wu-table-select))";
+
+@include woven.media-down(sm) {
+    .wu-table-scroll:has(> .wu-table.stacked) {
+        max-block-size: none;
+        overflow: visible;
+        background: none;
+    }
+
+    .wu-table.stacked {
+        display: block;
+
+        > thead {
+            display: none;
+        }
+
+        > tbody {
+            display: block;
+        }
+    }
+
+    #{$stacked-row} {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: woven.token(space-2);
+        padding: woven.token(space-4);
+        border: woven.token(border-width-1) solid woven.token(border-regular);
+        border-radius: woven.token(radius-lg);
+        background: woven.token(bg-surface);
+
+        @include elevation.surface(card);
+
+        + tr {
+            margin-block-start: woven.token(space-3);
+        }
+
+        > * {
+            display: flex;
+            flex: 1 1 100%;
+            align-items: center;
+            justify-content: space-between;
+            gap: woven.token(space-3);
+            min-inline-size: 0;
+            padding: 0;
+            border: 0;
+            text-align: end;
+            overflow-wrap: anywhere;
+        }
+
+        > :empty {
+            display: none;
+        }
+
+        > :has(> .wu-table-empty):not(:has(> :not(.wu-table-label, .wu-table-empty))) {
+            display: none;
+        }
+
+        > .wu-table-select {
+            flex: 0 0 content;
+            order: -2;
+        }
+
+        > :has(.wu-table-actions) {
+            flex: 0 0 content;
+            order: -1;
+        }
+    }
+
+    // The card carries the row states: cells drop the row tints, the selected bar and sticky positions
+    #{$stacked-row} > *,
+    #{$stacked-row} > :is(:first-child, :last-child),
+    #{$stacked-row} > :first-child:dir(rtl) {
+        position: static;
+        background: none;
+        box-shadow: none;
+    }
+
+    #{$stacked-row} > :is(:first-child, :last-child)::before {
+        content: none;
+    }
+
+    #{$stacked-row}:is([aria-selected="true"], :has(> :where(.wu-table-select) :checked)) {
+        background: woven.token(bg-selected);
+    }
+
+    #{$stacked-title} {
+        flex: 1 1 0;
+        order: -1;
+        font-size: woven.token(font-size-md);
+        font-weight: woven.token(font-weight-semibold);
+        text-align: start;
+    }
+
+    .wu-table.stacked .wu-table-label {
+        display: block;
+        flex-shrink: 0;
+        color: woven.token(text-muted);
+        font-size: woven.token(font-size-sm);
+        font-weight: woven.token(font-weight-normal);
+        text-align: start;
     }
 }

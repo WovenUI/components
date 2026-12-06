@@ -21,7 +21,7 @@ Run from the repository root with `pnpm`.
 | `pnpm build:docs` | Reads the doc block of every component into `dist/components.json` and `dist/llms-full.txt` (`scripts/build-docs.mjs`); `--strict` fails on a missing or incomplete block |
 | `pnpm build:js` | Joins `src/js` into `dist/wovenui-kit.js` (ES module) and `dist/wovenui-kit.iife.js` (global `WovenUIKit`) (`scripts/build-js.mjs`) |
 | `pnpm dev` | Watches `src` and rebuilds `dist/wovenui-kit.css` |
-| `pnpm test` | Builds first, then runs `test/compile.mjs`, `switches.mjs`, `entries.mjs`, `caret.mjs`, `modifiers.mjs`, `size.mjs`, `js.mjs` and `docs.mjs` |
+| `pnpm test` | Builds first, then runs `test/compile.mjs`, `switches.mjs`, `entries.mjs`, `caret.mjs`, `table.mjs`, `modifiers.mjs`, `size.mjs`, `js.mjs` and `docs.mjs` |
 | `pnpm check` | Modifier-name check alone (`scripts/check-modifiers.mjs` on `dist/wovenui-kit.css`) |
 | `pnpm lint` | stylelint on `src/**/*.scss` |
 | `pnpm format` / `pnpm format:check` | Prettier write / check on `src/**/*.scss`, `src/js/**/*.js`, `scripts/**/*.mjs` |
@@ -162,6 +162,7 @@ Use `button` as the reference component: copy the shape of its partial, entry, e
 | `switches.mjs` | `$components` switches remove components; unknown names, bad values and missing needs raise errors |
 | `entries.mjs` | Each entry matches the bundle with only that component and its needs on |
 | `caret.mjs` | Caret button and checkable button group selectors exist in the built CSS |
+| `table.mjs` | Stacked table rules sit below the `sm` breakpoint, and the label hides outside them |
 | `modifiers.mjs` | Runs `scripts/check-modifiers.mjs` on the built CSS |
 | `size.mjs` | Reports gzip sizes of the minified CSS and the ES module (no limit) |
 | `js.mjs` | The modules and both dist builds load without a DOM and export the same functions |
