@@ -20,7 +20,7 @@
 ////   </fieldset>
 //// @modifier sm | lg - Smaller or larger control height and font size @since 1.0.0
 //// @modifier fit - Each segment as wide as its label instead of equal widths @since 1.4.2
-//// @modifier animated - One thumb slides to the checked segment with a spring when the user allows motion; `wu-animated` on an ancestor does the same @since 1.0.0
+//// @modifier animated - One thumb slides to the checked segment when the user allows motion; `wu-animated` on an ancestor does the same @since 1.0.0
 //// @part wu-segmented-item - One segment: the label that wraps a radio input @since 1.0.0
 //// @part wu-segmented-input - The radio input, visually hidden but focusable and announced @since 1.0.0
 //// @state :checked - The selected segment rises from the tray: raised surface, thin edge, soft shadow and regular text @since 1.0.0
@@ -137,7 +137,7 @@ $-radius: calc(#{woven.token(radius-md)} - #{woven.token(space-1)});
     }
 }
 
-// Opt-in motion: one thumb anchored on the checked radio segment slides with a spring.
+// Opt-in motion: one thumb anchored on the checked radio segment slides to it.
 // Without anchor positioning there is no thumb; the checked segment keeps its own raised look.
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
     @supports (anchor-name: --a) {
@@ -159,8 +159,8 @@ $-radius: calc(#{woven.token(radius-md)} - #{woven.token(space-1)});
                 block-size: anchor-size(block);
                 border-radius: $-radius;
                 transition-property: inset-block-start, inset-inline-start, inline-size, block-size;
-                transition-duration: woven.token(duration-500);
-                transition-timing-function: var(--wu-kit-ease-spring);
+                transition-duration: woven.token(duration-300);
+                transition-timing-function: woven.token(ease-in-out);
 
                 @include thumb;
             }
