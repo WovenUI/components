@@ -30,7 +30,7 @@ Run from the repository root with `pnpm`.
 
 Scripts that compile SCSS run Node with `--conditions=sass`, so bare `@wovenui/*` URLs resolve through the package `sass` exports. Before finishing a change, run at least `node scripts/build-docs.mjs --strict` (required for new components), `pnpm test`, `pnpm lint` and `pnpm format:check`.
 
-`@wovenui/core` is a dev dependency from npm. To develop against a local core checkout, run `pnpm link ../../core` (it is not saved to `package.json`).
+`@wovenui/core` is a dev dependency from npm. To develop against a local core checkout, run `pnpm link ../core` (it is not saved to `package.json`).
 
 Dev server ports 4321 and 4322 belong to the human. Never start, stop or touch them. Use your own scratch port when you need a server.
 
@@ -106,7 +106,7 @@ The kit is one design system: judge a change on controls combined (toolbar, pagi
 
 - `with-needs(name)` (`src/_kit.scss`): the component plus every component it needs, needs first.
 - `emit(names)` (`src/_kit.scss`): writes the layer order, the shared values and helpers, then the named components in registry order, all in `@layer components`.
-- `recipes` layer: the last layer in the order, above `components`. The kit leaves it empty; app-level patterns built from kit components (recipes in `../landing`) go there.
+- `recipes` layer: the last layer in the order, above `components`. The kit leaves it empty; app-level patterns built from kit components go there.
 - `wu-mirror`: helper class that flips an element horizontally under `:dir(rtl)`.
 - `fresh(root, selector)` (`src/js/util.js`): the elements matching the selector inside `root` (and `root` itself), each returned only once, so `init*()` can run again safely.
 - `animated(el, name)` (`src/js/util.js`): true when the element has the `animated` word or a `wu-animated` ancestor, and the user allows motion.
@@ -143,7 +143,7 @@ Use `button` as the reference component: copy the shape of its partial, entry, e
 4. **Export** in `package.json`: `"./{name}": { "sass": "./src/entries/{name}.scss" }`, before `"./js"`.
 5. **JS**, only when the component needs a script: a module `src/js/{name}.js` exporting `init{Name}(root = document)` (`tabs.js` and `initTabs`, `input-clear.js` and `initInputClear`), then the three places in section 7: `src/js/index.js` (import, call in `init()`, export list), `scripts/build-js.mjs` (`order` and `api`) and `test/js.mjs` (`expected` and the module list). Set `@js` in the doc block to match.
 6. **Tests**: add checks that fail without the change, in the suite that owns the area (section 8).
-7. **Docs page** in the docs site project (`uikits/site` in the WovenUI workspace): `src/content/docs/docs/{name}.mdx`, plus the name in its group in `src/groups.mjs` (alphabetical by page title inside the group).
+7. **Docs page** in the docs site project: `src/content/docs/docs/{name}.mdx`, plus the name in its group in `src/groups.mjs` (alphabetical by page title inside the group).
 8. **Commands**, all passing: `node scripts/build-docs.mjs --strict`, `pnpm test`, `pnpm lint`, `pnpm format:check`.
 
 ## 7. JS layer
