@@ -108,14 +108,14 @@ $hues: "gray", "red", "blue", "green", "yellow", "purple", "pink";
 
 // Away: half filled
 .wu-avatar[data-status="away"]::after {
-    background: linear-gradient(to right, woven.token(warning) 50%, var(--wu-avatar--RingColor, #{woven.token(bg-surface)}) 50%);
+    background: linear-gradient(to right, woven.token(text-warning) 50%, var(--wu-avatar--RingColor, #{woven.token(bg-surface)}) 50%);
     box-shadow:
-        inset 0 0 0 woven.token(border-width-1) woven.token(warning),
+        inset 0 0 0 woven.token(border-width-1) woven.token(text-warning),
         0 0 0 woven.token(border-width-2) var(--wu-avatar--RingColor, #{woven.token(bg-surface)});
 }
 
 .wu-avatar[data-status="away"]:dir(rtl)::after {
-    background: linear-gradient(to left, woven.token(warning) 50%, var(--wu-avatar--RingColor, #{woven.token(bg-surface)}) 50%);
+    background: linear-gradient(to left, woven.token(text-warning) 50%, var(--wu-avatar--RingColor, #{woven.token(bg-surface)}) 50%);
 }
 
 // Busy: filled with a bar

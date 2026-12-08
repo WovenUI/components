@@ -2113,7 +2113,7 @@ Type follows the button: `xs`, `sm` and `md` for `sm`, default and `lg`.
 | --- | --- | --- |
 | `sm`, `lg` | Smaller or larger control height and font size | 1.0.0 |
 | `fit` | Each segment as wide as its label instead of equal widths | 1.4.2 |
-| `animated` | One thumb slides to the checked segment with a spring when the user allows motion; `wu-animated` on an ancestor does the same | 1.0.0 |
+| `animated` | One thumb slides to the checked segment when the user allows motion; `wu-animated` on an ancestor does the same | 1.0.0 |
 
 ### Parts
 

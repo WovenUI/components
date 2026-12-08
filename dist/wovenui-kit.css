@@ -1021,11 +1021,11 @@
     box-shadow: 0 0 0 var(--wu-border-width-2) var(--wu-avatar--RingColor, var(--wu-bg-surface));
   }
   .wu-avatar[data-status=away]::after {
-    background: linear-gradient(to right, var(--wu-warning) 50%, var(--wu-avatar--RingColor, var(--wu-bg-surface)) 50%);
-    box-shadow: inset 0 0 0 var(--wu-border-width-1) var(--wu-warning), 0 0 0 var(--wu-border-width-2) var(--wu-avatar--RingColor, var(--wu-bg-surface));
+    background: linear-gradient(to right, var(--wu-text-warning) 50%, var(--wu-avatar--RingColor, var(--wu-bg-surface)) 50%);
+    box-shadow: inset 0 0 0 var(--wu-border-width-1) var(--wu-text-warning), 0 0 0 var(--wu-border-width-2) var(--wu-avatar--RingColor, var(--wu-bg-surface));
   }
   .wu-avatar[data-status=away]:dir(rtl)::after {
-    background: linear-gradient(to left, var(--wu-warning) 50%, var(--wu-avatar--RingColor, var(--wu-bg-surface)) 50%);
+    background: linear-gradient(to left, var(--wu-text-warning) 50%, var(--wu-avatar--RingColor, var(--wu-bg-surface)) 50%);
   }
   .wu-avatar[data-status=busy]::after {
     background: linear-gradient(var(--wu-avatar--RingColor, var(--wu-bg-surface)), var(--wu-avatar--RingColor, var(--wu-bg-surface))) center/60% 20% no-repeat, var(--wu-danger);
@@ -2694,10 +2694,24 @@
   .wu-table-sort::after {
     content: "";
     flex: none;
-    width: 8px;
-    height: 12px;
-    background: var(--wu-text-subtle);
-    clip-path: path("M4 0L8 5H0Z M0 7H8L4 12Z");
+    width: 7px;
+    height: 10.5px;
+    background: color-mix(in srgb, var(--wu-text-muted) 90%, transparent);
+    clip-path: path("M3.5 0L7 4.375H0Z M0 6.125H7L3.5 10.5Z");
+  }
+  @media not all and (prefers-color-scheme: dark) {
+    @scope ([data-theme="dark"], [data-theme="inverse"]:not([data-theme="dark"] *, [data-theme="inverse"] *), [data-theme="dark"] [data-theme="inverse"] [data-theme="inverse"]) to ([data-theme="light"], [data-theme="dark"], [data-theme="inverse"]) {
+      .wu-table-sort:scope::after, .wu-table-sort:is(:scope *)::after {
+        background: color-mix(in srgb, var(--wu-text-muted) 80%, transparent);
+      }
+    }
+  }
+  @media (prefers-color-scheme: dark) {
+    @scope ([data-theme="dark"], :root:not([data-theme]), :root:not([data-theme]) [data-theme="inverse"] [data-theme="inverse"], [data-theme="inverse"]:not([data-theme="dark"] *, [data-theme="inverse"] *, :root:not([data-theme]) *), [data-theme="dark"] [data-theme="inverse"] [data-theme="inverse"]:not(:root:not([data-theme]) *)) to ([data-theme="light"], [data-theme="dark"], [data-theme="inverse"]) {
+      .wu-table-sort:scope::after, .wu-table-sort:is(:scope *)::after {
+        background: color-mix(in srgb, var(--wu-text-muted) 80%, transparent);
+      }
+    }
   }
   .wu-table-sort:hover {
     color: var(--wu-text-regular);
@@ -2713,10 +2727,10 @@
     background: currentcolor;
   }
   .wu-table th[aria-sort=ascending] > .wu-table-sort::after {
-    clip-path: path("M4 3.5L8 8.5H0Z");
+    clip-path: path("M3.5 3.0625L7 7.4375H0Z");
   }
   .wu-table th[aria-sort=descending] > .wu-table-sort::after {
-    clip-path: path("M0 3.5H8L4 8.5Z");
+    clip-path: path("M0 3.0625H7L3.5 7.4375Z");
   }
   .wu-table-expand {
     display: inline-grid;
@@ -4337,17 +4351,18 @@
     }
   }
   .wu-segmented {
+    --wu-kit-segmented-height: var(--wu-control-height-md);
     position: relative;
     display: inline-grid;
     grid-auto-columns: 1fr;
     grid-auto-flow: column;
+    grid-auto-rows: minmax(calc(var(--wu-kit-segmented-height) - 2 * var(--wu-space-1)), auto);
     min-inline-size: 0;
-    min-block-size: 0;
-    block-size: var(--wu-control-height-md);
+    max-inline-size: 100%;
     margin: 0;
     padding: calc(var(--wu-space-1) - var(--wu-border-width-1));
     border: var(--wu-border-width-1) solid transparent;
-    border-radius: var(--wu-radius-md);
+    border-radius: var(--wu-radius-lg);
     background: var(--wu-kit-tray, rgba(0, 0, 0, 0.06));
     font-size: var(--wu-font-size-sm);
     vertical-align: middle;
@@ -4371,12 +4386,14 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    padding-block: var(--wu-space-1);
     padding-inline: var(--wu-control-padding-inline-sm);
-    border-radius: calc(var(--wu-radius-md) - var(--wu-space-1));
+    border-radius: calc(var(--wu-radius-lg) - var(--wu-space-1));
     color: var(--wu-text-muted);
     font-weight: var(--wu-font-weight-medium);
-    line-height: 1;
-    white-space: nowrap;
+    line-height: var(--wu-line-height-tight);
+    text-align: center;
+    overflow-wrap: anywhere;
     cursor: pointer;
     transition-property: background-color, box-shadow, color;
     transition-duration: var(--wu-duration-150);
@@ -4412,14 +4429,14 @@
     pointer-events: none;
   }
   .wu-segmented.sm {
-    block-size: var(--wu-control-height-sm);
+    --wu-kit-segmented-height: var(--wu-control-height-sm);
     font-size: var(--wu-font-size-xs);
   }
   .wu-segmented.sm > .wu-segmented-item {
     padding-inline: var(--wu-space-2);
   }
   .wu-segmented.lg {
-    block-size: var(--wu-control-height-lg);
+    --wu-kit-segmented-height: var(--wu-control-height-lg);
     font-size: var(--wu-font-size-md);
   }
   .wu-segmented.lg > .wu-segmented-item {
@@ -4442,10 +4459,10 @@
         inset-inline: anchor(start) auto;
         inline-size: anchor-size(inline);
         block-size: anchor-size(block);
-        border-radius: calc(var(--wu-radius-md) - var(--wu-space-1));
+        border-radius: calc(var(--wu-radius-lg) - var(--wu-space-1));
         transition-property: inset-block-start, inset-inline-start, inline-size, block-size;
-        transition-duration: var(--wu-duration-500);
-        transition-timing-function: var(--wu-kit-ease-spring);
+        transition-duration: var(--wu-duration-300);
+        transition-timing-function: var(--wu-ease-in-out);
         background: var(--wu-bg-raised);
         box-shadow: inset 0 0 0 var(--wu-border-width-1) var(--wu-border-strong), var(--wu-kit-shadow-raised);
       }
@@ -4463,11 +4480,11 @@
     }
   }
   :where(.wu-field-group.sm, .wu-field-row.sm) .wu-segmented:not(.sm, .lg) {
-    block-size: var(--wu-control-height-sm);
+    --wu-kit-segmented-height: var(--wu-control-height-sm);
     font-size: var(--wu-font-size-xs);
   }
   :where(.wu-field-group.lg, .wu-field-row.lg) .wu-segmented:not(.sm, .lg) {
-    block-size: var(--wu-control-height-lg);
+    --wu-kit-segmented-height: var(--wu-control-height-lg);
     font-size: var(--wu-font-size-md);
   }
   .wu-segmented-item > svg {
@@ -5715,17 +5732,6 @@
   }
   .wu-data-table[aria-busy=true] {
     cursor: progress;
-  }
-  .wu-data-table .wu-table-sort::after {
-    width: 10px;
-    height: 15px;
-    clip-path: path("M5 0L10 6.25H0Z M0 8.75H10L5 15Z");
-  }
-  .wu-data-table th[aria-sort=ascending] > .wu-table-sort::after {
-    clip-path: path("M5 4.375L10 10.625H0Z");
-  }
-  .wu-data-table th[aria-sort=descending] > .wu-table-sort::after {
-    clip-path: path("M0 4.375H10L5 10.625Z");
   }
   .wu-data-table-status {
     position: absolute;

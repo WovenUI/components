@@ -232,10 +232,15 @@ $row-tint: var(--wu-kit-table-tint, transparent);
     &::after {
         content: "";
         flex: none;
-        width: 8px;
-        height: 12px;
-        background: woven.token(text-subtle);
-        clip-path: path("M4 0L8 5H0Z M0 7H8L4 12Z");
+        width: 7px;
+        height: 10.5px;
+        background: color-mix(in srgb, #{woven.token(text-muted)} 90%, transparent);
+        clip-path: path("M3.5 0L7 4.375H0Z M0 6.125H7L3.5 10.5Z");
+
+        // About 4.5:1 on the surface in each theme
+        @include woven.dark-mode {
+            background: color-mix(in srgb, #{woven.token(text-muted)} 80%, transparent);
+        }
     }
 
     &:hover {
@@ -256,11 +261,11 @@ $row-tint: var(--wu-kit-table-tint, transparent);
 }
 
 .wu-table th[aria-sort="ascending"] > .wu-table-sort::after {
-    clip-path: path("M4 3.5L8 8.5H0Z");
+    clip-path: path("M3.5 3.0625L7 7.4375H0Z");
 }
 
 .wu-table th[aria-sort="descending"] > .wu-table-sort::after {
-    clip-path: path("M0 3.5H8L4 8.5Z");
+    clip-path: path("M0 3.0625H7L3.5 7.4375Z");
 }
 
 // Expand toggle: <button class="wu-table-expand" aria-expanded="false" aria-label>; the kit script shows the

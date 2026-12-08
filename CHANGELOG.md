@@ -4,6 +4,21 @@ All notable changes to `@wovenui/components` are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.4.4] - 2026-12-08
+
+### Fixed
+
+- `wu-avatar` `data-status="away"`: the presence fill and edge use the `text-warning` token, so the marker reaches 3:1 against the surface (WCAG 1.4.11).
+- `wu-table` sort button: the unsorted arrow is `text-muted` mixed toward transparent (90% light, 80% dark) instead of `text-subtle`, about 4.5:1 on the surface in both themes (WCAG 1.4.11). The arrows are 7px by 10.5px, sorted arrows to scale.
+- `wu-data-table`: sort arrows come from `wu-table`, the same size as the plain table, instead of a larger copy.
+- `wu-segmented`: fits its container on narrow screens. The control is never wider than its parent, labels wrap onto more lines and the height grows from the control height (WCAG 1.4.10). The tray corner is `radius-lg`, so the thumb corner is 8px.
+- Toasts: `danger` toasts stay until dismissed by default, from `toast()` and from markup without `data-duration` (WCAG 2.2.1). Other variants keep the 5000 ms default.
+
+### Documentation
+
+- Modal and drawer: a scrolling body with no focusable control takes `tabindex="0"`, `role="region"` and a label, so keyboard users can focus and scroll it (WCAG 2.1.1).
+- `text-subtle` is decorative only: it is below 4.5:1 on surfaces and is not used for text that carries meaning.
+
 ## [1.4.3] - 2026-12-06
 
 ### Added

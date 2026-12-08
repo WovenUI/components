@@ -34,7 +34,7 @@
 @use "../focus";
 
 $-inset: calc(#{woven.token(space-1)} - #{woven.token(border-width-1)});
-$-radius: calc(#{woven.token(radius-md)} - #{woven.token(space-1)});
+$-radius: calc(#{woven.token(radius-lg)} - #{woven.token(space-1)});
 
 @mixin thumb {
     background: woven.token(bg-raised);
@@ -44,17 +44,19 @@ $-radius: calc(#{woven.token(radius-md)} - #{woven.token(space-1)});
 }
 
 .wu-segmented {
+    --wu-kit-segmented-height: #{woven.token(control-height-md)};
+
     position: relative;
     display: inline-grid;
     grid-auto-columns: 1fr;
     grid-auto-flow: column;
+    grid-auto-rows: minmax(calc(var(--wu-kit-segmented-height) - 2 * #{woven.token(space-1)}), auto);
     min-inline-size: 0;
-    min-block-size: 0;
-    block-size: woven.token(control-height-md);
+    max-inline-size: 100%;
     margin: 0;
     padding: $-inset;
     border: woven.token(border-width-1) solid transparent;
-    border-radius: woven.token(radius-md);
+    border-radius: woven.token(radius-lg);
     background: var(--wu-kit-tray, rgb(0 0 0 / 6%));
     font-size: woven.token(font-size-sm);
     vertical-align: middle;
@@ -69,12 +71,14 @@ $-radius: calc(#{woven.token(radius-md)} - #{woven.token(space-1)});
     display: flex;
     align-items: center;
     justify-content: center;
+    padding-block: woven.token(space-1);
     padding-inline: woven.token(control-padding-inline-sm);
     border-radius: $-radius;
     color: woven.token(text-muted);
     font-weight: woven.token(font-weight-medium);
-    line-height: 1;
-    white-space: nowrap;
+    line-height: woven.token(line-height-tight);
+    text-align: center;
+    overflow-wrap: anywhere;
     cursor: pointer;
     transition-property: background-color, box-shadow, color;
     transition-duration: woven.token(duration-150);
@@ -120,7 +124,8 @@ $-radius: calc(#{woven.token(radius-md)} - #{woven.token(space-1)});
 }
 
 .wu-segmented.sm {
-    block-size: woven.token(control-height-sm);
+    --wu-kit-segmented-height: #{woven.token(control-height-sm)};
+
     font-size: woven.token(font-size-xs);
 
     > .wu-segmented-item {
@@ -129,7 +134,8 @@ $-radius: calc(#{woven.token(radius-md)} - #{woven.token(space-1)});
 }
 
 .wu-segmented.lg {
-    block-size: woven.token(control-height-lg);
+    --wu-kit-segmented-height: #{woven.token(control-height-lg)};
+
     font-size: woven.token(font-size-md);
 
     > .wu-segmented-item {
@@ -184,7 +190,8 @@ $-radius: calc(#{woven.token(radius-md)} - #{woven.token(space-1)});
 // Size from a wu-field-group sm or lg
 @each $size, $font in ("sm": "font-size-xs", "lg": "font-size-md") {
     :where(.wu-field-group.#{$size}, .wu-field-row.#{$size}) .wu-segmented:not(.sm, .lg) {
-        block-size: woven.token(control-height-#{$size});
+        --wu-kit-segmented-height: #{woven.token(control-height-#{$size})};
+
         font-size: woven.token(#{$font});
     }
 }

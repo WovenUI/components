@@ -2953,7 +2953,7 @@
           "names": [
             "animated"
           ],
-          "description": "One thumb slides to the checked segment with a spring when the user allows motion; `wu-animated` on an ancestor does the same",
+          "description": "One thumb slides to the checked segment when the user allows motion; `wu-animated` on an ancestor does the same",
           "since": "1.0.0"
         }
       ],

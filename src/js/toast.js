@@ -110,7 +110,11 @@ function wire(root) {
         });
         for (const el of toastsOf(region)) {
             settle(el, region);
-            arm(el, region, +(el.dataset.duration ?? 5000));
+            arm(
+                el,
+                region,
+                +(el.dataset.duration ?? (el.matches('.danger') ? 0 : 5000))
+            );
         }
     }
 }
@@ -133,10 +137,15 @@ function place(region) {
     host.append(region);
 }
 
-// Shows a toast; returns its element. duration 0 keeps it until closed.
+// Shows a toast; returns its element. duration 0 keeps it until closed; danger defaults to 0.
 // A message and variant already open restart that toast's timer instead of adding another.
 export function toast(message, options = {}) {
-    const { title, variant, duration = 5000, closeLabel = 'Close' } = options;
+    const {
+        title,
+        variant,
+        duration = variant === 'danger' ? 0 : 5000,
+        closeLabel = 'Close',
+    } = options;
     const key = `${variant ?? ''}\n${message}`;
     const same = open.get(key);
     if (same && !same.hidden && (same.isConnected || pending.has(same))) {

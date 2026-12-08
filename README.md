@@ -187,7 +187,7 @@ toast('Upload failed.', { title: 'Error', variant: 'danger', duration: 0 }); // 
 | Export | Use |
 | --- | --- |
 | `init(root)` | Starts every kit component inside `root` (`document` by default), including content added later. Each element starts once |
-| `toast(message, options)` | Shows a toast and returns its element. Options: `title`, `variant`, `duration` (milliseconds, 0 keeps it), `closeLabel` |
+| `toast(message, options)` | Shows a toast and returns its element. Options: `title`, `variant`, `duration` (milliseconds, 5000 by default and 0 for `danger`; 0 keeps it), `closeLabel` |
 | `dismiss(element)` | Closes a toast |
 | `sortTable(table, th)` | Sorts a data table by a header cell |
 | `initTabs`, `initToast`, `initAutocomplete`, `initDataTable`, `initTable`, `initInputClear` | Start one kind of component inside a root |
